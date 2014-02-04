@@ -48,3 +48,13 @@ elements:
       negotiated value is something other than the default value of "en"
       (English).
 ```
+
+### Examples of valid requests
+
+**Checking availability of a single host**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/single-host-valid-request.xml)
+
+* Response
+
+### Examples of invalid requests
