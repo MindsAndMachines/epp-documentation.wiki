@@ -1,4 +1,4 @@
-* Request/Response formats
+* **General info**
  * [[Hello Format]]
  * [[Greeting Format]]
 
