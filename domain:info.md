@@ -110,7 +110,7 @@ When an <info> command has been processed successfully, the EPP
 
 ### Examples of valid requests
 
-**<domain:info> without authorization details (from sponsoring client), asking about all hosts:**
+**request without authorization details (from sponsoring client), asking about all hosts:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts.xml)
 
@@ -121,7 +121,7 @@ When an <info> command has been processed successfully, the EPP
     After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain.
     
 
-**<domain:info> without authorization details (from non-sponsoring client), asking about all hosts:**
+**request without authorization details (from non-sponsoring client), asking about all hosts:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts.xml)
 
