@@ -50,7 +50,7 @@ When a <check> command has been processed successfully, the EPP
 
 ===
 
-### Examples
+### Examples of valid requests
 
 **Checking availability of single domain:**
 
@@ -110,4 +110,23 @@ When a <check> command has been processed successfully, the EPP
           <domain:reason>zone is not supported</domain:reason>
         </domain:cd>
         ```
-    
+
+
+
+### Examples of invalid requests
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/invalid_check_domain_without_tld.xml)
+
+    This is a ``<check>`` request which is specifying only domain name, without a ``tld``.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/invalid_check_domain_without_tld_response.xml)
+
+    After successfully processing the request, server did respond with response code ``1000`` and an EPP response containing:
+ 
+    ```
+    <domain:cd>
+      <domain:name avail='0'>domain</domain:name>
+      <domain:reason>zone is not supported</domain:reason>
+    </domain:cd>
+    ```
+  
