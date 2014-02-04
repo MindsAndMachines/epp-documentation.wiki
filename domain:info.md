@@ -130,6 +130,7 @@ When an <info> command has been processed successfully, the EPP
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts_nonsponsoring_client_response.xml)
 
     After successfully processing the request, server will respond with a response containing response code ``1000``, giving only the non-optional details about a domain (``<domain:name>`` and ``<domain:roid>``).
+
 ===
 
 ### Examples of invalid requests
