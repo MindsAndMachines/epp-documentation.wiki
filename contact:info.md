@@ -49,7 +49,7 @@ When an <info> command has been processed successfully, the EPP
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a <contact:infData> node: 
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node: 
     
         ```    
         <contact:infData>
