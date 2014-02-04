@@ -111,7 +111,7 @@ When a <check> command has been processed successfully, the EPP
         </domain:cd>
         ```
 
-
+===
 
 ### Examples of invalid requests
 
