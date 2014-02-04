@@ -106,6 +106,8 @@ When an <info> command has been processed successfully, the EPP
       with the command.
 ```
 
+With the current server policy, **no information will be provided** if the requesting client is not the sponsoring client, nor any authorization information has been provided. In this case, registrar will be presented with error ``2201`` (``authorization error``).
+
 ===
 
 ### Examples of valid requests
