@@ -39,7 +39,7 @@ When an <info> command has been processed successfully, the EPP
 
 ===
 
-### Examples of valid requests
+### Example of valid requests
 
 **Requesting information from an existing contact:**
 
@@ -47,7 +47,7 @@ When an <info> command has been processed successfully, the EPP
 
     In this case we are asking to ``<info>`` a contact with id ``contact_id`` so that it's information can be viewed.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/contact_info_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
     After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a <contact:infData> node: 
     
@@ -83,49 +83,22 @@ When an <info> command has been processed successfully, the EPP
         </contact:disclose>
         </contact:infData>
         ``` 
+===
 
-**Requesting auth information from an existing contact:**
+### Example of an invalid request
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_single.xml)
+**Requesting information for a contact that does not exist:**
 
-    In this case we are asking to ``<check>`` if a contact with id ``contact_id`` is available to be provisioned.
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid_response.xml)
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/contact_check_single_response.xml)
+    In this case we are asking to ``<info>`` a contact with id ``invalid_contact``.
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_single_response.xml)
+
+    After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
     
         ```    
-        <contact:cd>
-          <contact:id avail='1'>contact_id</contact:id>
-        </contact:cd>
-        ``` 
-**Checking existence of multiple contacts:**
-
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_multiple.xml)
-
-    In this case we are asking to ``<check>`` if two contact ids are available to be provisioned, but:
-    
-    * ``contact_id`` will not be available
-    * ``another_contact_id`` will be available
-
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_multiple_response.xml)
-
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and:
-
-    * if id is available (as with ``another_contact_id``), a ``<contact:cd>`` node with:
-
-        ```    
-        <contact:cd>
-          <contact:id avail='1'>another_contact_id</contact:id>
-        </contact:cd>
-        ``` 
-
-        * please note that there is no ``<contact:reason>`` given in this case.
-
-    * if id is not available (as with ``contact_id``), a ``<contact:cd>`` node with:
-
-        ```    
-        <contact:cd>
-          <contact:id avail='0'>contact_id</contact:id>
-        </contact:cd>
+        <result code='2303'>
+             <msg>Object does not exist</msg>
+        </result>
         ``` 
