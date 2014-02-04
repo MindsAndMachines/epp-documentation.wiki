@@ -89,11 +89,11 @@ When an <info> command has been processed successfully, the EPP
 
 **Requesting information for a contact that does not exist:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid_response.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid.xml)
 
     In this case we are asking to ``<info>`` a contact with id ``invalid_contact``.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_single_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid_response.xml)
 
     After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
     
