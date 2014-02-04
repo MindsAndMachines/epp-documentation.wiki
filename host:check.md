@@ -68,6 +68,14 @@ elements:
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/multiple-host-check-request.xml)
 
+    Now we send a multiple host request, in which we query for the availability of ``ns1.example.com`` and ``ns2.test.dev``. 
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/multiple-host-check-response.xml)
+
+    As the command is successfully processed, the result code will be 1000, the message inside that result indicating "Command completed successfully".
+
+    Inside ``<host:chkData>`` we have two ``<host:cd>`` entries, one per host availability requested:
+    * First one holds the ``<host:name>`` response for ``ns1.example.com`` with the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
+    * Last, we find the response for ``ns2.test.dev`` which contains a ``<host:name>`` tag with ``avail`` attribute equals 0, which means that the host is not available. And it also contains a ``<host:reason>`` tag in which we can find the reason why the host is not available. In this case: "The host already exists"
 
 ### Examples of invalid requests
