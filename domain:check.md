@@ -48,10 +48,11 @@ When a <check> command has been processed successfully, the EPP
       (English).
 ```
 
+===
 
 ### Examples
 
-**Checking availability of single domain**
+**Checking availability of single domain:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_single_domain.xml)
 
