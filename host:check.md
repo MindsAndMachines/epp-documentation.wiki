@@ -17,7 +17,7 @@ Please note that this command provides just a ***hint***. Due to the nature of h
  
 ### Request Structure
 
-In addition to the standard EPP command elements, the ``<host:create>`` must contain:
+In addition to the standard EPP command elements, the ``<host:check>`` must contain:
 
 * One or more ``<host:name>`` elements that contain the fully qualified names of the host objects to be queried.
 
