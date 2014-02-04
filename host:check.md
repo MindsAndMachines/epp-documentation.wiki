@@ -21,7 +21,7 @@ In addition to the standard EPP command elements, the ``<host:create>`` must con
 
 * One or more ``<host:name>`` elements that contain the fully qualified names of the host objects to be queried.
 
-## Response Structure
+### Response Structure
 
 ```
 When a <check> command has been processed successfully, the EPP
@@ -29,16 +29,6 @@ When a <check> command has been processed successfully, the EPP
    identifies the host namespace.  The <host:chkData> element contains
    one or more <host:cd> elements that contain the following child
    elements:
-
-
-
-
-
-
-Hollenbeck                  Standards Track                     [Page 7]
- 
-RFC 5732                    EPP Host Mapping                 August 2009
-
 
    -  A <host:name> element that contains the fully qualified name of
       the queried host object.  This element MUST contain an "avail"
