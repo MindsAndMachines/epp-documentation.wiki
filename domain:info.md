@@ -110,6 +110,26 @@ When an <info> command has been processed successfully, the EPP
 
 ### Examples of valid requests
 
+**<domain:info> without authorization details (from sponsoring client), asking about all hosts:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, asking for all details about hosts. Also, let's assume that the registrar who is sending this request, is the sponsoring client of this domain.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts_sponsoring_client_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain.
+    
+
+**<domain:info> without authorization details (from non-sponsoring client), asking about all hosts:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, asking for all details about hosts. Also, let's assume that the registrar who is sending this request, is **not** the sponsoring client of this domain. This is exactly the same request that in the previous example - we just need to assume that it was sent by a non-sponsoring registrar
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts_nonsponsoring_client_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000``, giving only the non-optional details about a domain (``<domain:name>`` and ``<domain:roid>``).
 ===
 
 ### Examples of invalid requests
