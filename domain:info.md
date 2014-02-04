@@ -1,0 +1,115 @@
+``<domain:info>`` query command has been implemented based on the [RFC 5731, section 3.1.2](http://tools.ietf.org/html/rfc5731#section-3.1.2)
+
+All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/domain/info).
+
+===
+
+Quoting, the previously mentioned RFC:
+
+```
+The EPP <info> command is used to retrieve information associated
+with a domain object.  The response to this command MAY vary
+depending on the identity of the querying client, use of
+authorization information, and server policy towards unauthorized
+clients.  If the querying client is the sponsoring client, all
+available information MUST be returned.  If the querying client is
+not the sponsoring client but the client provides valid authorization
+information, all available information MUST be returned.  If the
+querying client is not the sponsoring client and the client does not
+provide valid authorization information, server policy determines
+which OPTIONAL elements are returned.
+```
+
+As stated above, if the requesting client has provided authorization details for the domain or if he is the sponsoring client for this domain, all information from the registry will be returned. If this is not the case, then response will **not** contain the following details:
+* ``<domain:authInfo>``
+
+
+
+### Request Structure
+In addition to the standard EPP elements, ``<info>`` commands MUST have:
+
+* a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.  An OPTIONAL ``hosts`` attribute is available to control return of information describing hosts related to the domain object.  
+    * A value of ``all`` (the default, which MAY be absent) returns information describing both subordinate and delegated hosts.  
+    * A value of ``del`` returns information describing only delegated hosts.  
+    * A value of ``sub`` returns information describing only subordinate hosts.
+    * A value of ``none`` returns no information describing delegated or subordinate hosts.
+
+* an OPTIONAL ``<domain:authInfo>`` element that contains authorization information associated with the domain object or authorization information associated with the domain object's registrant or associated contacts.  
+    * an OPTIONAL ``roid`` attribute MUST be used to identify the registrant or contact object if and only if the given authInfo is associated with a registrant or contact object, and not the domain object itself.  If this element is not provided or if the authorization information is invalid, server policy determines if the command is rejected or if response information will be returned to the client.
+
+### Response Structure
+As stated in the RFC:
+
+```
+When an <info> command has been processed successfully, the EPP
+   <resData> element MUST contain a child <domain:infData> element that
+   identifies the domain namespace.  Elements that are not OPTIONAL MUST
+   be returned; OPTIONAL elements are returned based on client
+   authorization and server policy.  The <domain:infData> element
+   contains the following child elements:
+
+   -  A <domain:name> element that contains the fully qualified name of
+      the domain object.
+
+   -  A <domain:roid> element that contains the Repository Object
+      IDentifier assigned to the domain object when the object was
+      created.
+
+   -  Zero or more OPTIONAL <domain:status> elements that contain the
+      current status descriptors associated with the domain.
+
+   -  If supported by the server, one OPTIONAL <domain:registrant>
+      element and one or more OPTIONAL <domain:contact> elements that
+      contain identifiers for the human or organizational social
+      information objects associated with the domain object.
+
+   -  An OPTIONAL <domain:ns> element that contains the fully qualified
+      names of the delegated host objects or host attributes (name
+      servers) associated with the domain object.  See Section 1.1 for a
+      description of the elements used to specify host objects or host
+      attributes.
+
+   -  Zero or more OPTIONAL <domain:host> elements that contain the
+      fully qualified names of the subordinate host objects that exist
+      under this superordinate domain object.
+
+   -  A <domain:clID> element that contains the identifier of the
+      sponsoring client.
+
+   -  An OPTIONAL <domain:crID> element that contains the identifier of
+      the client that created the domain object.
+
+   -  An OPTIONAL <domain:crDate> element that contains the date and
+      time of domain object creation.
+
+   -  An OPTIONAL <domain:exDate> element that contains the date and
+      time identifying the end of the domain object's registration
+      period.
+
+   -  An OPTIONAL <domain:upID> element that contains the identifier of
+      the client that last updated the domain object.  This element MUST
+      NOT be present if the domain has never been modified.
+
+   -  An OPTIONAL <domain:upDate> element that contains the date and
+      time of the most recent domain-object modification.  This element
+      MUST NOT be present if the domain object has never been modified.
+
+   -  An OPTIONAL <domain:trDate> element that contains the date and
+      time of the most recent successful domain-object transfer.  This
+      element MUST NOT be provided if the domain object has never been
+      transferred.
+
+   -  An OPTIONAL <domain:authInfo> element that contains authorization
+      information associated with the domain object.  This element MUST
+      only be returned if the querying client is the current sponsoring
+      client or if the client supplied valid authorization information
+      with the command.
+```
+
+===
+
+### Examples of valid requests
+
+===
+
+### Examples of invalid requests
