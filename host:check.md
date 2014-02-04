@@ -66,7 +66,8 @@ elements:
 
 **Checking availability for multiple hosts**
 
-* [Request]()
-* [Response]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/multiple-host-check-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/multiple-host-check-response.xml)
 
 ### Examples of invalid requests
