@@ -45,7 +45,7 @@ When an <info> command has been processed successfully, the EPP
    <resData> element MUST contain a child <domain:infData> element that
    identifies the domain namespace.  Elements that are not OPTIONAL MUST
    be returned; OPTIONAL elements are returned based on client
-   authorization and server policy.  The <domain:infData> element
+   authorization and server policy. The <domain:infData> element
    contains the following child elements:
 
    -  A <domain:name> element that contains the fully qualified name of
