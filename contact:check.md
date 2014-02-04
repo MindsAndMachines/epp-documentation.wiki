@@ -18,7 +18,7 @@ Please note that this command provides just a ***hint***. Due to the nature of h
 
 ### Request Structure
 In addition to the standard EPP elements, ``<check>`` command must have:
-* one or more ``<contact:id>`` elements that contain the fully qualified names of the domain objects to be queried.
+* one or more ``<contact:id>`` elements that contain the fully qualified ids of the contact objects to be queried.
 
 ### Response Structure
 As stated in the RFC:
