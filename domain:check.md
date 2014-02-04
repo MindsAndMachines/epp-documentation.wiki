@@ -83,7 +83,7 @@ When a <check> command has been processed successfully, the EPP
 
     After successfully processing the request, server will respond with a response containing response code ``1000`` and:
 
-    * if name is available (as with ``example.tld``), a ``<domain:cd>`` node:
+    * if name is available (as with ``example.tld``), a ``<domain:cd>`` node with:
 
         ```    
         <domain:cd>
@@ -93,7 +93,7 @@ When a <check> command has been processed successfully, the EPP
 
         * please note that there is no ``<domain:reason>`` given in this case.
 
-    * if name is not available (as with ``example.secondtld``), a ``<domain:cd>`` node:
+    * if name is not available (as with ``example.secondtld``), a ``<domain:cd>`` node with:
 
         ```    
         <domain:cd>
@@ -102,7 +102,7 @@ When a <check> command has been processed successfully, the EPP
         </domain:cd>
         ``` 
 
-    * if ``tld`` is not supported by given server, a ``<domain:cd>`` node:
+    * if ``tld`` is not supported by given server, a ``<domain:cd>`` node with:
 
         ```
         <domain:cd>
