@@ -150,7 +150,7 @@ With the current server policy, **no information will be provided** if the reque
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts_nonsponsoring_client_response.xml)
 
-    Server will respond with a response containing response code **``2201`` (``authorization error``)**, stating that the requesting client cannot view any details of given domain as no authorization information has been provided, plus - he is not the sponsoring client.
+    Server will respond with an EPP error **``2201`` (``authorization error``)**, stating that the requesting client cannot view any details of given domain as no authorization information has been provided, plus - he is not the sponsoring client.
 
 ===
 
