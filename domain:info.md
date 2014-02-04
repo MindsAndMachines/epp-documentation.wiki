@@ -122,6 +122,15 @@ With the current server policy, **no information will be provided** if the reque
 
     After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain.
     
+**request without authorization details (from sponsoring client), asking about delegated hosts:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_delegated_hosts.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, asking for only details about delegated hosts. Also, let's assume that the registrar who is sending this request, is the sponsoring client of this domain (as no authorization information has been provided in the request).
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_delegated_hosts_sponsoring_client_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry except the details about delegated hosts. Because the requesting client is a sponsoring client of this domain, even though no ``<domain:authInfo>`` has been provided in the request, it will still be present in the response.
 
 **request without authorization details (from non-sponsoring client), asking about all hosts:**
 
