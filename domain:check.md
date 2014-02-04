@@ -73,11 +73,11 @@ When a <check> command has been processed successfully, the EPP
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_multiple_domains.xml)
 
-    In this case we are asking to ``<check>`` if three domain names are available to be provisioned:
+    In this case we are asking to ``<check>`` if three domain names are available to be provisioned, but:
     
-    * ``example.tld``
-    * ``example.secondtld``
-    * ``example2.thirdtld``
+    * ``example.tld`` will be available
+    * ``example.secondtld`` will already be registered
+    * ``example2.thirdtld`` will have a ``tld`` (``thirdtld``) not supported for given server.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_multiple_domains_response.xml)
 
