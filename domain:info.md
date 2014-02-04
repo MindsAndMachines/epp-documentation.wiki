@@ -125,11 +125,11 @@ When an <info> command has been processed successfully, the EPP
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts.xml)
 
-    In this case we are sending ``<domain:info>`` for a domain, asking for all details about hosts. Also, let's assume that the registrar who is sending this request, is **not** the sponsoring client of this domain. This is exactly the same request that in the previous example - we just need to assume that it was sent by a non-sponsoring registrar
+    In this case we are sending ``<domain:info>`` for a domain, asking for all details about hosts. Also, let's assume that the registrar who is sending this request, is **not** the sponsoring client of this domain. 
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts_nonsponsoring_client_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000``, giving only the non-optional details about a domain (``<domain:name>`` and ``<domain:roid>``).
+    After successfully processing the request, server will respond with a response containing response code ``2201`` (``authorization error``), stating that the requesting client cannot view any details of given domain as no authorization information has been provided, plus - he is not the sponsoring client.
 
 ===
 
