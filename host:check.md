@@ -1,7 +1,6 @@
 ``<host:check>`` query command has been implemented based on the [RFC 5732, section 3.1.1](http://tools.ietf.org/html/rfc5732#section-3.1.1)
 
 All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/host/check).
-
 ===
 
 Quoting, the previously mentioned RFC:
@@ -54,11 +53,9 @@ elements:
 **Checking availability of a single host**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/single-host-valid-request.xml)
-
 In this case, we are using the command ``<check>`` to check if host ``ns1.example.com`` is in use.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/single-host-valid-response.xml)
-
 As the command is successfully processed, the result code will be 1000, the message inside that result indicating "Command completed successfully".
 
 Inside ``<host:chkData>`` we have only one ``<host:cd>`` entry which holds the response ``<host:name>`` with the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
