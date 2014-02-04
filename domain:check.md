@@ -60,7 +60,7 @@ When a <check> command has been processed successfully, the EPP
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_single_domain_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that domain name was available), a ``<domain:name>`` node containing: 
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that domain name was available), a ``<cd>`` node: 
     
     ```    
     <domain:name avail='1'>domain.tld</domain:name>
@@ -76,4 +76,32 @@ When a <check> command has been processed successfully, the EPP
     * ``example.tld``
     * ``example.secondtld``
     * ``example2.thirdtld``
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_multiple_domains_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and:
+
+    * if name is available (as with ``example.tld``), a ``<domain:cd>`` node:
+
+    ```    
+    <domain:name avail='1'>domain.tld</domain:name>
+    ``` 
+
+    * if name is not available (as with ``example.secondtld``), a ``<domain:cd>`` node:
+
+    ```    
+    <domain:cd>
+      <domain:name avail='0'>example.secondtld</domain:name>
+      <domain:reason>the domain exists</domain:reason>
+    </domain:cd>
+    ``` 
+
+    * if ``tld`` is not supported by given server, a ``<domain:cd>`` node:
+
+    ```
+    <domain:cd>
+      <domain:name avail='0'>example2.thirdtld</domain:name>
+      <domain:reason>zone is not supported</domain:reason>
+    </domain:cd>
+    ```
     
