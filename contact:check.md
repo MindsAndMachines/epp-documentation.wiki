@@ -1,6 +1,6 @@
 ``<contact:check>`` query command has been implemented based on the [RFC 5733, section 3.1.1](http://tools.ietf.org/search/rfc5733#section-3.1.1)
 
-All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/check).
+All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
 ===
 
