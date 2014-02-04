@@ -1,8 +1,8 @@
 * **Session Commands**
  * [[login]]
- * logout
+ * [[logout]]
 
 * **Query Commands**
- * poll
+ * [[poll]]
 
 The remaining Query Commands (`<check>`, `<info>`, `<transfer>`) are described in [[Domain Commands]], [[Contact Commnands]] and [[Host Commands]] sections.
