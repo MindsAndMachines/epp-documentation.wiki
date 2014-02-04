@@ -6,7 +6,6 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 Quoting, the previously mentioned RFC:
 ```
-
    The EPP <info> command is used to retrieve information associated
    with a contact object.  In addition to the standard EPP command
    elements, the <info> command MUST contain a <contact:info> element
@@ -25,34 +24,67 @@ In addition to the standard EPP elements, ``<info>`` command must have:
 As stated in the RFC:
 
 ```
-When a <check> command has been processed successfully, the EPP
-   <resData> element MUST contain a child <contact:chkData> element that
-   identifies the contact namespace.  The <contact:chkData> element
-   contains one or more <contact:cd> elements that contain the following
-   child elements:
+When an <info> command has been processed successfully, the EPP
+   <resData> element MUST contain a child <contact:infData> element that
+   identifies the contact namespace.  The <contact:infData> element
+   contains the following child elements:
 
-   -  A <contact:id> element that identifies the queried object.  This
-      element MUST contain an "avail" attribute whose value indicates
-      object availability (can it be provisioned or not) at the moment
-      the <check> command was completed.  A value of "1" or "true" means
-      that the object can be provisioned.  A value of "0" or "false"
-      means that the object cannot be provisioned.
+   -  A <contact:id> element that contains the server-unique identifier
+      of the contact object.
 
-   -  An OPTIONAL <contact:reason> element that MAY be provided when an
-      object cannot be provisioned.  If present, this element contains
-      server-specific text to help explain why the object cannot be
-      provisioned.  This text MUST be represented in the response
-      language previously negotiated with the client; an OPTIONAL "lang"
-      attribute MAY be present to identify the language if the
-      negotiated value is something other than the default value of "en"
-      (English).
+   -  A <contact:roid> element that contains the Repository Object
+      IDentifier assigned to the contact object when the object was
+      created.
 ```
 
 ===
 
 ### Examples of valid requests
 
-**Checking existence of a single contact:**
+**Requesting information from an existing contact:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info.xml)
+
+    In this case we are asking to ``<info>`` a contact with id ``contact_id`` so that it's information can be viewed.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/contact_info_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a <contact:infData> node: 
+    
+        ```    
+        <contact:infData>
+           <contact:id>contact_id</contact:id>
+        <contact:roid>9-Minds</contact:roid>
+        <contact:status s='ok'>No changes pending</contact:status>
+        <contact:status s='linked'>In use by 2 domains</contact:status>
+        <contact:postalInfo type='int'>
+          <contact:name>TestClient Name</contact:name>
+          <contact:addr>
+            <contact:street>Street</contact:street>
+            <contact:city>City</contact:city>
+            <contact:cc>IE</contact:cc>
+          </contact:addr>
+        </contact:postalInfo>
+        <contact:voice>123456789</contact:voice>
+        <contact:fax>123123123</contact:fax>
+        <contact:email>testcontact+general@no-mail.com</contact:email>
+        <contact:clID>dev1</contact:clID>
+        <contact:crID>dev1</contact:crID>
+        <contact:crDate>2013-08-16T13:34:27.0603Z</contact:crDate>
+        <contact:upDate>2014-02-04T08:51:13.0288Z</contact:upDate>
+        <contact:upID>dev1</contact:upID>
+        <contact:disclose flag='0'>
+          <contact:name type='loc'/>
+          <contact:name type='int'/>
+          <contact:org type='loc'/>
+          <contact:org type='int'/>
+          <contact:addr type='loc'/>
+          <contact:addr type='int'/>
+        </contact:disclose>
+        </contact:infData>
+        ``` 
+
+**Requesting auth information from an existing contact:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_single.xml)
 
@@ -67,8 +99,6 @@ When a <check> command has been processed successfully, the EPP
           <contact:id avail='1'>contact_id</contact:id>
         </contact:cd>
         ``` 
-
-
 **Checking existence of multiple contacts:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_multiple.xml)
