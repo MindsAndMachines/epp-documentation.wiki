@@ -6,8 +6,11 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 Quoting, the previously mentioned RFC:
 ```
-The EPP <info> command is used to retrieve information associated
-   with a contact object.
+
+   The EPP <info> command is used to retrieve information associated
+   with a contact object.  In addition to the standard EPP command
+   elements, the <info> command MUST contain a <contact:info> element
+   that identifies the contact namespace.
 ```
 
 Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:info>`` command to the time of running ``<contact:create>``, somebody else might already create the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
@@ -15,7 +18,8 @@ Please note that this command provides just a ***hint***. Due to the nature of h
 
 ### Request Structure
 In addition to the standard EPP elements, ``<info>`` command must have:
-* a <contact:info> element that identifies the contact namespace.
+* a <contact:id> element that contains the server-unique identifier
+      of the contact object to be queried.
 
 ### Response Structure
 As stated in the RFC:
