@@ -15,5 +15,5 @@ The EPP <check> command is used to determine if an object can be
 
 Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<domain:check>`` command to the time of running ``<domain:create>``, somebody else might already registered the name, in which case the ``<create>`` command will fail with appropriate error message, stating that the name is already taken.
 
-In addition to the standard EPP elements, ``<check>`` commands need to have:
-* One or more ``<domain:name>`` elements that contain the fully qualified names of the domain objects to be queried.
+In addition to the standard EPP elements, ``<check>`` command needs to have:
+* one or more ``<domain:name>`` elements that contain the fully qualified names of the domain objects to be queried.
