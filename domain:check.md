@@ -15,5 +15,35 @@ The EPP <check> command is used to determine if an object can be
 
 Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<domain:check>`` command to the time of running ``<domain:create>``, somebody else might already registered the name, in which case the ``<create>`` command will fail with appropriate error message, stating that the name is already taken.
 
+
+### Request Structure
 In addition to the standard EPP elements, ``<check>`` command needs to have:
 * one or more ``<domain:name>`` elements that contain the fully qualified names of the domain objects to be queried.
+
+### Response Structure
+As stated in the RFC:
+
+```
+When a <check> command has been processed successfully, the EPP
+   <resData> element MUST contain a child <domain:chkData> element that
+   identifies the domain namespace.  The <domain:chkData> element
+   contains one or more <domain:cd> elements that contain the following
+   child elements:
+
+   -  A <domain:name> element that contains the fully qualified name of
+      the queried domain object.  This element MUST contain an "avail"
+      attribute whose value indicates object availability (can it be
+      provisioned or not) at the moment the <check> command was
+      completed.  A value of "1" or "true" means that the object can be
+      provisioned.  A value of "0" or "false" means that the object can
+      not be provisioned.
+
+   -  An OPTIONAL <domain:reason> element that MAY be provided when an
+      object cannot be provisioned.  If present, this element contains
+      server-specific text to help explain why the object cannot be
+      provisioned.  This text MUST be represented in the response
+      language previously negotiated with the client; an OPTIONAL "lang"
+      attribute MAY be present to identify the language if the
+      negotiated value is something other than the default value of "en"
+      (English).
+```
