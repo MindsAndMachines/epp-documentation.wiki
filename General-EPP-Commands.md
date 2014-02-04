@@ -1,3 +1,7 @@
+* Request/Response formats
+ * [[Hello Format]]
+ * [[Greeting Format]]
+
 * **Session Commands**
  * [[login]]
  * [[logout]]
