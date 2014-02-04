@@ -112,6 +112,16 @@ With the current server policy, **no information will be provided** if the reque
 
 ### Examples of valid requests
 
+**request without authorization details (from sponsoring client), omitting hosts attribute:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, omitting ``hosts`` attribute. Also, let's assume that the registrar who is sending this request, is the sponsoring client of this domain.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain. Even though user wasn't asking for the details about hosts, by default, all of those had been returned.
+
 **request without authorization details (from sponsoring client), asking about all hosts:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_all_hosts.xml)
