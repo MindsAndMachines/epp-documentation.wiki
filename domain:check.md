@@ -115,6 +115,8 @@ When a <check> command has been processed successfully, the EPP
 
 ### Examples of invalid requests
 
+**Invalid: not giving a ``tld`` for domain name**
+
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/invalid_check_domain_without_tld.xml)
 
     This is a ``<check>`` request which is specifying only domain name, without a ``tld``.
@@ -129,4 +131,20 @@ When a <check> command has been processed successfully, the EPP
       <domain:reason>zone is not supported</domain:reason>
     </domain:cd>
     ```
-  
+
+
+**Invalid: not asking for any domain names**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/invalid_check_domain_not_specifying_any_name.xml)
+
+    This is a ``<check>`` request which is not asking for any domain names.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/invalid_check_domain_not_specifying_any_name_response.xml)
+
+    After successfully processing the request, server did respond with an error code ``2001`` (``command syntax error``) and an EPP response containing the following message:
+ 
+    ```
+    <result code='2001'>
+      <msg>Command syntax error; at least one name is expected</msg>
+    </result>
+    ```
