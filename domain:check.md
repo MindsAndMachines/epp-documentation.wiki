@@ -62,9 +62,11 @@ When a <check> command has been processed successfully, the EPP
 
     After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that domain name was available), a ``<cd>`` node: 
     
-    ```    
-    <domain:name avail='1'>domain.tld</domain:name>
-    ``` 
+        ```    
+        <domain:cd>
+          <domain:name avail='1'>domain.tld</domain:name>
+        </domain:cd>
+        ``` 
 
 
 **Checking availability of multiple domains:**
@@ -83,25 +85,29 @@ When a <check> command has been processed successfully, the EPP
 
     * if name is available (as with ``example.tld``), a ``<domain:cd>`` node:
 
-    ```    
-    <domain:name avail='1'>domain.tld</domain:name>
-    ``` 
+        ```    
+        <domain:cd>
+          <domain:name avail='1'>example.tld</domain:name>
+        </domain:cd>
+        ``` 
+
+        * please note that there is no ``<domain:reason>`` given in this case.
 
     * if name is not available (as with ``example.secondtld``), a ``<domain:cd>`` node:
 
-    ```    
-    <domain:cd>
-      <domain:name avail='0'>example.secondtld</domain:name>
-      <domain:reason>the domain exists</domain:reason>
-    </domain:cd>
-    ``` 
+        ```    
+        <domain:cd>
+          <domain:name avail='0'>example.secondtld</domain:name>
+          <domain:reason>the domain exists</domain:reason>
+        </domain:cd>
+        ``` 
 
     * if ``tld`` is not supported by given server, a ``<domain:cd>`` node:
 
-    ```
-    <domain:cd>
-      <domain:name avail='0'>example2.thirdtld</domain:name>
-      <domain:reason>zone is not supported</domain:reason>
-    </domain:cd>
-    ```
+        ```
+        <domain:cd>
+          <domain:name avail='0'>example2.thirdtld</domain:name>
+          <domain:reason>zone is not supported</domain:reason>
+        </domain:cd>
+        ```
     
