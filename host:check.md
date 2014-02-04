@@ -53,16 +53,19 @@ elements:
 **Checking availability of a single host**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/single-host-valid-request.xml)
-In this case, we are using the command ``<check>`` to check if host ``ns1.example.com`` is in use.
+
+    In this case, we are using the command ``<check>`` to check if host ``ns1.example.com`` is in use.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/single-host-valid-response.xml)
-As the command is successfully processed, the result code will be 1000, the message inside that result indicating "Command completed successfully".
 
-Inside ``<host:chkData>`` we have only one ``<host:cd>`` entry which holds the response ``<host:name>`` with the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
+    As the command is successfully processed, the result code will be 1000, the message inside that result indicating "Command completed successfully".
+
+    Inside ``<host:chkData>`` we have only one ``<host:cd>`` entry which holds the response ``<host:name>`` with the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
 
 
 **Checking availability for multiple hosts**
 
 * [Request]()
 * [Response]()
+
 ### Examples of invalid requests
