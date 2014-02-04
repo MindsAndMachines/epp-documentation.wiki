@@ -4,7 +4,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 ===
 
-This is how the ``<check>`` command is being described in the RFC: 
+Quoting, the previously mentioned RFC:
 ```
 The EPP <check> command is used to determine if an object can be
    provisioned within a repository.  It provides a hint that allows a
@@ -17,7 +17,7 @@ Please note that this command provides just a ***hint***. Due to the nature of h
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<check>`` command needs to have:
+In addition to the standard EPP elements, ``<check>`` command must have:
 * one or more ``<domain:name>`` elements that contain the fully qualified names of the domain objects to be queried.
 
 ### Response Structure
@@ -47,3 +47,22 @@ When a <check> command has been processed successfully, the EPP
       negotiated value is something other than the default value of "en"
       (English).
 ```
+
+
+### Examples
+
+**Checking availability of single domain**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_single_domain.xml)
+
+    In this case we are asking to ``<check>`` if domain with name ``domain.tld`` is available to be provisioned.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/check/check_single_domain_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that domain name was available), a ``<domain:name>`` node containing: 
+    
+    ```    
+    <domain:name avail='1'>domain.tld</domain:name>
+    ``` 
+
+
