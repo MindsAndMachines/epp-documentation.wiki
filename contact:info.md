@@ -17,7 +17,7 @@ Please note that this command provides just a ***hint***. Due to the nature of h
 
 ### Request Structure
 In addition to the standard EPP elements, ``<info>`` command must have:
-* a <contact:id> element that contains the server-unique identifier
+* a ``<contact:id>`` element that contains the server-unique identifier
       of the contact object to be queried.
 
 ### Response Structure
