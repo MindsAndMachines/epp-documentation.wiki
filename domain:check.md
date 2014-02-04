@@ -13,5 +13,5 @@ The EPP <check> command is used to determine if an object can be
    ultimately a matter of server policy.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<domain:check>`` command to the time of running ``<domain:create>``, somebody else might had already registered the name, in which case the ``<create>`` command will fail with appropriate error message, stating that the name is already taken.
+Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<domain:check>`` command to the time of running ``<domain:create>``, somebody else might already registered the name, in which case the ``<create>`` command will fail with appropriate error message, stating that the name is already taken.
 
