@@ -12,6 +12,7 @@ As stated in the previously mentioned RFC:
     ```   
 
 ### Request Structure
+
     ```
     In addition to the standard EPP command elements, the 
     <create> command MUST contain a <host:create> element 
