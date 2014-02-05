@@ -107,14 +107,14 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid.xml)
 
-    In this case we are asking to ``<check>`` if a contact with is available to be provisioned but without providing a required contact id parameter.
+    In this case we are asking to ``<check>`` if a contact is available to be provisioned but without providing a required contact id parameter.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
+    After successfully processing the request, server will respond with a response code ``2001`` and an appropriate message within the ``<msg>`` node: 
     
 ```            
-        <contact:cd>
-          <contact:id avail='1'>contact_id</contact:id>
-        </contact:cd>
+        <result code='2001'>
+            <msg>Command syntax error</msg>
+        </result>
 ```
