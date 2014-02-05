@@ -31,27 +31,15 @@ known to the server before the host object can be created.
 
 ### Request Structure
 
-As stated in the RFC:
-```
-In addition to the standard EPP command elements, the <create> command
-MUST contain a <host:create> element that identifies the host namespace. 
-The <host:create> element contains the following child elements:
+The ``<create>`` MUST contain a ``<host:create>`` element that identifies the host namespace, which contains:
 
--  A <host:name> element that contains the fully qualified name of
-   the host object to be created.
-
--  Zero or more <host:addr> elements that contain the IP addresses to
-   be associated with the host.  Each element MAY contain an "ip"
-   attribute to identify the IP address format.  Attribute value "v4"
-   is used to note IPv4 address format.  Attribute value "v6" is used
-   to note IPv6 address format.  If the "ip" attribute is not
-   specified, "v4" is the default attribute value.
-```
+* A ``<host:name>`` element that contains the fully qualified name of the host object to be created.
+* Zero or more ``<host:addr>`` elements that contain the IP addresses to be associated with the host.  Each element MAY contain an "ip" attribute to identify the IP address format.  Attribute value "v4" is used to note IPv4 address format.  Attribute value "v6" is used to note IPv6 address format.  If the "ip" attribute is not specified, "v4" is the default attribute value.
 
 ### Response Structure
 
 When a ``<create>`` command has been processed successfully, the EPP ``<resData>`` element MUST contain a child ``<host:creData>`` element that identifies the host namespace. The ``<host:creData>`` element contains the following child elements:
 
 * A ``<host:name>`` containing the fully qualified name of the host object.
-* A ``<host:crDate>`` element that contains the date and time of host-object creation.
+* A ``<host:crDate>`` containing the date and time of host-object creation.
 
