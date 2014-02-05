@@ -4,8 +4,20 @@ From [RFC 5730](http://tools.ietf.org/html/rfc5730#page-20):
 The EPP <login> command is used to establish a session with an EPP
    server in response to a greeting issued by the server.  A <login>
    command MUST be sent to a server before any other EPP command to
-   establish an ongoing session.
-   
+   establish an ongoing session.  A server operator MAY limit the number
+   of failed login attempts N, 1 <= N <= infinity, after which a login
+   failure results in the connection to the server (if a connection
+   exists) being closed.
+
+   A client identifier and initial password MUST be created on the
+   server before a client can successfully complete a <login> command.
+   The client identifier and initial password MUST be delivered to the
+   client using an out-of-band method that protects the identifier and
+   password from inadvertent disclosure.
+
+   In addition to the standard EPP command elements, the <login> command
+   contains the following child elements:
+
    -  A <clID> element that contains the client identifier assigned to
       the client by the server.
 
@@ -16,19 +28,27 @@ The EPP <login> command is used to establish a session with an EPP
       password to be assigned to the client for use with subsequent
       <login> commands.  The value of this element is case sensitive.
 
-   -  An OPTIONAL <svcs> with <svcExtension> child element that contains one or more <extURI> elements
+(!)-  An <options> element that contains the following child elements:
+
+      -  A <version> element that contains the protocol version to be
+         used for the command or ongoing server session.
+
+      -  A <lang> element that contains the text response language to be
+         used for the command or ongoing server session commands.
+
+      The values of the <version> and <lang> elements MUST exactly match
+      one of the values presented in the EPP greeting.
+
+(!)-  A <svcs> element that contains one or more <objURI> elements that
+      contain namespace URIs representing the objects to be managed
+      during the session.  The <svcs> element MAY contain an OPTIONAL
+      <svcExtension> element that contains one or more <extURI> elements
       that identify object extensions to be used during the session.
-      
-   -  An OPTIONAL <clTRID> (client transaction identifier) element that
-      MAY be used to uniquely identify the command to the client.
-      Clients are responsible for maintaining their own transaction
-      identifier space to ensure uniqueness.
 ```
 
 Implementation notes:
  * `<options>` element is not required (nor supported).
  * `<objURI>` child elements within `<svcs>` element are not required (nor supported).
- * `<clTRID>` element is optional, but it is highly recommended to use it in the requests.
 
 Example request:
  * [Login request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/login_request.xml)
