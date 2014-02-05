@@ -54,11 +54,11 @@ The host should check the string syntactically for a dotted-decimal number befor
 
 Host Status Values are explained in the exert from RFC5372 below:
 
-'''
+```
 A host object MUST always have at least one associated status value.Status values MAY be set only by the client that sponsors a host object and by the server on which the object resides. A client can change the status of a host object using the EPP <update> command. Each status value MAY be accompanied by a string of human-readable text that describes the rationale for the status applied to the object.
 
 A client MUST NOT alter status values set by the server.  A server MAY alter or override status values set by a client, subject to local server policies.  The status of an object MAY change as a result of either a client-initiated transform command or an action performed by a server operator. Status values that can be added or removed by a client are prefixed with "client".  Corresponding status values that can be added or removed by a server are prefixed with "server".  Status values that do not begin with either "client" or "server" are server-managed.
-'''
+```
 
 #### Status Value descriptions: 
 
@@ -67,7 +67,7 @@ A client MUST NOT alter status values set by the server.  A server MAY alter or 
 Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
 ```
-* Setting during a _create_ command
+* Setting during a CREATE command
 
 </create>
  <host:create
@@ -77,7 +77,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
    <host:status s="clientDeleteProhibited"/> 
 </host:create>
 
-* Setting during an _update_ command
+* Setting during an UPDATE command
 
        <update>
          <host:update
@@ -90,7 +90,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
          </host:update>
       </update>
 
-* When either is set for a given host the following should return when the _info_ command is run.
+* When either is set for a given host the following should return when the INFO command is run.
 
 <host:status s="clientUpdateProhibited"/> and/or <host:status s="clientUpdateProhibited"/>
 
