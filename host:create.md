@@ -49,3 +49,7 @@ When a ``<create>`` command has been processed successfully, the EPP ``<resData>
 * A ``<host:name>`` containing the fully qualified name of the host object.
 * A ``<host:crDate>`` containing the date and time of host-object creation.
 
+### Examples of valid requests
+
+### Examples of invalid requests
+
