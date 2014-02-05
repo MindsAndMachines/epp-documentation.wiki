@@ -51,7 +51,7 @@ In addition to the standard EPP elements, ``<create>`` command must have:
       the schema allows new mechanisms to be defined in new schemas.
 ```
 
-There is also some OPTIONAL <contact:transfer> elements that can be included, which as stated in the RFC:
+There are also some **OPTIONAL** ``<contact:transfer>`` elements that can be included, which as stated in the RFC:
 
 ```
    -  An OPTIONAL <contact:org> element that contains the name of the
