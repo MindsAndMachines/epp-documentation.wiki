@@ -111,3 +111,19 @@ elements:
         <msg>Command syntax error</msg>
     </result>
     ```
+
+** Invalid: ``<host:name>`` tag empty
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-empty-hostname-request.xml)
+
+    This is a ``<host:check>`` request with an empty ``<host:name>`` tag.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-empty-hostname-response.xml)
+
+    After successfully processing the request, the server responds with a 2003 error code (``Required parameter missing``)
+
+    ```
+    <result code='2003'>
+      <msg>Required parameter missing</msg>
+    </result>
+    ```
