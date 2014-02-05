@@ -49,3 +49,9 @@ The <host:create> element contains the following child elements:
 ```
 
 ### Response Structure
+
+When a ``<create>`` command has been processed successfully, the EPP ``<resData>`` element MUST contain a child ``<host:creData>`` element that identifies the host namespace. The ``<host:creData>`` element contains the following child elements:
+
+* A ``<host:name>`` containing the fully qualified name of the host object.
+* A ``<host:crDate>`` element that contains the date and time of host-object creation.
+
