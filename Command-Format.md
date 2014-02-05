@@ -20,7 +20,7 @@ An EPP client interacts with an EPP server by sending a command to
       identifier space to ensure uniqueness.
 ```
 
-Implementation notes:
+### Implementation notes:
  * `<clTRID>` element is optional, but it is highly recommended to use it in the requests.
 
 Example request:
