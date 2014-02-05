@@ -110,7 +110,17 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-request.xml)
 
+    Transform command sent to create a host, for which we are not authorized
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-response.xml)
+
+    After the request is successfully processed, we receive back a response with result code ``2201 (Authorization error)``.
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error</msg>
+    </result>
+    ```
 
 **Invalid: Host name empty**
 
