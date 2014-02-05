@@ -1,0 +1,128 @@
+``<domain:transfer>`` provides a ``request`` operation which allows to request the transfer of a domain. Command has been implemented based on the [RFC 5731, section 3.2.4](http://tools.ietf.org/html/rfc5731#section-3.2.4), and the overall concept of transferring objects is described in [RFC 5730, 2.9.3.4](http://tools.ietf.org/html/rfc5730#section-2.9.3.4)
+
+All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/domain/transfer/request).
+
+===
+
+Quoting, the previously mentioned RFCs:
+
+```
+   The EPP <transfer> command is used to manage changes in client
+   sponsorship of an existing object.  Clients can initiate a transfer
+   request, cancel a transfer request, approve a transfer request, and
+   reject a transfer request using the "op" command attribute.
+
+   A client who wishes to assume sponsorship of a known object from
+   another client uses the <transfer> command with the value of the "op"
+   attribute set to "request".
+
+   (...)
+
+   Once a transfer request has been received by the server, the server
+   MUST notify the current sponsoring client of the requested transfer
+   either by queuing a service message for retrieval via the <poll>
+   command or by using an out-of-band mechanism to inform the client of
+   the request.
+```
+
+
+
+### Request Structure
+In addition to the standard EPP elements, ``<transfer>`` commands with an ``op`` of ``request`` commands MUST have:
+
+* a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.
+* an OPTIONAL ``<domain:period>`` element that contains the number of
+      units to be added to the registration period of the domain object
+      at completion of the transfer process.  This element can only be
+      used when a transfer is requested, and it MUST be ignored if used
+      otherwise.  The number of units available MAY be subject to limits
+      imposed by the server.
+* a ``<domain:authInfo>`` element that contains authorization
+      information associated with the domain object or authorization
+      information associated with the domain object's registrant or
+      associated contacts.  An OPTIONAL ``roid`` attribute MUST be used to
+      identify the registrant or contact object if and only if the given
+      authInfo is associated with a registrant or contact object, and
+      not the domain object itself.
+
+
+**Points of Interest**:
+* as stated above, when requesting a transfer of a domain, registrar can optionally request an extension of the registration term for given domain. What is important to have in mind, is that this information is subject to ``tld`` specific settings, thus:
+   * it can be omitted and it this case the default length of extension for given zone will apply
+   * if given value for extension period is less then the default value for given zone (i.e. registrar is requesting for an extension of 1 year, but all domains getting transferred in give zone are getting extended by 2 years), then the zone settings will apply.
+   * if given value for extension is greater than the value specified at the zone level, this is for how long the domain will get extended.
+
+* length of the extension of registration period when domains are getting transferred is being specified by the owner of given ``tld`` and can differ from one zone to the other.
+
+* if the requesting client has specified invalid ``<domain:authInfo>`` details (or didn't give those at all), there are two possible outcomes:
+    * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
+    * if that registrar is allowing requests without invalid / missing ``authInfo``, it will create a pending transfer, which will need to be explicitly approved or rejected by the owning client. 
+
+### Response Structure
+As stated in the RFC:
+
+```
+When a <transfer> command has been processed successfully, the EPP
+   <resData> element MUST contain a child <domain:trnData> element that
+   identifies the domain namespace.  The <domain:trnData> element
+   contains the same child elements defined for a transfer query
+   response.
+
+   -  A <domain:name> element that contains the fully qualified name of
+      the domain object.
+
+   -  A <domain:trStatus> element that contains the state of the most
+      recent transfer request.
+
+   -  A <domain:reID> element that contains the identifier of the client
+      that requested the object transfer.
+
+   -  A <domain:reDate> element that contains the date and time that the
+      transfer was requested.
+
+   -  A <domain:acID> element that contains the identifier of the client
+      that SHOULD act upon a PENDING transfer request.  For all other
+      status types, the value identifies the client that took the
+      indicated action.
+
+   -  A <domain:acDate> element that contains the date and time of a
+      required or completed response.  For a PENDING request, the value
+      identifies the date and time by which a response is required
+      before an automated response action will be taken by the server.
+      For all other status types, the value identifies the date and time
+      when the request was completed.
+
+   -  An OPTIONAL <domain:exDate> element that contains the end of the
+      domain object's validity period if the <transfer> command caused
+      or causes a change in the validity period.
+```
+
+===
+
+### Examples of valid requests
+**Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``request`` is dependent on whether the client who is sending the request has provided the auth info for given domain.
+
+**requesting domain transfer and providing a valid ``authInfo`` for given domain:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, omitting ``hosts`` attribute. Also, let's assume that the registrar who is sending this request, is the sponsoring client of this domain.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain. Even though user wasn't asking for the details about hosts, by default, all of those had been returned.
+
+**requesting domain transfer while domain is already pending transfer**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_without_extension.xml)
+
+    In this case we are sending ``<domain:transfer>`` request for a domain, not knowing that given domain is already pending acceptation of another transfer request.
+
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_without_extension_pending_transfer_response.xml)
+
+    Server responds with error code **``2300``** (**``object pending transfer``**).
+
+===
+
+### Examples of invalid requests
