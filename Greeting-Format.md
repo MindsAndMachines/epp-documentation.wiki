@@ -5,8 +5,8 @@ An EPP server responds to a successful connection and <hello> element
    by returning a <greeting> element to the client.
 ```
 
-Example response:
+### Example response
  * [Greeting Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/greeting_response.xml)
 
-See also:
+### See also
  * [[Hello Format]]
