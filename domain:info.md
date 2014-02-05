@@ -111,7 +111,7 @@ With the current server policy, **no information will be provided** if the reque
 ===
 
 ### Examples of valid requests
-* **Please note**: processing of ``<domain:info>`` requests is dependent on whether the client who is sending the request is the sponsoring client of given domain or not. As this information is not directly visible in the requests, all of the examples below had been annotated whether that request would have been sent by the sponsoring client or not.
+**Please note**: processing of ``<domain:info>`` requests is dependent on whether the client who is sending the request is the sponsoring client of given domain or not. As this information is not directly visible in the requests, all of the examples below had been annotated whether that request would have been sent by the sponsoring client or not.
 
 **request without authorization details (from sponsoring client), omitting hosts attribute:**
 
