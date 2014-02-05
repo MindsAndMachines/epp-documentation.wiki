@@ -67,7 +67,7 @@ Status Value descriptions:
 
 Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
-'''
+```
 Setting during during a **create** command
 
 </create>
@@ -97,6 +97,6 @@ Setting during an **update** command
 
 When either is set for a given host the following should return when the **info** command is run.
 
-'''
+```
 
 
