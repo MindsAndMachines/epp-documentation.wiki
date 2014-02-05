@@ -1,6 +1,8 @@
 * **General info**
  * [[Hello Format]]
  * [[Greeting Format]]
+ * [[Commmand Format]]
+ * [[Response Format]]
 
 * **Session Commands**
  * [[login]]
