@@ -67,17 +67,17 @@ A client MUST NOT alter status values set by the server.  A server MAY alter or 
 Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
 ```
-* Setting during a **create** command
+* Setting during a _create_ command
 
 </create>
  <host:create
   xmlns:host="urn:ietf:params:xml:ns:host-1.0">
    <host:name>ns1.example.com</host:name>
    <host:addr ip="v4">192.0.2.2</host:addr>
-   ** <host:status s="clientDeleteProhibited"/> **
+   <host:status s="clientDeleteProhibited"/> 
 </host:create>
 
-* Setting during an **update** command
+* Setting during an _update_ command
 
        <update>
          <host:update
@@ -85,14 +85,14 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
            <host:name>ns1.example.com</host:name>
            <host:add>
              <host:addr ip="v4">192.0.2.22</host:addr>
-             ** <host:status s="clientUpdateProhibited"/> **
+             <host:status s="clientUpdateProhibited"/>
            </host:add>
          </host:update>
       </update>
 
-* When either is set for a given host the following should return when the **info** command is run.
+* When either is set for a given host the following should return when the _info_ command is run.
 
-** <host:status s="clientUpdateProhibited"/> ** and/or ** <host:status s="clientUpdateProhibited"/> **
+<host:status s="clientUpdateProhibited"/> and/or <host:status s="clientUpdateProhibited"/>
 
 ```
 
