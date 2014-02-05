@@ -4,7 +4,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 ===
 
-As stated in the previously mentioned RFC:
+Quoting the previously mentioned RFC:
 
 ```
 The EPP <create> command provides a transform operation that allows a
@@ -13,6 +13,7 @@ client to create a host object.
 
 ### Request Structure
 
+As stated in the RFC:
 ```
 In addition to the standard EPP command elements, the <create> command
 MUST contain a <host:create> element that identifies the host namespace. 
