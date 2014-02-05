@@ -61,7 +61,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_single_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
+    After successfully processing the request, server will respond with a response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
     
 ```            
         <contact:cd>
@@ -81,7 +81,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_multiple_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and:
+    After successfully processing the request, server will respond with a response code ``1000`` and:
 
     * if id is available (as with ``another_contact_id``), a ``<contact:cd>`` node with:
 
