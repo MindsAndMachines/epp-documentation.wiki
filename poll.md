@@ -18,6 +18,19 @@ EPP <poll> Command
    retrieval.
 ```
 
+### The list of cases when Poll Messages are generated
+* Domain Application is cancelled
+* Domain Application is rejected
+* Domain Application is approved
+* When TLD credit for a registrar drops below a set threshold (if notification is enabled)
+* Once a day balance and credit limit notification (if enabled)
+* Transfer request expires (domain owner, transfer requester)
+* Domain transfer request created (domain owner, transfer requester)
+* Domain transfer request automatically approved (domain owner)
+* Domain transfer rejected (domain owner, transfer requester, transfer rejecter - if rejecting on behalf)
+* Domain transfer approved (former domain owner, new domain owner)
+* Domain transfer cancelled (domain owner, transfer requester, transfer rejecter - if cancelling on behalf)
+
 ### Example poll 'request' request
 * [Poll 'request' request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_request_request.xml)
 
