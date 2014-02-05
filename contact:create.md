@@ -95,7 +95,7 @@ As stated in the RFC:
 
 ### Example of a valid contact create request
 
-**Valid create contact request to provision a new contact id:**
+**Valid contact create request to provision a new contact id:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create.xml)
 
@@ -115,13 +115,13 @@ As stated in the RFC:
  
 ===
 
-### Example of an invalid create contact request:
+### Examples of an invalid contact create request:
 
 **Requesting a contact create query with a missing required parameter:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid.xml)
 
-    In this case we are asking to create a ``<contact>`` a contact with id ``contact_id``.
+    In this case we are asking to create a ``<contact>`` but with the required parameter contact id missing.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid_response.xml)
 
@@ -130,5 +130,22 @@ As stated in the RFC:
 ```    
         <result code='2003'>
             <msg>Required parameter missing</msg>
+        </result>
+```
+
+
+**Requesting a contact create query with an already existing contact id:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_duplicate.xml)
+
+    In this case we are asking to create a ``<contact>`` but with the required parameter contact id already provisioned to an existing contact.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_duplicate_response.xml)
+
+    After processing the request, server will respond with a response containing response code ``2302`` and an appropriate message with the <result> node: 
+    
+```    
+        <result code='2302'>
+            <msg>Object exists</msg>
         </result>
 ```
