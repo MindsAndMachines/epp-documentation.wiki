@@ -78,7 +78,7 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_response.xml)
 
-    The response will contain a result code of ``1000``, in addition to a ``<resData>`` node
+    The response will contain a result code of ``1000``, in addition to a ``<resData>`` node:
 ```
                 <resData>
                   <contact:trnData
@@ -95,9 +95,9 @@ As stated in the RFC:
 
 ===
 
-### Example of an invalid request
+### Example of an request on our system, which does **NOT** support contact transfer query requests:
 
-**Requesting information for a contact that does not exist:**
+**Requesting transfer query for a contact on a system that does **NOT** support them:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid.xml)
 
