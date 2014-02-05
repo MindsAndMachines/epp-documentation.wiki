@@ -68,3 +68,9 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nonexisting_host.xml)
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_nonexisting_host.xml)
+
+**Requesting multiple host info**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_multiple_host_invalid.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_multiple_host_invalid.xml)
