@@ -1,4 +1,4 @@
-From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.5) - differences are marked with `(!)` and explained in detail in implementation notes:
+From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.5) - differences are marked with `(!)` and explained in detail in [implementation notes](.#Implementation_notes):
 
 ```
 An EPP client interacts with an EPP server by sending a command to
@@ -23,8 +23,8 @@ An EPP client interacts with an EPP server by sending a command to
 ### Implementation notes:
  * `<clTRID>` element is optional, but it is highly recommended to use it in the requests.
 
-Example request:
+### Example request:
  * [Generic request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_command_request.xml)
 
-See also:
+### See also:
  * [[Response Format]]
