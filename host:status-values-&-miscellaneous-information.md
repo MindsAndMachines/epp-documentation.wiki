@@ -202,7 +202,7 @@ This is the normal status value for an object that has no pending operations or 
 
 - pendingCreate, pendingDelete, pendingTransfer & pendingUpdate
 
-**Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command.Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> command.  Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
+**Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command or EPP <transfer> command. Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
 
 
 
