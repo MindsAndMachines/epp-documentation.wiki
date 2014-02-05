@@ -106,7 +106,17 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nonexisting_host.xml)
 
+    Request info for a host that doesn't exist in the server (``ns1.example.com``).
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_nonexisting_host.xml)
+
+    In this case, server will return a 2303 error code with an error message ``Object does not exist``
+
+    ```
+    <result code='2303'>
+      <msg>Object does not exist</msg>
+    </result>
+    ```
 
 **Requesting multiple host info**
 
