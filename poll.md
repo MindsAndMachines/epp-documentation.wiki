@@ -1,0 +1,26 @@
+From RFC 5730:
+
+```
+EPP <poll> Command
+
+   The EPP <poll> command is used to discover and retrieve service
+   messages queued by a server for individual clients.  If the message
+   queue is not empty, a successful response to a <poll> command MUST
+   return the first message from the message queue.  Each response
+   returned from the server includes a server-unique message identifier
+   that MUST be provided to acknowledge receipt of the message, and a
+   counter that indicates the number of messages in the queue.  After a
+   message has been received by the client, the client MUST respond to
+   the message with an explicit acknowledgement to confirm that the
+   message has been received.  A server MUST dequeue the message and
+   decrement the queue counter after receiving acknowledgement from the
+   client, making the next message in the queue (if any) available for
+   retrieval.
+```
+
+### Example poll 'request' request
+* [Poll 'request' request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_request_request.xml)
+
+### Example poll 'request' responses
+* [Poll 'request' response (no messages)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_request_no_messages_response.xml)
+* [Poll 'request' response (with message)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_request_message_response.xml)
