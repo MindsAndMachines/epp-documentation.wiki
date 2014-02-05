@@ -95,3 +95,19 @@ elements:
     ```
 
 ### Examples of invalid requests
+
+**Invalid: not asking for any host name**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-no-host-names-request.xml)
+
+    This is a ``<host:check>`` request with no names.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-no-host-names-response.xml)
+
+    After successfully processing the request, the server responds with a 2001 error code (``Command syntax error``)
+
+    ```
+    <result code='2001'>
+        <msg>Command syntax error</msg>
+    </result>
+    ```
