@@ -28,7 +28,7 @@ When a <check> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:chkData> element that
    identifies the contact namespace.
 ```
-The <contact:chkData> element contains one or more <contact:cd> elements that contain the following required child element:
+The ``<contact:chkData>`` element contains one or more ``<contact:cd>`` elements that contain the following required child element:
 ```
    -  A <contact:id> element that identifies the queried object.  This
       element MUST contain an "avail" attribute whose value indicates
@@ -37,7 +37,7 @@ The <contact:chkData> element contains one or more <contact:cd> elements that co
       that the object can be provisioned.  A value of "0" or "false"
       means that the object cannot be provisioned.
 ```
-There is also an **OPTIONAL** <contact:reason> response element, which is **NOT SUPPORTED** by our system:
+There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **NOT SUPPORTED** by our system:
 ```
    -  An OPTIONAL <contact:reason> element that MAY be provided when an
       object cannot be provisioned.  If present, this element contains
