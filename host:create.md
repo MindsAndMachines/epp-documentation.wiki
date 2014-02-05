@@ -14,10 +14,9 @@ client to create a host object.
 ### Request Structure
 
 ```
-In addition to the standard EPP command elements, the 
-<create> command MUST contain a <host:create> element 
-that identifies the host namespace.  The <host:create>
-element contains the following child elements:
+In addition to the standard EPP command elements, the <create> command
+MUST contain a <host:create> element that identifies the host namespace. 
+The <host:create> element contains the following child elements:
 
 -  A <host:name> element that contains the fully qualified name of
    the host object to be created.
