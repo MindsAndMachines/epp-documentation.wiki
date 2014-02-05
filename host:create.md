@@ -34,11 +34,22 @@ known to the server before the host object can be created.
 The ``<create>`` MUST contain a ``<host:create>`` element that identifies the host namespace, which contains:
 
 * A ``<host:name>`` element that contains the fully qualified name of the host object to be created.
-* Zero or more ``<host:addr>`` elements that contain the IP addresses to be associated with the host.  Each element MAY contain an "ip" attribute to identify the IP address format.  Attribute value "v4" is used to note IPv4 address format.  Attribute value "v6" is used to note IPv6 address format.  If the "ip" attribute is not specified, "v4" is the default attribute value.
+* Zero or more ``<host:addr>`` elements that contain the IP addresses to be associated with the host. The default IP address format will be IPv4, unless otherwise stated in the ``ip`` attribute:
+    * ``<host:addr>``: Will expect the IP address to be in IPv4 format.
+    * ``<host:addr ip="v4">``: Will expect the IP address to be in IPv4 format.
+    * ``<host:addr ip="v6">``: Will expect the IP address to be in IPv6 format.
+
+    - Examples:
+
+    ```
+    <host:addr ip="v4">192.0.2.2</host:addr>
+    <host:addr ip="v4">192.0.2.29</host:addr>
+    <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
+    ```
 
 ### Response Structure
 
-When a ``<create>`` command has been processed successfully, the EPP ``<resData>`` element MUST contain a child ``<host:creData>`` element that identifies the host namespace. The ``<host:creData>`` element contains the following child elements:
+When a ``<create>`` command has been processed successfully, the EPP ``<resData>`` element MUST contain a child ``<host:creData>`` element that identifies the host namespace and contains:
 
 * A ``<host:name>`` containing the fully qualified name of the host object.
 * A ``<host:crDate>`` containing the date and time of host-object creation.
