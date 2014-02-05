@@ -57,6 +57,12 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 ### Examples of invalid requests
 
+**Requesting info for an empty host name**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nohostname.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_nohostname.xml)
+
 **Requesting one non-existing host info**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nonexisting_host.xml)
