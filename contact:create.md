@@ -51,7 +51,7 @@ In addition to the standard EPP elements, ``<create>`` command must have:
       the schema allows new mechanisms to be defined in new schemas.
 ```
 
-There are also some **OPTIONAL** ``<contact:transfer>`` elements that can be included, which as stated in the RFC:
+There are also some **OPTIONAL** ``<contact:create>`` elements that can be included, which are stated in the RFC as:
 
 ```
    -  An OPTIONAL <contact:org> element that contains the name of the
@@ -75,79 +75,55 @@ There are also some **OPTIONAL** ``<contact:transfer>`` elements that can be inc
 
 ```
 
-
 ### Response Structure
 As stated in the RFC:
 
 ```
-   When a <transfer> query command has been processed successfully, the
-   EPP <resData> element MUST contain a child <contact:trnData> element
-   that identifies the contact namespace.  The <contact:trnData> element
+ When a <create> command has been processed successfully, the EPP
+   <resData> element MUST contain a child <contact:creData> element that
+   identifies the contact namespace.  The <contact:creData> element
    contains the following child elements:
 
    -  A <contact:id> element that contains the server-unique identifier
-      for the queried contact.
+      for the created contact.
 
-   -  A <contact:trStatus> element that contains the state of the most
-      recent transfer request.
-
-   -  A <contact:reID> element that contains the identifier of the
-      client that requested the object transfer.
-
-   -  A <contact:reDate> element that contains the date and time that
-      the transfer was requested.
-
-   -  A <contact:acID> element that contains the identifier of the
-      client that SHOULD act upon a PENDING transfer request.  For all
-      other status types, the value identifies the client that took the
-      indicated action.
-
-   -  A <contact:acDate> element that contains the date and time of a
-      required or completed response.  For a pending request, the value
-      identifies the date and time by which a response is required
-      before an automated response action SHOULD be taken by the server.
-      For all other status types, the value identifies the date and time
-      when the request was completed.
+   -  A <contact:crDate> element that contains the date and time of
+      contact-object creation.
 ```
 
 ===
 
-### Example of a valid request
+### Example of a valid contact create request
 
-**Requesting transfer from an existing contact:**
+**Valid create contact request to provision a new contact id:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create.xml)
 
-    In this case we are asking to ``<transfer>`` a contact with id ``contact_id`` so that it's information can be viewed.
+    In this case we are asking to ``<create>`` a contact with id ``contact_id`` so that a new contact id can be provisioned.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_response.xml)
 
     The response will contain a result code of ``1000``, in addition to a ``<resData>`` node:
 ```
-                <resData>
-                  <contact:trnData
-                       xmlns:contact="urn:ietf:params:xml:ns:contact-1.0">
-                        <contact:id>contact_id</contact:id>
-                        <contact:trStatus>pending</contact:trStatus>
-                        <contact:reID>ClientX</contact:reID>
-                        <contact:reDate>2000-06-06T22:00:00.0Z</contact:reDate>
-                        <contact:acID>ClientY</contact:acID>
-                        <contact:acDate>2000-06-11T22:00:00.0Z</contact:acDate>
-                      </contact:trnData>
-                </resData>  
+    <resData>
+      <contact:creData xmlns:contact='urn:ietf:params:xml:ns:contact-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:contact-1.0 contact-1.0.xsd'>
+        <contact:id>new_contact_id</contact:id>
+        <contact:crDate>2014-02-04T11:37:26.0783Z</contact:crDate>
+      </contact:creData>
+    </resData>
 ```
-
+ 
 ===
 
-### Example of a request on our system, which does **NOT** support contact transfer query requests:
+### Example of an invalid create contact request:
 
-**Requesting transfer query for a contact on a system that does NOT support them:**
+**Requesting a contact create query with a missing required parameter:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid.xml)
 
-    In this case we are asking to query a ``<transfer>`` a contact with id ``contact_id``.
+    In this case we are asking to create a ``<contact>`` a contact with id ``contact_id``.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_not_supported_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid_response.xml)
 
     After processing the request, server will respond with a response containing response code ``2102`` and a an appropriate message with the <result> node: 
     
