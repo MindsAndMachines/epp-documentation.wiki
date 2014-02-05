@@ -58,4 +58,4 @@ The EPP <login> command is used to establish a session with an EPP
  * [Login failed response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/login_failed_response.xml)
 
 ### See also
- * [[Logout]]
+ * [[logout]]
