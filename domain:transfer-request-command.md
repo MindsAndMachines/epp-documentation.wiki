@@ -102,6 +102,17 @@ When a <transfer> command has been processed successfully, the EPP
 ### Examples of valid requests
 **Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``request`` is dependent on whether the client who is sending the request has provided the auth info for given domain.
 
+
+**requesting domain transfer without providing an ``authInfo`` details:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_without_extension.xml)
+
+    In this case we are sending ``<domain:transfer>`` for a domain, without giving ``authInfo`` details for it.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_without_extension_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code **``1001``** (**``Command completed successfully; action pending``**). Everything was processed successfully and transfer request is pending action from the registrar owning the domain.
+
 **requesting domain transfer and providing a valid ``authInfo`` for given domain:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_with_authorization_without_extension.xml)
