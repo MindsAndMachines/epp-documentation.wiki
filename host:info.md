@@ -51,6 +51,14 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 **Requesting one host's info**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_valid.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_valid.xml)
+
+### Examples of invalid requests
+
+**Requesting one non-existing host info**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nonexisting_host.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_nonexisting_host.xml)
