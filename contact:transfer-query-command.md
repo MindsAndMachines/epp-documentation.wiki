@@ -22,7 +22,7 @@ In addition to the standard EPP elements, ``<transfer>`` command must have:
 * a ``<contact:id>`` element that contains the server-unique identifier
       of the contact object to be queried.
 
-There is also an OPTIONAL <contact:authInfo> element, which as stated in the RFC:
+There is also an OPTIONAL ``<contact:authInfo>`` element, which as stated in the RFC:
 ```
    -  An OPTIONAL <contact:authInfo> element that contains authorization
       information associated with the contact object.  If this element
