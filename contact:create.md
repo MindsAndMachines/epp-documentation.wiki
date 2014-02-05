@@ -83,7 +83,7 @@ As stated in the RFC:
    <resData> element MUST contain a child <contact:creData> element that
    identifies the contact namespace.  
 ```
-The <contact:creData> element contains the following child elements:
+The ``<contact:creData>`` element contains the following child elements:
 ```
    -  A <contact:id> element that contains the server-unique identifier
       for the created contact.
