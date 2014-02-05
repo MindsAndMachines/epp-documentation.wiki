@@ -93,7 +93,16 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-response.xml)
 
+    Assuming that ``test.dev`` domain belongs to a zone managed by the server. IP Addresses must be provided in the request. The command gets successfully processed and the server responds with a result code ``1000 (Command completed succcessfully)``.
 
+    It will also include, some extra information related with the creation process: ``<host:name>`` (created host name) and ``<host:crDate>`` (Creation date and time). Inside a ``<host:creData>`` tag.
+
+    ```
+    <host:creData xmlns:host='urn:ietf:params:xml:ns:host-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:host-1.0 host-1.0.xsd'>
+        <host:name>ns.test.dev</host:name>
+        <host:crDate>2014-02-05T17:04:58.0953Z</host:crDate>
+    </host:creData>
+    ```
 
 ### Examples of invalid requests
 
