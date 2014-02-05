@@ -237,14 +237,23 @@ The following stipulations apply to the pendingCreate, pendingDelete, pendingTra
 * "pendingUpdate" status MUST NOT be combined with either "clientUpdateProhibited" or "serverUpdateProhibited" status.
 * The pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate status values MUST NOT be combined with each other.
 
+The need for these status values is explained in the extract from RFC5732
+
 ```
 
-A transform command has been processed for the object (or in the case of a <transfer> command, for the host object’s superordinate domain object), but the action has not been completed by the server. 
-Server operators can delay action completion for a variety of reasons, such as to allow for human review or third-party action.  
-A transform command that is processed, but whose requested action is pending, is noted with response code 1001.
+   A transform command has been processed for the object (or in the
+   case of a <transfer> command, for the host object’s superordinate
+   domain object), but the action has not been completed by the
+   server.  Server operators can delay action completion for a
+   variety of reasons, such as to allow for human review or third-
+   party action.  A transform command that is processed, but whose
+   requested action is pending, is noted with response code 1001.
 
-When the requested action has been completed, the pendingCreate, pendingDelete, pendingTransfer, or pendingUpdate status value MUST be removed. 
- All clients involved in the transaction MUST be notified using a service message that the action has been completed and that the status of the object has changed.
+   When the requested action has been completed, the pendingCreate,
+   pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
+   removed.  All clients involved in the transaction MUST be notified
+   using a service message that the action has been completed and that
+   the status of the object has changed.
 
 ```
 
