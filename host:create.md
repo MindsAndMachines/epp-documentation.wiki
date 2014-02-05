@@ -65,11 +65,11 @@ When a ``<create>`` command has been processed successfully, the EPP ``<resData>
 
 ### Examples of invalid requests
 
-**Invalid: Delegated host with address associated**
-**Invalid: Host already exists**
+**Invalid: Unauthorised**
 **Invalid: Host name empty**
+**Invalid: Host already exists**
 **Invalid: Host name invalid**
+**Invalid: Incorrect IP address format**
 **Invalid: Host in the zone, with no addresses associated**
 **Invalid: Host in the zone, with no superordinate domain**
-**Invalid: IP address format for host addresses incorrect**
-**Invalid: Unauthorised**
+**Invalid: Delegated host with address associated**
