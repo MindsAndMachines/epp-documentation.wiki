@@ -4,7 +4,11 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 ===
 
+
+
 ### Relationship of Host Objects and Domain Objects
+
+
 
 See below extract from the RFC which details  
 
@@ -35,7 +39,11 @@ internal host, subject to the rules governing operations on
 subordinate hosts within the same repository.
 ```
 
+
+
 ### Host Names
+
+
 
 Host names must confirm to the standards outlined in RFC1123 (& RFC952), which state the following:
 
@@ -60,7 +68,11 @@ A host object MUST always have at least one associated status value.Status value
 A client MUST NOT alter status values set by the server.  A server MAY alter or override status values set by a client, subject to local server policies.  The status of an object MAY change as a result of either a client-initiated transform command or an action performed by a server operator. Status values that can be added or removed by a client are prefixed with "client".  Corresponding status values that can be added or removed by a server are prefixed with "server".  Status values that do not begin with either "client" or "server" are server-managed.
 ```
 
+
+
 #### Status Value descriptions: 
+
+
 
 *  **clientDeleteProhibited, serverDeleteProhibited**
 
