@@ -81,9 +81,10 @@ As stated in the RFC:
 ```
  When a <create> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:creData> element that
-   identifies the contact namespace.  The <contact:creData> element
-   contains the following child elements:
-
+   identifies the contact namespace.  
+```
+The <contact:creData> element contains the following child elements:
+```
    -  A <contact:id> element that contains the server-unique identifier
       for the created contact.
 
