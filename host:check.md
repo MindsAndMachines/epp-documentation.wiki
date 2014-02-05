@@ -81,6 +81,16 @@ elements:
 
     Inside ``<host:chkData>`` we have two ``<host:cd>`` entries, one per host availability request:
     * ``ns1.example.com``: the ``<host:name>`` tag contains the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
+    ```
+    <host:cd>
+         <host:name avail='1'>ns1.example.com</host:name>
+    </host:cd>
+    ```
     * ``ns2.test.dev``: the ``<host:name>`` tag contains the attribute ``avail`` equals to 0, which means that the host is not available. And it also contains a ``<host:reason>`` tag in which we can find the reason why the host is not available. In this case: "The host already exists"
-
+    ```
+    <host:cd>
+         <host:name avail='0'>ns2.test.dev</host:name>
+         <host:reason>The host already exists</host:reason>
+    </host:cd>
+    ```
 ### Examples of invalid requests
