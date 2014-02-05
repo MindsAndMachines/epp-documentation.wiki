@@ -125,10 +125,10 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid_response.xml)
 
-    After processing the request, server will respond with a response containing response code ``2102`` and a an appropriate message with the <result> node: 
+    After processing the request, server will respond with a response containing response code ``2003`` and a an appropriate message with the <result> node: 
     
 ```    
-        <result code='2102'>
-            <msg>Unimplemented option</msg>
+        <result code='2003'>
+            <msg>Required parameter missing</msg>
         </result>
 ```
