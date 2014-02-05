@@ -100,7 +100,7 @@ elements:
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-no-host-names-request.xml)
 
-    This is a ``<host:check>`` request with no names.
+    This is a ``<host:check>`` request with no ``<host:name>`` tags.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-no-host-names-response.xml)
 
