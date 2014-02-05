@@ -9,7 +9,7 @@ EPP <logout> Command
 ```
 
 ### Example request
-* [[Logout request]](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/logout_request.xml)
+* [Logout request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/logout_request.xml)
 
 ### Example response
-* [[Logout successful response]](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/logout_successful_response.xml)
+* [Logout successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/logout_successful_response.xml)
