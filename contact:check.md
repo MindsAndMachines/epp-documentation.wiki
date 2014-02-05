@@ -59,7 +59,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
     In this case we are asking to ``<check>`` if a contact with id ``contact_id`` is available to be provisioned.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/contact_check_single_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_single_response.xml)
 
     After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
     
@@ -100,3 +100,21 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
           <contact:id avail='0'>contact_id</contact:id>
         </contact:cd>
         ``` 
+
+### Example of an invalid request
+
+**Checking existence of a single contact with a missing parameter:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid.xml)
+
+    In this case we are asking to ``<check>`` if a contact with is available to be provisioned but without providing a required contact id parameter.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
+    
+```            
+        <contact:cd>
+          <contact:id avail='1'>contact_id</contact:id>
+        </contact:cd>
+```
