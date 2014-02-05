@@ -63,14 +63,24 @@ The host should check the string syntactically for a dotted-decimal number befor
 Host Status Values are explained in the exert from RFC5372 below:
 
 ```
-A host object MUST always have at least one associated status value. Status values MAY be set only by the client that sponsors a host object and by the server on which the object resides. A client can change the status of a host object using the EPP <update> command. Each status value MAY be accompanied by a string of human-readable text that describes the rationale for the status applied to the object.
+   A host object MUST always have at least one associated status value.
+   Status values MAY be set only by the client that sponsors a host
+   object and by the server on which the object resides.  A client can
+   change the status of a host object using the EPP <update> command.
+   Each status value MAY be accompanied by a string of human-readable
+   text that describes the rationale for the status applied to the
+   object.
 
+   A client MUST NOT alter status values set by the server.  A server
+   MAY alter or override status values set by a client, subject to local
+   server policies.  The status of an object MAY change as a result of
+   either a client-initiated transform command or an action performed by
+   a server operator.
 
-A client MUST NOT alter status values set by the server.  
-A server MAY alter or override status values set by a client, subject to local server policies.  
-The status of an object MAY change as a result of either a client-initiated transform command or an action performed by a server operator. 
-Status values that can be added or removed by a client are prefixed with "client".  
-Corresponding status values that can be added or removed by a server are prefixed with "server".  Status values that do not begin with either "client" or "server" are server-managed.
+   Status values that can be added or removed by a client are prefixed
+   with "client".  Corresponding status values that can be added or
+   removed by a server are prefixed with "server".  Status values that
+   do not begin with either "client" or "server" are server-managed
 ```
 
 
