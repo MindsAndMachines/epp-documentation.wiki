@@ -62,7 +62,7 @@ A client MUST NOT alter status values set by the server.  A server MAY alter or 
 
 #### Status Value descriptions: 
 
-*  clientDeleteProhibited, serverDeleteProhibited
+*  **clientDeleteProhibited, serverDeleteProhibited**
 
 Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
@@ -97,7 +97,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
 
 ```
 
-* clientUpdateProhibited, serverUpdateProhibited
+* **clientUpdateProhibited, serverUpdateProhibited**
 
 Prevents users/servers updateing a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
 
@@ -132,7 +132,7 @@ Prevents users/servers updateing a host, any attempt to update the given host by
 
 ```
 
-* linked
+* **linked**
 
 The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
 
@@ -166,7 +166,7 @@ The host object has at least one active association with another object, such as
 
 ```
 
-* ok
+* **ok**
 
 This is the normal status value for an object that has no pending operations or prohibitions.  This value is set and removed by the server as other status values are added or removed. "ok" status MAY only be combined with "linked" status.
 
@@ -200,7 +200,7 @@ This is the normal status value for an object that has no pending operations or 
 
 ```
 
-- pendingCreate, pendingDelete, pendingTransfer & pendingUpdate
+- **pendingCreate, pendingDelete, pendingTransfer & pendingUpdate**
 
 **Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command or EPP <transfer> command. Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
 
