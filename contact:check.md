@@ -63,11 +63,11 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
     After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
     
-        ```    
+```            
         <contact:cd>
           <contact:id avail='1'>contact_id</contact:id>
         </contact:cd>
-        ``` 
+```
 
 
 **Checking existence of multiple contacts:**
