@@ -62,7 +62,7 @@ A client MUST NOT alter status values set by the server.  A server MAY alter or 
 
 #### Status Value descriptions: 
 
-*  ClientDeleteProhibited, serverDeleteProhibited
+*  clientDeleteProhibited, serverDeleteProhibited
 
 Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
@@ -85,6 +85,40 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
            <host:name>ns1.example.com</host:name>
            <host:add>
              <host:addr ip="v4">192.0.2.22</host:addr>
+             <host:status s="server DeleteProhibited"/>
+           </host:add>
+         </host:update>
+      </update>
+
+* When either is set for a given host the following should return when the INFO command is run.
+
+<host:status s="clientDeleteProhibited"/> and/or <host:status s="clientDeleteProhibited"/>
+
+```
+
+* clientUpdateProhibited, serverUpdateProhibited
+
+Prevents users/servers updateing a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
+
+```
+* Setting during a CREATE command
+
+</create>
+ <host:create
+  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+   <host:name>ns1.example.com</host:name>
+   <host:addr ip="v4">192.0.2.2</host:addr>
+   <host:status s="severUpdateProhibited"/> 
+</host:create>
+
+* Setting during an UPDATE command
+
+       <update>
+         <host:update
+          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+           <host:name>ns1.example.com</host:name>
+           <host:add>
+             <host:addr ip="v4">192.0.2.22</host:addr>
              <host:status s="clientUpdateProhibited"/>
            </host:add>
          </host:update>
@@ -95,5 +129,3 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
 <host:status s="clientUpdateProhibited"/> and/or <host:status s="clientUpdateProhibited"/>
 
 ```
-
-
