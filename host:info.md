@@ -36,4 +36,13 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 * ``<host:crDate>`` containing host object creation date and time
 * ``<host:upID>`` containing the client's identifier that last updated the host object. If the host object has never been updated, this element MUST NOT be present.
 * ``<host:upDate>`` containing the last time and date that the host object has been updated. If the host object has never been updated, this element MUST NOT be present.
-* ``<host:trDate>`` containing the date and time of the most recent successful host object transfer. This element MUST NOT be provided if the host object has never been transferred. ``Note that host objects MUST NOT 
+* ``<host:trDate>`` containing the date and time of the most recent successful host object transfer. This element MUST NOT be provided if the host object has never been transferred. From RFC:
+
+    ```
+    Note that host objects MUST NOT be transferred directly; host 
+    objects MUST be transferred implicitly when the host object's
+    superordinate domain object is transferred. Host object that are
+    subject to transfer when transferring a domain object are listed 
+    in the response to an EPP <info> command performed on the domain
+    object.
+    ```
