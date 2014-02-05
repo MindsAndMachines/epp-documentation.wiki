@@ -1,4 +1,4 @@
-From [RFC 5730](http://tools.ietf.org/html/rfc5730#page-20):
+From [RFC 5730, section 2.9.1.1](http://tools.ietf.org/html/rfc5730) (differences are marked with `(!)` and explained in detail in [implementation notes](#implementation-notes)):
 
 ```
 The EPP <login> command is used to establish a session with an EPP
@@ -46,16 +46,16 @@ The EPP <login> command is used to establish a session with an EPP
       that identify object extensions to be used during the session.
 ```
 
-Implementation notes:
+### Implementation notes
  * `<options>` element is not required (nor supported).
  * `<objURI>` child elements within `<svcs>` element are not required (nor supported).
 
-Example request:
+### Example request
  * [Login request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/login_request.xml)
 
-Example response:
+### Example responses
  * [Login succcessful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
  * [Login failed response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/login_failed_response.xml)
 
-See also:
+### See also
  * [[Logout Command]]
