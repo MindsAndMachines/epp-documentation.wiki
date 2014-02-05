@@ -84,7 +84,23 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nohostname.xml)
 
+    Requesting info for an empty host name.
+
+    ```
+    <host:info xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+         <host:name> </host:name>
+    </host:info>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_nohostname.xml)
+
+    In this case, server will return a 2003 error code, with the message ``Required parameter missing``
+
+    ```
+    <result code='2003'>
+      <msg>Required parameter missing</msg>
+    </result>
+    ```
 
 **Requesting one non-existing host info**
 
