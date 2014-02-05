@@ -49,39 +49,68 @@ When an <info> command has been processed successfully, the EPP
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node: 
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node. The <contact:infData> element
+   contains the following child elements: 
     
         ```    
-        <contact:infData>
-           <contact:id>contact_id</contact:id>
-        <contact:roid>9-Minds</contact:roid>
-        <contact:status s='ok'>No changes pending</contact:status>
-        <contact:status s='linked'>In use by 2 domains</contact:status>
-        <contact:postalInfo type='int'>
-          <contact:name>TestClient Name</contact:name>
-          <contact:addr>
-            <contact:street>Street</contact:street>
-            <contact:city>City</contact:city>
-            <contact:cc>IE</contact:cc>
-          </contact:addr>
-        </contact:postalInfo>
-        <contact:voice>123456789</contact:voice>
-        <contact:fax>123123123</contact:fax>
-        <contact:email>testcontact+general@no-mail.com</contact:email>
-        <contact:clID>dev1</contact:clID>
-        <contact:crID>dev1</contact:crID>
-        <contact:crDate>2013-08-16T13:34:27.0603Z</contact:crDate>
-        <contact:upDate>2014-02-04T08:51:13.0288Z</contact:upDate>
-        <contact:upID>dev1</contact:upID>
-        <contact:disclose flag='0'>
-          <contact:name type='loc'/>
-          <contact:name type='int'/>
-          <contact:org type='loc'/>
-          <contact:org type='int'/>
-          <contact:addr type='loc'/>
-          <contact:addr type='int'/>
-        </contact:disclose>
-        </contact:infData>
+   -  A <contact:id> element that contains the server-unique identifier
+      of the contact object.
+
+   -  A <contact:roid> element that contains the Repository Object
+      IDentifier assigned to the contact object when the object was
+      created.
+
+   -  One or more <contact:status> elements that describe the status of
+      the contact object.
+
+   -  One or two <contact:postalInfo> elements that contain postal-
+      address information.  Two elements are provided so that address
+      information can be provided in both internationalized and
+      localized forms; a "type" attribute is used to identify the two
+      forms.  If an internationalized form (type="int") is provided,
+      element content MUST be represented in a subset of UTF-8 that can
+      be represented in the 7-bit US-ASCII character set.  If a
+      localized form (type="loc") is provided, element content MAY be
+      represented in unrestricted UTF-8.  The <contact:postalInfo>
+      element contains the following child elements:
+
+      -  A <contact:addr> element that contains address information
+         associated with the contact.  A <contact:addr> element contains
+         the following child elements:
+
+         -  A <contact:city> element that contains the contact's city.
+
+         -  A <contact:cc> element that contains the contact's country
+            code.
+
+      -  A <contact:name> element that contains the name of the
+         individual or role represented by the contact.
+
+   -  A <contact:email> element that contains the contact's email
+      address.
+
+        ``` 
+In addition to this there are several OPTIONAL elements that may display. To quote the previously mentioned RFC:
+
+        ```
+      -  An OPTIONAL <contact:org> element that contains the name of the
+         organization with which the contact is affiliated.
+
+         -  One, two, or three OPTIONAL <contact:street> elements that
+            contain the contact's street address.
+
+         -  An OPTIONAL <contact:sp> element that contains the contact's
+            state or province.
+
+         -  An OPTIONAL <contact:pc> element that contains the contact's
+            postal code.
+
+   -  An OPTIONAL <contact:voice> element that contains the contact's
+      voice telephone number.
+
+   -  An OPTIONAL <contact:fax> element that contains the contact's
+      facsimile telephone number.
+
         ``` 
 ===
 
