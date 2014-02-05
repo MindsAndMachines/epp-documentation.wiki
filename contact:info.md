@@ -126,8 +126,8 @@ In addition to this there are several OPTIONAL elements that may display. To quo
 
     After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
     
-        ```    
+```    
         <result code='2303'>
              <msg>Object does not exist</msg>
         </result>
-        ``` 
+```
