@@ -57,13 +57,35 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/delegated-host-valid-request.xml)
 
+Requested a delegated host creation, it means that it doesn't belong to a zone managed by the server. IP Addresses **MUST NOT** be specified.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/delegated-host-valid-response.xml)
+
 
 **In zone host valid request**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-request.xml)
 
+Requested an in zone host creation, it means that it belongs to a zone managed by the server. IP Addresses **MUST** be specified. 
+
+    ```
+    <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>ns1.example.com</host:name>
+    </host:create>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-response.xml)
+
+As ``ns1.example.com`` zone (``.com``) is not managed by the server. The request gets successfully processed and the server responds with a result code ``1000 (Command completed successfully)``.
+
+It will also include, some extra information related with the creation process: ``<host:name>`` (created host name) and ``<host:crDate>`` (Creation date and time). Inside a ``<host:creData>`` tag.
+
+    ``` 
+    <host:creData xmlns:host='urn:ietf:params:xml:ns:host-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:host-1.0 host-1.0.xsd'>
+        <host:name>ns1.example.com</host:name>
+        <host:crDate>2014-02-05T15:49:22.0795Z</host:crDate>
+    </host:creData>
+    ```
 
 ### Examples of invalid requests
 
