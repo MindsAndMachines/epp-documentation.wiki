@@ -26,33 +26,17 @@ As stated in the RFC:
 ```
 When an <info> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:infData> element that
-   identifies the contact namespace.  The <contact:infData> element
-   contains the following child elements:
-
+   identifies the contact namespace.
+```
+The <contact:infData> element contains the following required child elements:
+```
    -  A <contact:id> element that contains the server-unique identifier
       of the contact object.
 
    -  A <contact:roid> element that contains the Repository Object
       IDentifier assigned to the contact object when the object was
       created.
-```
-
-===
-
-### Example of valid requests
-
-**Requesting information from an existing contact:**
-
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info.xml)
-
-    In this case we are asking to ``<info>`` a contact with id ``contact_id`` so that it's information can be viewed.
-
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
-
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node. The ``<contact:infData>`` element
-   contains the following child elements: 
-    
-```   
+  
    -  A <contact:id> element that contains the server-unique identifier
       of the contact object.
 
@@ -88,7 +72,6 @@ When an <info> command has been processed successfully, the EPP
 
    -  A <contact:email> element that contains the contact's email
       address.
-
 ```
 In addition to this there are several OPTIONAL elements that may display. To quote the previously mentioned RFC:
 
@@ -96,22 +79,39 @@ In addition to this there are several OPTIONAL elements that may display. To quo
       -  An OPTIONAL <contact:org> element that contains the name of the
          organization with which the contact is affiliated.
 
-         -  One, two, or three OPTIONAL <contact:street> elements that
+      -  One, two, or three OPTIONAL <contact:street> elements that
             contain the contact's street address.
 
-         -  An OPTIONAL <contact:sp> element that contains the contact's
+      -  An OPTIONAL <contact:sp> element that contains the contact's
             state or province.
 
-         -  An OPTIONAL <contact:pc> element that contains the contact's
+      -  An OPTIONAL <contact:pc> element that contains the contact's
             postal code.
 
-   -  An OPTIONAL <contact:voice> element that contains the contact's
+      -  An OPTIONAL <contact:voice> element that contains the contact's
       voice telephone number.
 
-   -  An OPTIONAL <contact:fax> element that contains the contact's
+      -  An OPTIONAL <contact:fax> element that contains the contact's
       facsimile telephone number.
 
 ```
+
+===
+
+### Example of valid requests
+
+**Requesting information from an existing contact:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info.xml)
+
+    In this case we are asking to ``<info>`` a contact with id ``contact_id`` so that it's information can be viewed.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node. The ``<contact:infData>`` element
+   contains the following child elements: 
+    
+
 ===
 
 ### Example of an invalid request
