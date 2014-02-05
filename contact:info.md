@@ -73,7 +73,7 @@ The ``<contact:infData>`` element contains the following required child elements
    -  A <contact:email> element that contains the contact's email
       address.
 ```
-In addition to this there are several OPTIONAL elements that may display. To quote the previously mentioned RFC:
+In addition to this there are several **OPTIONAL** elements that may display. To quote the previously mentioned RFC:
 
 ```
       -  An OPTIONAL <contact:org> element that contains the name of the
