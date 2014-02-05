@@ -1,4 +1,4 @@
-From [RFC 5730](http://tools.ietf.org/html/rfc5730#page-8):
+From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.5):
 
 ```
 An EPP server responds to a successful connection and <hello> element
