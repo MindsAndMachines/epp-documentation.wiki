@@ -53,7 +53,30 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_valid.xml)
 
+    Requesting info for host ``ns1.example``.
+
+    ```
+    <host:info xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+         <host:name>ns1.example</host:name>
+    </host:info>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_valid.xml)
+
+After successfully processing the request, server will respond with a 1000 code and a message ``Command completed successfully``
+
+Furthermore, it will include the info available for the host requested inside the ``<host:infData>`` tag:
+
+    ```
+    <host:infData xmlns:host="urn:ietf:params:xml:ns:host-1.0" xsi:schemaLocation="urn:ietf:params:xml:ns:host-1.0 host-1.0.xsd">
+        <host:name>ns1.example</host:name>
+        <host:roid>64-Minds</host:roid>
+        <host:status s="ok">No changes pending</host:status>
+        <host:clID>dev1</host:clID>
+        <host:crID>dev1</host:crID>
+        <host:crDate>2013-11-03T14:39:40.0088Z</host:crDate>
+    </host:infData>
+    ```
 
 ### Examples of invalid requests
 
