@@ -4,6 +4,7 @@
     * [[host:check]]
     * [[host:info]]
     * [[host:transfer query command]]
+    * [[host:status values/miscellaneous information]]
 
 * **EPP Transformation Commands**
     * [[host:create]]
