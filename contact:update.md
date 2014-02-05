@@ -32,17 +32,71 @@ The user **must** also specify one of the following **OPTIONAL** elements if it 
    -  An OPTIONAL <contact:chg> element that contains object attribute
       values to be changed.
 ```
-All of the above elements MAY be omitted if an <update> extension is present
+All of the above elements **MAY** be omitted if an <update> extension is present.
 
-Some important constraints to the ``<contact:delete>`` element, as outlined in the RFC, are:
-
+The ``<contact:add>`` and ``<contact:rem>`` elements contain the following common child element:
 ```
-   -  A contact object SHOULD NOT be deleted if it is associated with other known objects.
-  
-   -  An associated contact SHOULD NOT be deleted until associations with other known objects have been broken.
-
-   -  A server SHOULD notify clients that object relationships exist by sending a 2305 error response code when a <delete> command is attempted and fails due to existing object relationships.
+   -  One or more <contact:status> elements that contain status values
+      to be associated with or removed from the object.  When specifying
+      a value to be removed, only the attribute value is significant;
+      element text is not required to match a value for removal.
 ```
+The ``<contact:update>`` element contains the following **OPTIONAL** child elements:
+```
+-  One or two <contact:postalInfo> elements that contain postal-
+      address information.  Two elements are provided so that address
+      information can be provided in both internationalized and
+      localized forms; a "type" attribute is used to identify the two
+      forms.  If an internationalized form (type="int") is provided,
+      element content MUST be represented in a subset of UTF-8 that can
+      be represented in the 7-bit US-ASCII character set.  If a localized
+      form (type="loc") is provided, element content MAY be
+      represented in unrestricted UTF-8.  The <contact:postalInfo>
+      element contains the following OPTIONAL child elements:
+
+      o  A <contact:name> element that contains the name of the
+         individual or role represented by the contact.
+
+      o  A <contact:org> element that contains the name of the
+         organization with which the contact is affiliated.
+
+      o  A <contact:addr> element that contains address information
+         associated with the contact.  A <contact:addr> element contains
+         the following child elements:
+
+         *  One, two, or three OPTIONAL <contact:street> elements that
+            contain the contact's street address.
+
+         *  A <contact:city> element that contains the contact's city.
+
+         *  An OPTIONAL <contact:sp> element that contains the contact's
+            state or province.
+
+         *  An OPTIONAL <contact:pc> element that contains the contact's
+            postal code.
+
+         *  A <contact:cc> element that contains the contact's country
+            code.
+
+   -  A <contact:voice> element that contains the contact's voice
+      telephone number.
+
+   -  A <contact:fax> element that contains the contact's facsimile
+      telephone number.
+
+   -  A <contact:email> element that contains the contact's email
+      address.
+
+   -  A <contact:authInfo> element that contains authorization
+      information associated with the contact object.  This mapping
+      includes a password-based authentication mechanism, but the schema
+      allows new mechanisms to be defined in new schemas.
+
+   -  A <contact:disclose> element that allows a client to identify
+      elements that require exceptional server-operator handling to
+      allow or restrict disclosure to third parties.
+```
+Note that **AT LEAST ONE** of the above child elements **MUST** be present in a ``<contact:update>`` element.
 
 ### Response Structure
 As stated in the RFC:
