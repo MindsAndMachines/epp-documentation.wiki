@@ -82,11 +82,11 @@ As stated in the RFC:
 
 **Requesting to perform a contact delete query for a contact id that is associated with an active domain:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_application.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association.xml)
 
     In this case we are asking to delete a ``<contact>`` that is associated with an active domain.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_application_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association_response.xml)
 
     After processing the request, server will respond with a response code ``2305`` and an appropriate message with the <result> node: 
     
