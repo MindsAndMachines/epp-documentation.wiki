@@ -72,7 +72,7 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown_response.xml)
 
-    After processing the request, server will respond with a response code ``2003`` and a an appropriate message with the <result> node: 
+    After processing the request, server will respond with a response code ``2303`` and a an appropriate message with the <result> node: 
     
 ```    
         <result code='2303'>
