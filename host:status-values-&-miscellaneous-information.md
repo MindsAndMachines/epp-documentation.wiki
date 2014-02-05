@@ -7,7 +7,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 ### Relationship of Host Objects and Domain Objects
 
 See below extract from the RFC which details  
-'''
+```
  This document assumes that host name objects have a subordinate
    relationship to a superordinate domain name object.  For example,
    host name "ns1.example.com" has a subordinate relationship to domain
@@ -32,7 +32,7 @@ See below extract from the RFC which details
    example2.com.  In this case, ns1.example1.com MUST be treated as an
    internal host, subject to the rules governing operations on
    subordinate hosts within the same repository.
-'''
+```
 
 ### Host Names
 
