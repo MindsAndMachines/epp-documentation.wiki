@@ -1,4 +1,4 @@
-From RFC 5730:
+From [RFC 5730, section 2.9.2.3](http://tools.ietf.org/html/rfc5730):
 
 ```
 EPP <poll> Command
