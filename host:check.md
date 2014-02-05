@@ -93,4 +93,5 @@ elements:
          <host:reason>The host already exists</host:reason>
     </host:cd>
     ```
+
 ### Examples of invalid requests
