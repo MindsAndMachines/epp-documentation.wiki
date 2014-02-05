@@ -1,34 +1,77 @@
-``<contact:create>`` transform command has been implemented based on the [RFC 5733, section 3.2.1](http://tools.ietf.org/search/rfc5733#section-3.2.1)
+The ``<contact:create>`` transform command has been implemented based on the [RFC 5733, section 3.2.1](http://tools.ietf.org/search/rfc5733#section-3.2.1)
 
-Since contact transfer is **NOT** supported, the sample requests and responses provided [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/) are purely based on the previously mentioned [RFC](http://tools.ietf.org/search/rfc5733#section-3.1.3).
-
+Contact create requests and responses can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 ===
 
 Quoting, the previously mentioned RFC:
 ```
-The EPP <transfer> command provides a query operation that allows a
-   client to determine the real-time status of pending and completed
-   transfer requests.  In addition to the standard EPP command elements,
-   the <transfer> command MUST contain an "op" attribute with value
-   "query", and a <contact:transfer> element that identifies the contact
-   namespace.
+The EPP <create> command provides a transform operation that allows a
+   client to create a contact object.  In addition to the standard EPP
+   command elements, the <create> command MUST contain a <contact:
+   create> element that identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:transfer>`` command to the time of running ``<contact:create>``, somebody else might already create the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
+Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:create>`` command to the time of running ``<contact:create>``, somebody else might already create the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<transfer>`` command must have:
-* a ``<contact:id>`` element that contains the server-unique identifier
-      of the contact object to be queried.
-
-There is also an OPTIONAL <contact:authInfo> element, which as stated in the RFC:
+In addition to the standard EPP elements, ``<create>`` command must have:
 ```
-   -  An OPTIONAL <contact:authInfo> element that contains authorization
-      information associated with the contact object.  If this element
-      is not provided or if the authorization information is invalid,
-      server policy determines if the command is rejected or if response
-      information will be returned to the client.
+   -  A <contact:id> element that contains the desired server-unique
+      identifier for the contact to be created.
+
+   -  One or two <contact:postalInfo> elements that contain postal-
+      address information.  Two elements are provided so that address
+      information can be provided in both internationalized and
+      localized forms; a "type" attribute is used to identify the two
+      forms.  If an internationalized form (type="int") is provided,
+      element content MUST be represented in a subset of UTF-8 that can
+      be represented in the 7-bit US-ASCII character set.  If a
+      localized form (type="loc") is provided, element content MAY be
+      represented in unrestricted UTF-8.  The <contact:postalInfo>
+      element contains the following child elements:
+
+      o  A <contact:name> element that contains the name of the
+         individual or role represented by the contact.
+
+      o  A <contact:addr> element that contains address information
+         associated with the contact.  A <contact:addr> element contains
+         the following child elements:
+         *  A <contact:city> element that contains the contact's city.
+         *  A <contact:cc> element that contains the contact's country
+            code.
+
+   -  A <contact:email> element that contains the contact's email
+      address.
+
+   -  A <contact:authInfo> element that contains authorization
+      information to be associated with the contact object.  This
+      mapping includes a password-based authentication mechanism, but
+      the schema allows new mechanisms to be defined in new schemas.
+```
+
+There is also some OPTIONAL <contact:transfer> elements that can be included, which as stated in the RFC:
+
+```
+   -  An OPTIONAL <contact:org> element that contains the name of the
+         organization with which the contact is affiliated.
+
+   -  An OPTIONAL <contact:sp> element that contains the contact's
+            state or province.
+
+   -  An OPTIONAL <contact:pc> element that contains the contact's
+            postal code.
+
+   -  An OPTIONAL <contact:voice> element that contains the contact's
+      voice telephone number.
+
+   -  An OPTIONAL <contact:fax> element that contains the contact's
+      facsimile telephone number.
+
+   -  An OPTIONAL <contact:disclose> element that allows a client to
+      identify elements that require exceptional server-operator
+      handling to allow or restrict disclosure to third parties.
+
 ```
 
 
