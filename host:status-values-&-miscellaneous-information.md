@@ -7,6 +7,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 ### Relationship of Host Objects and Domain Objects
 
 See below extract from the RFC which details  
+
 ```
  This document assumes that host name objects have a subordinate
    relationship to a superordinate domain name object.  For example,
@@ -38,16 +39,16 @@ See below extract from the RFC which details
 
 Host names must confirm to the standards outlined in RFC1123 (& RFC952), which state the following:
 
-- Host software must handle host names of up to 63 characters and should handle host names of up to 255 characters. (characters drawn from the alphabet A-Z, digits 0-9, minus sign -, and period .)
-- The first character must be an alpha character.
-- Whenever a user inputs the identity of an Internet host, it should be possible to enter either 
+* Host software must handle host names of up to 63 characters and should handle host names of up to 255 characters. (characters drawn from the alphabet A-Z, digits 0-9, minus sign -, and period .)
+* The first character must be an alpha character.
+* Whenever a user inputs the identity of an Internet host, it should be possible to enter either 
     1) a host domain name or 
     2) an IP address in dotted-decimal ("#.#.#.#") form. 
 The host should check the string syntactically for a dotted-decimal number before looking it up in the Domain Name System.
-- No blank or space characters are permitted as part of a name. 
-- No distinction is made between upper and lower case. 
-- Single character names or nicknames are not allowed
-- The last character must not be a minus sign or period.
+* No blank or space characters are permitted as part of a name. 
+* No distinction is made between upper and lower case. 
+* Single character names or nicknames are not allowed
+* The last character must not be a minus sign or period.
 
 ### Status Values
 
@@ -59,16 +60,14 @@ A host object MUST always have at least one associated status value.Status value
 A client MUST NOT alter status values set by the server.  A server MAY alter or override status values set by a client, subject to local server policies.  The status of an object MAY change as a result of either a client-initiated transform command or an action performed by a server operator. Status values that can be added or removed by a client are prefixed with "client".  Corresponding status values that can be added or removed by a server are prefixed with "server".  Status values that do not begin with either "client" or "server" are server-managed.
 '''
 
+## Status Value descriptions: 
 
+*  ClientDeleteProhibited, serverDeleteProhibited
 
-Status Value descriptions: 
-
-- ClientDeleteProhibited, serverDeleteProhibited
-
-Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
+- Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
 ```
-Setting during during a **create** command
+* Setting during during a **create** command
 
 </create>
  <host:create
@@ -78,7 +77,7 @@ Setting during during a **create** command
    <host:status s="clientDeleteProhibited"/>
 </host:create>
 
-Setting during an **update** command
+* Setting during an **update** command
 
 <host:name>ns1.example.com</host:name>
 <host:add>
@@ -95,7 +94,7 @@ Setting during an **update** command
 
 
 
-When either is set for a given host the following should return when the **info** command is run.
+* When either is set for a given host the following should return when the **info** command is run.
 
 ```
 
