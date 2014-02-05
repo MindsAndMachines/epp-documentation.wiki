@@ -80,7 +80,7 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 ### Examples of invalid requests
 
-**Requesting info for an empty host name**
+**Invalid: Requesting info for an empty host name**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nohostname.xml)
 
@@ -102,7 +102,7 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
     </result>
     ```
 
-**Requesting one non-existing host info**
+**Invalid: Requesting one non-existing host info**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_nonexisting_host.xml)
 
@@ -118,8 +118,25 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
     </result>
     ```
 
-**Requesting multiple host info**
+**Invalid: Requesting multiple host info**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_request_multiple_host_invalid.xml)
 
+    Requesting info for multiple hosts, in this example, hosts ``ns1.basic`` and ``ns2.basic``.
+
+    ```
+    <host:info xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>ns1.basic</host:name>
+        <host:name>ns2.basic</host:name>
+    </host:info>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_multiple_host_invalid.xml)
+
+    As RFC states, multiple hosts info request is not supported. Therefore, server will return an error code 2003.
+
+    ```
+    <result code='2003'>
+      <msg>Required parameter missing</msg>
+    </result>
+    ```
