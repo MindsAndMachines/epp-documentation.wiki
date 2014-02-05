@@ -1,4 +1,4 @@
-From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.3):
+From [RFC 5730, section 2.3](http://tools.ietf.org/html/rfc5730):
 
 ```
 EPP MAY be carried over both connection-oriented and connection-less
@@ -11,8 +11,8 @@ EPP MAY be carried over both connection-oriented and connection-less
    elements.
 ```
 
-Example request:
+### Example request
 * [Hello request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/hello_request.xml)
 
-Example response:
-* See [[Greeting Format]]
+### See also
+* [[Greeting Format]]
