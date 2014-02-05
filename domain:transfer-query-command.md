@@ -19,12 +19,12 @@ Quoting, the previously mentioned RFC:
 ### Request Structure
 In addition to the standard EPP elements, ``<transfer>`` commands with an ``op`` of ``query`` commands MUST have:
 
-* a <domain:name> element that contains the fully qualified name of the domain object to be queried.
-* an OPTIONAL <domain:authInfo> element that contains authorization
+* a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.
+* an OPTIONAL ``<domain:authInfo>`` element that contains authorization
       information associated with the domain object or authorization
       information associated with the domain object's registrant or
       associated contacts.  
-    * An OPTIONAL "roid" attribute MUST be used to
+    * An OPTIONAL ``roid`` attribute MUST be used to
       identify the registrant or contact object if and only if the given
       authInfo is associated with a registrant or contact object, and
       not the domain object itself.  If this element is not provided or
