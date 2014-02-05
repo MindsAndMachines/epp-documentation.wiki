@@ -47,3 +47,10 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
     object.
     ```
 
+### Examples of valid requests
+
+**Requesting one host's info**
+
+* [Request]()
+
+* [Response]()
