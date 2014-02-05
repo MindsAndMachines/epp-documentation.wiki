@@ -132,6 +132,12 @@ The following examples assume that client has the rights to create those hosts, 
 
     The command gets processed successfully, and server responds with an error code ``2005 (Parameter value syntax error)``
 
+    ```
+    <result code='2005'>
+      <msg>Parameter value syntax error</msg>
+    </result>
+    ```
+
 **Invalid: Host already exists**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-request.xml)
