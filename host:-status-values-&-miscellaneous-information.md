@@ -237,7 +237,7 @@ The following stipulations apply to the pendingCreate, pendingDelete, pendingTra
 * "pendingUpdate" status MUST NOT be combined with either "clientUpdateProhibited" or "serverUpdateProhibited" status.
 * The pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate status values MUST NOT be combined with each other.
 
-The need for these status values is explained in the extract from RFC5732
+The need for these status values is explained in the extract below from RFC5732
 
 ```
 
