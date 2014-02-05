@@ -112,7 +112,7 @@ elements:
     </result>
     ```
 
-** Invalid: ``<host:name>`` tag empty
+** Invalid: ``<host:name>`` tag empty **
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-empty-hostname-request.xml)
 
