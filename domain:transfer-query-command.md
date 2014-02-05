@@ -37,77 +37,44 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 As stated in the RFC:
 
 ```
-When an <info> command has been processed successfully, the EPP
-   <resData> element MUST contain a child <domain:infData> element that
-   identifies the domain namespace.  Elements that are not OPTIONAL MUST
-   be returned; OPTIONAL elements are returned based on client
-   authorization and server policy. The <domain:infData> element
+When a <transfer> query command has been processed successfully, the
+   EPP <resData> element MUST contain a child <domain:trnData> element
+   that identifies the domain namespace.  The <domain:trnData> element
    contains the following child elements:
 
    -  A <domain:name> element that contains the fully qualified name of
       the domain object.
 
-   -  A <domain:roid> element that contains the Repository Object
-      IDentifier assigned to the domain object when the object was
-      created.
+   -  A <domain:trStatus> element that contains the state of the most
+      recent transfer request.
 
-   -  Zero or more OPTIONAL <domain:status> elements that contain the
-      current status descriptors associated with the domain.
+   -  A <domain:reID> element that contains the identifier of the client
+      that requested the object transfer.
 
-   -  If supported by the server, one OPTIONAL <domain:registrant>
-      element and one or more OPTIONAL <domain:contact> elements that
-      contain identifiers for the human or organizational social
-      information objects associated with the domain object.
+   -  A <domain:reDate> element that contains the date and time that the
+      transfer was requested.
 
-   -  An OPTIONAL <domain:ns> element that contains the fully qualified
-      names of the delegated host objects or host attributes (name
-      servers) associated with the domain object.  See Section 1.1 for a
-      description of the elements used to specify host objects or host
-      attributes.
+   -  A <domain:acID> element that contains the identifier of the client
+      that SHOULD act upon a PENDING transfer request.  For all other
+      status types, the value identifies the client that took the
+      indicated action.
 
-   -  Zero or more OPTIONAL <domain:host> elements that contain the
-      fully qualified names of the subordinate host objects that exist
-      under this superordinate domain object.
+   -  A <domain:acDate> element that contains the date and time of a
+      required or completed response.  For a PENDING request, the value
+      identifies the date and time by which a response is required
+      before an automated response action will be taken by the server.
+      For all other status types, the value identifies the date and time
+      when the request was completed.
 
-   -  A <domain:clID> element that contains the identifier of the
-      sponsoring client.
-
-   -  An OPTIONAL <domain:crID> element that contains the identifier of
-      the client that created the domain object.
-
-   -  An OPTIONAL <domain:crDate> element that contains the date and
-      time of domain object creation.
-
-   -  An OPTIONAL <domain:exDate> element that contains the date and
-      time identifying the end of the domain object's registration
-      period.
-
-   -  An OPTIONAL <domain:upID> element that contains the identifier of
-      the client that last updated the domain object.  This element MUST
-      NOT be present if the domain has never been modified.
-
-   -  An OPTIONAL <domain:upDate> element that contains the date and
-      time of the most recent domain-object modification.  This element
-      MUST NOT be present if the domain object has never been modified.
-
-   -  An OPTIONAL <domain:trDate> element that contains the date and
-      time of the most recent successful domain-object transfer.  This
-      element MUST NOT be provided if the domain object has never been
-      transferred.
-
-   -  An OPTIONAL <domain:authInfo> element that contains authorization
-      information associated with the domain object.  This element MUST
-      only be returned if the querying client is the current sponsoring
-      client or if the client supplied valid authorization information
-      with the command.
+   -  An OPTIONAL <domain:exDate> element that contains the end of the
+      domain object's validity period if the <transfer> command caused
+      or causes a change in the validity period.
 ```
-
-With the current server policy, **no information will be provided** if the requesting client is not the sponsoring client, nor any authorization information has been given. In this case, user will be presented with error **``2201`` (``authorization error``)**.
 
 ===
 
 ### Examples of valid requests
-**Please note**: processing of ``<domain:info>`` requests is dependent on whether the client who is sending the request is the sponsoring client of given domain or not. As this information is not directly visible in the requests, all of the examples below had been annotated whether that request would have been sent by the sponsoring client or not.
+**Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``query`` is dependent on whether the client who is sending the request has provided the auth info for given domain.
 
 **request without authorization details (from sponsoring client), omitting hosts attribute:**
 
