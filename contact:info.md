@@ -108,9 +108,7 @@ In addition to this there are several **OPTIONAL** elements that may display. To
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node. The ``<contact:infData>`` element
-   contains the following child elements: 
-    
+    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node.
 
 ===
 
@@ -129,5 +127,21 @@ In addition to this there are several **OPTIONAL** elements that may display. To
 ```    
         <result code='2303'>
              <msg>Object does not exist</msg>
+        </result>
+```
+
+**Requesting information for a contact with a required parameter missing from the request:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_missing.xml)
+
+    In this case we are asking to ``<info>`` a contact with with a required parameter missing from the request.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_missing_response.xml)
+
+    After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
+    
+```    
+        <result code='2303'>
+            <msg>Object does not exist</msg>
         </result>
 ```
