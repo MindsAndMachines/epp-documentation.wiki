@@ -97,18 +97,18 @@ As stated in the RFC:
 
 ### Example of an request on our system, which does **NOT** support contact transfer query requests:
 
-**Requesting transfer query for a contact on a system that does **NOT** support them:**
+**Requesting transfer query for a contact on a system that does NOT support them:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer.xml)
 
-    In this case we are asking to ``<info>`` a contact with id ``invalid_contact``.
+    In this case we are asking to query a ``<transfer>`` a contact with id ``contact_id``.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_not_supported_response.xml)
 
-    After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
+    After processing the request, server will respond with a response containing response code ``2102`` and a an appropriate message with the <result> node: 
     
 ```    
-        <result code='2303'>
-             <msg>Object does not exist</msg>
+        <result code='2102'>
+            <msg>Unimplemented option</msg>
         </result>
 ```
