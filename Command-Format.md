@@ -1,4 +1,4 @@
-From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.5) - differences are marked with (!) and explained in detail in implementation notes:
+From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.5) - differences are marked with `(!)` and explained in detail in implementation notes:
 
 ```
 An EPP client interacts with an EPP server by sending a command to
