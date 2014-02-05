@@ -27,3 +27,7 @@ EPP <poll> Command
 
 ### Example poll 'acknowledgement' request
 * [Poll 'acknowledgement' request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_acknowledgement_request.xml)
+
+### Example poll 'acknowledgement' responses
+ * [Poll 'acknowledgement' successsful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
+ * [Poll 'acknowledgement' error response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_error_response.xml)
