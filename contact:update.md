@@ -1,27 +1,38 @@
-The ``<contact:delete>`` transform command has been implemented based on the [RFC 5733, section 3.2.5](http://tools.ietf.org/search/rfc5733#section-3.2.5).
+The ``<contact:update>`` transform command has been implemented based on the [RFC 5733, section 3.2.5](http://tools.ietf.org/search/rfc5733#section-3.2.5).
 
-Contact create requests and responses can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
+Contact update requests and responses can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
 ===
 
 Quoting, the previously mentioned RFC:
 ```
-   The EPP <delete> command provides a transform operation that allows a
-   client to delete a contact object.  In addition to the standard EPP
-   command elements, the <delete> command MUST contain a <contact:
-   delete> element that identifies the contact namespace. 
+   The EPP <update> command provides a transform operation that allows a
+   client to modify the attributes of a contact object.  In addition to
+   the standard EPP command elements, the <update> command MUST contain
+   a <contact:update> element that identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:delete>`` command to the time of running ``<contact:create>``, somebody else might already deleted the id, in which case the ``<delete>`` command will fail with appropriate error message, stating that the id does not exist.
+Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of writing ``<contact:update>`` command to the time of running ``<contact:update>``, somebody else might have already deleted the contact id, in which case the ``<update>`` command will fail with appropriate error message, stating that the id does not exist.
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<delete>`` command must have:
+In addition to the standard EPP elements, ``<update>`` command must have:
 ```
-   -  A <contact:id> element that contains the desired server-unique
-      identifier for the contact to be created.
+   -  A <contact:id> element that contains the server-unique identifier
+      of the contact object to be updated.
+```
+The user **must** also specify one of the following **OPTIONAL** elements if it **is not being extended**:
+```
+   -  An OPTIONAL <contact:add> element that contains attribute values
+      to be added to the object.
 
+   -  An OPTIONAL <contact:rem> element that contains attribute values
+      to be removed from the object.
+
+   -  An OPTIONAL <contact:chg> element that contains object attribute
+      values to be changed.
 ```
+All of the above elements MAY be omitted if an <update> extension is present
 
 Some important constraints to the ``<contact:delete>`` element, as outlined in the RFC, are:
 
