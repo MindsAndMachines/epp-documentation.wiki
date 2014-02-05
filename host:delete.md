@@ -10,6 +10,7 @@ Quoting the previously mentioned RFC:
 The EPP <delete> command provides a transform operation that allows a client to delete a host object.
 
 ...
+
 The EPP <delete> command provides a transform operation that allows a
 client to delete a host object.  In addition to the standard EPP
 command elements, the <delete> command MUST contain a <host:delete>
@@ -20,6 +21,14 @@ The <host:delete> element contains the following child elements - A
 host object to be deleted.
 
 ```   
+
+The following stipulations should be noted to ensure correct use -
+* A host name object SHOULD NOT be deleted if the host object is associated with 
+any other object. For example, if the host object is associated with a domain object, 
+the host object SHOULD NOT be deleted until the existing association has been broken.
+* Deleting a host object without first breaking existing associations can cause
+DNS resolution failure for domain objects that refer to the deleted host object.
+
 
 ### Request Structure
 
