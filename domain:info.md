@@ -173,6 +173,16 @@ With the current server policy, **no information will be provided** if the reque
 
     Server will respond with an EPP error **``2201`` (``authorization error``)**, stating that the requesting client cannot view any details of given domain as no authorization information has been provided, plus - he is not the sponsoring client.
 
+**request with authorization details (from non-sponsoring client), asking about all hosts:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_with_authorization_non_sponsoring_client.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, asking for all details about hosts. Request is being sent by a non-sponsoring client, but a client is providing **valid** ``authInfo`` for given domain. 
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_with_authorization_non_sponsoring_client_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry.
+
 ===
 
 ### Examples of invalid requests
