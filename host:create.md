@@ -29,7 +29,7 @@ The <host:create> element contains the following child elements:
    specified, "v4" is the default attribute value.
 
 Hosts can be provisioned for use as name servers in the Domain Name
-System (DNS), described in [[RFC1034]](http://tools.ietf.org/html/rfc1034) and [[RFC1035]](http://tools.ietf.org/html/rfc1035).  Hosts
+System (DNS), described in [RFC1034] and [RFC1035]. Hosts
 provisioned as name servers might be subject to server-operator
 policies that require or prohibit specification of IP addresses,
 depending on the name of the host and the namespace in which the
