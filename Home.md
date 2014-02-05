@@ -4,3 +4,4 @@ Please find below links to description of specific command groups:
 * [[Domain Commands]]
 * [[Host Commands]]
 * [[Contact Commands]]
+* [[Extensions]]
