@@ -126,25 +126,72 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-empty-request.xml)
 
+    Sending a create host request, with empty host name ``<host:name> </host:name>``.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-empty-response.xml)
+
+    The command gets processed successfully, and server responds with an error code ``2005 (Parameter value syntax error)``
 
 **Invalid: Host already exists**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-request.xml)
 
+    We try to create a host that already exists on the server.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-response.xml)
+
+    After successfully processing the request, the server responds with an error code ``2302 (Object exists)``.
+
+    ```
+    <result code='2302'>
+      <msg>Object exists</msg>
+    </result>
+    ```
 
 **Invalid: Host name invalid**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-invalid-request.xml)
+   
+    We attempt to register an invalid host name.
+
+    ```
+    <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>test</host:name>
+    </host:create>
+    ```
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-invalid-response.xml)
+
+    After successfully processing the request, the server responds with an error code ``2005 (Parameter value syntax error)``
+
+    ```
+    <result code='2005'>
+      <msg>Parameter value syntax error</msg>
+    </result>
+    ```
 
 **Invalid: Incorrect IP address format**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-ip-address-format-incorrect-request.xml)
 
+    We try to register an in zone host, with incorrectly formatted IP address.
+
+    ```
+    <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>ns.test.dev</host:name>
+        <host:addr ip="v4">9999.12.1.1</host:addr>
+    </host:create>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-ip-address-format-incorrect-response.xml)
+
+    After successfully processing the request, server will respond with an error code ``2004 (Parameter value range error; (X.X.X.X) is not a valid, public ip)``
+
+    ```
+    <result code='2004'>
+      <msg>Parameter value range error; (9999.12.1.1) is not a valid, public ip</msg>
+    </result>
+    ```
 
 **Invalid: Host in the zone, with no addresses associated**
 
