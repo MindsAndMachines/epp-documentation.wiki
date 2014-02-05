@@ -29,10 +29,10 @@ When an <info> command has been processed successfully, the EPP
    identifies the contact namespace.  The ``<contact:infData>`` element
    contains the following child elements:
 
-   -  A ``<contact:id>`` element that contains the server-unique identifier
+   -  A <contact:id> element that contains the server-unique identifier
       of the contact object.
 
-   -  A ``<contact:roid>`` element that contains the Repository Object
+   -  A <contact:roid> element that contains the Repository Object
       IDentifier assigned to the contact object when the object was
       created.
 ```
@@ -52,7 +52,7 @@ When an <info> command has been processed successfully, the EPP
     After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node. The <contact:infData> element
    contains the following child elements: 
     
-        ```    
+```   
    -  A <contact:id> element that contains the server-unique identifier
       of the contact object.
 
@@ -89,7 +89,7 @@ When an <info> command has been processed successfully, the EPP
    -  A <contact:email> element that contains the contact's email
       address.
 
-        ``` 
+```
 In addition to this there are several OPTIONAL elements that may display. To quote the previously mentioned RFC:
 
         ```
