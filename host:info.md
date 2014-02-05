@@ -63,9 +63,9 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/info/Info_response_valid.xml)
 
-After successfully processing the request, server will respond with a 1000 code and a message ``Command completed successfully``
+    After successfully processing the request, server will respond with a 1000 code and a message ``Command completed successfully``
 
-Furthermore, it will include the info available for the host requested inside the ``<host:infData>`` tag:
+    Furthermore, it will include the info available for the host requested inside the ``<host:infData>`` tag:
 
     ```
     <host:infData xmlns:host="urn:ietf:params:xml:ns:host-1.0" xsi:schemaLocation="urn:ietf:params:xml:ns:host-1.0 host-1.0.xsd">
