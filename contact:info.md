@@ -92,7 +92,7 @@ When an <info> command has been processed successfully, the EPP
 ```
 In addition to this there are several OPTIONAL elements that may display. To quote the previously mentioned RFC:
 
-        ```
+```
       -  An OPTIONAL <contact:org> element that contains the name of the
          organization with which the contact is affiliated.
 
@@ -111,7 +111,7 @@ In addition to this there are several OPTIONAL elements that may display. To quo
    -  An OPTIONAL <contact:fax> element that contains the contact's
       facsimile telephone number.
 
-        ``` 
+```
 ===
 
 ### Example of an invalid request
