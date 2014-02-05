@@ -51,5 +51,25 @@ When a ``<create>`` command has been processed successfully, the EPP ``<resData>
 
 ### Examples of valid requests
 
+**Delegated host valid  request**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/delegated-host-valid-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/delegated-host-valid-response.xml)
+
+**In zone host valid request**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-response.xml)
+
 ### Examples of invalid requests
 
+**Invalid: Delegated host with address associated**
+**Invalid: Host already exists**
+**Invalid: Host name empty**
+**Invalid: Host name invalid**
+**Invalid: Host in the zone, with no addresses associated**
+**Invalid: Host in the zone, with no superordinate domain**
+**Invalid: IP address format for host addresses incorrect**
+**Invalid: Unauthorised**
