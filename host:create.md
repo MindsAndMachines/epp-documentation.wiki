@@ -69,49 +69,49 @@ The following examples assume that client has the rights to create those hosts, 
 
 **Invalid: Unauthorised**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-response.xml)
 
 **Invalid: Host name empty**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-empty-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-empty-response.xml)
 
 **Invalid: Host already exists**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-response.xml)
 
 **Invalid: Host name invalid**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-invalid-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-invalid-response.xml)
 
 **Invalid: Incorrect IP address format**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-ip-address-format-incorrect-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-ip-address-format-incorrect-response.xml)
 
 **Invalid: Host in the zone, with no addresses associated**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-addresses-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-addresses-response.xml)
 
 **Invalid: Host in the zone, with no superordinate domain**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-superordinate-domain-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-superordinate-domain-response.xml)
 
 **Invalid: Delegated host with address associated**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-delegated-host-with-address-request.xml)
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-delegated-host-with-address-response.xml)
 
