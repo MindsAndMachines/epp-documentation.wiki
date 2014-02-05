@@ -29,11 +29,11 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 
 * ``<host:name>`` containing the fully qualified name of the host object.
 * ``<host:roid>`` containing the Repository Object Identifier assigned to the host object when the object was created.
-* One or more ``<host:status> describing the status of the host object.
-* Zero or more ``<host:addr> containing the IP addresses associated with the host object.
-* ``<host:clID> containing the identifier of the sponsoring client.
-* ``<host:crID> containing the identifier of the client that created the host object.
-* ``<host:crDate> containing host object creation date and time
-* ``<host:upID> containing the client's identifier that last updated the host object. If the host object has never been updated, this element MUST NOT be present.
-* ``<host:upDate> containing the last time and date that the host object has been updated. If the host object has never been updated, this element MUST NOT be present.
-* ``<host:trDate> containing the date and time of the most recent successful host object transfer. This element MUST NOT be provided if the host object has never been transferred. ``Note that host objects MUST NOT 
+* One or more ``<host:status>`` describing the status of the host object.
+* Zero or more ``<host:addr>`` containing the IP addresses associated with the host object.
+* ``<host:clID>`` containing the identifier of the sponsoring client.
+* ``<host:crID>`` containing the identifier of the client that created the host object.
+* ``<host:crDate>`` containing host object creation date and time
+* ``<host:upID>`` containing the client's identifier that last updated the host object. If the host object has never been updated, this element MUST NOT be present.
+* ``<host:upDate>`` containing the last time and date that the host object has been updated. If the host object has never been updated, this element MUST NOT be present.
+* ``<host:trDate>`` containing the date and time of the most recent successful host object transfer. This element MUST NOT be provided if the host object has never been transferred. ``Note that host objects MUST NOT 
