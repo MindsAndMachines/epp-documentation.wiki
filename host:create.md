@@ -82,9 +82,14 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-request.xml)
 
-Requested an in zone host creation, it means that it belongs to a zone managed by the server. IP Addresses **MUST** be specified. 
-
-
+    Requested an in zone host creation, it means that it belongs to a zone managed by the server. IP Addresses **MUST** be specified. 
+    
+    ```
+    <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>ns.test.dev</host:name>
+        <host:addr ip='v4'>1.3.3.3</host:addr>
+    </host:create>
+    ```
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-response.xml)
 
