@@ -102,13 +102,13 @@ Note that **AT LEAST ONE** of the above child elements **MUST** be present in a 
 As stated in the RFC:
 
 ```
-   When a <delete> command has been processed successfully, a server
-   MUST respond with an EPP response with no <resData> element.  
+   When an <update> command has been processed successfully, a server
+   MUST respond with an EPP response with no <resData> element. 
 ```
 
 ===
 
-### Example of a valid contact delete request
+### Example of a valid contact update request
 
 **Valid contact delete request to remove a new contact id:**
 
