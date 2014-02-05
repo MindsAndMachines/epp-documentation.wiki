@@ -72,11 +72,11 @@ As stated in the RFC:
 
 **Requesting transfer from an existing contact:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_query_transfer.xml)
 
     In this case we are asking to ``<transfer>`` a contact with id ``contact_id`` so that it's information can be viewed.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_query_transfer_response.xml)
 
     The response will contain a result code of ``1000``, in addition to a ``<resData>`` node:
 ```
@@ -99,7 +99,7 @@ As stated in the RFC:
 
 **Requesting transfer query for a contact on a system that does NOT support them:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_query_transfer.xml)
 
     In this case we are asking to query a ``<transfer>`` a contact with id ``contact_id``.
 
