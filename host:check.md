@@ -59,22 +59,27 @@ elements:
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/single-host-valid-response.xml)
 
-    As the command is successfully processed, the result code will be 1000, the message inside that result indicating "Command completed successfully".
+    After successfully processing the request, the server will respond with the result code 1000 and a message indicating that "Command completed successfully".
 
-    Inside ``<host:chkData>`` we have only one ``<host:cd>`` entry which holds the response ``<host:name>`` with the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
+    Inside ``<host:chkData>`` we have only one ``<host:cd>`` entry which holds the response ``<host:name>`` with the attribute ``avail`` equals to 1, which indicates that the host is **not** in use. Assuming that the host is available.
 
+    ```
+    <host:cd>
+         <host:name avail='1'>ns1.example.com</host:name>
+    </host:cd>
+    ```
 
 **Checking availability for multiple hosts**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/multiple-host-check-request.xml)
 
-    Now we send a multiple host request, in which we query for the availability of ``ns1.example.com`` and ``ns2.test.dev``. 
+    Now we send a multiple host request, in which we query for the availability of hosts ``ns1.example.com`` and ``ns2.test.dev``. 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/multiple-host-check-response.xml)
 
-    As the command is successfully processed, the result code will be 1000, the message inside that result indicating "Command completed successfully".
+    After successfully processing the request, the server will respond with the result code 1000 and a message indicating that "Command completed successfully".
 
-    Inside ``<host:chkData>`` we have two ``<host:cd>`` entries, one per host availability requested:
+    Inside ``<host:chkData>`` we have two ``<host:cd>`` entries, one per host availability request:
     * ``ns1.example.com``: the ``<host:name>`` tag contains the attribute ``avail`` equals to 1, which indicates that the host is **not** in use.
     * ``ns2.test.dev``: the ``<host:name>`` tag contains the attribute ``avail`` equals to 0, which means that the host is not available. And it also contains a ``<host:reason>`` tag in which we can find the reason why the host is not available. In this case: "The host already exists"
 
