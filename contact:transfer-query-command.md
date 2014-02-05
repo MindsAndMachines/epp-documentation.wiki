@@ -95,7 +95,7 @@ As stated in the RFC:
 
 ===
 
-### Example of an request on our system, which does **NOT** support contact transfer query requests:
+### Example of a request on our system, which does **NOT** support contact transfer query requests:
 
 **Requesting transfer query for a contact on a system that does NOT support them:**
 
