@@ -262,7 +262,7 @@ The need for these status values is explained in the extract below from RFC5732
 There is no limit on the amount of properly formatted IPv4/IPv6 addresses that can be added to a host using the CREATE and UPDATE commands. The syntax of which is specified in [RFC0791]/[RFC4291]. Practical considerations for publishing IPv6 address information in zone files are documented in [RFC2874] and [RFC3596]. If an IP has been allocated for public use by IANA it may be rejected. When a host object is provisioned for use as a DNS name server, IP addresses SHOULD be required only as needed to generate DNS glue records.
 
 ```
-* Setting during a CREATE command
+* Setting IP during a CREATE command
 
 </create>
  <host:create
@@ -272,7 +272,7 @@ There is no limit on the amount of properly formatted IPv4/IPv6 addresses that c
              <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
 </host:create>
 
-* Setting during an UPDATE command
+* Setting IP during an UPDATE command
 
        <update>
          <host:update
