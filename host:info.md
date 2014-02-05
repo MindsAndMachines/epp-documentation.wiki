@@ -15,7 +15,9 @@ The EPP <info> command is used to retrieve information associated with a host ob
 As stated in the RFC:
 
 ```
-In addition to the standard EPP command elements, the <info> command MUST contain a <host:info> element that identifies the host namespace. The <host:info> element contains the following child elements:
+In addition to the standard EPP command elements, the <info> command
+MUST contain a <host:info> element that identifies the host namespace.
+The <host:info> element contains the following child elements:
 
    - A <host:name> element that contains the fully qualified name of
      the host object for which information is requested.
