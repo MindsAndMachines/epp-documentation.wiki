@@ -1,0 +1,1 @@
+``<host:create>`` has been implemented based on [RFC 5732, Section 3.2.1](http://tools.ietf.org/html/rfc5732#section-3.2.1)
