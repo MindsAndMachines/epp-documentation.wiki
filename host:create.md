@@ -51,6 +51,8 @@ When a ``<create>`` command has been processed successfully, the EPP ``<resData>
 
 ### Examples of valid requests
 
+The following examples assume that client has the rights to create those hosts, if, on the contrary, client hasn't got those rights, the response code will be ``2201 (Authorization error)``.
+
 **Delegated host valid  request**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/delegated-host-valid-request.xml)
