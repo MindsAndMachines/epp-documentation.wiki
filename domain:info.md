@@ -196,3 +196,13 @@ With the current server policy, **no information will be provided** if the reque
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/invalid_info_multiple_domains_response.xml)
 
     Server is responding with error **``2001``** (**``command syntax error``**), stating that one name was expected and more than that are provided. 
+
+**request with invalid host attribute:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/invalid_info_wrong_hosts_value.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain and passing invalid value to the ``hosts`` attribute.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/invalid_info_wrong_hosts_value_response.xml)
+
+    Server is responding with error **``2001``** (**``command syntax error``**), stating that ``hosts`` attribute value is invalid.
