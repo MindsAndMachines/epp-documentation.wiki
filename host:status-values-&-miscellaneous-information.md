@@ -63,9 +63,15 @@ The host should check the string syntactically for a dotted-decimal number befor
 Host Status Values are explained in the exert from RFC5372 below:
 
 ```
-A host object MUST always have at least one associated status value.Status values MAY be set only by the client that sponsors a host object and by the server on which the object resides. A client can change the status of a host object using the EPP <update> command. Each status value MAY be accompanied by a string of human-readable text that describes the rationale for the status applied to the object.
+A host object MUST always have at least one associated status value.
+Status values MAY be set only by the client that sponsors a host object and by the server on which the object resides. A client can change the status of a host object using the EPP <update> command. 
+Each status value MAY be accompanied by a string of human-readable text that describes the rationale for the status applied to the object.
 
-A client MUST NOT alter status values set by the server.  A server MAY alter or override status values set by a client, subject to local server policies.  The status of an object MAY change as a result of either a client-initiated transform command or an action performed by a server operator. Status values that can be added or removed by a client are prefixed with "client".  Corresponding status values that can be added or removed by a server are prefixed with "server".  Status values that do not begin with either "client" or "server" are server-managed.
+A client MUST NOT alter status values set by the server.  
+A server MAY alter or override status values set by a client, subject to local server policies.  
+The status of an object MAY change as a result of either a client-initiated transform command or an action performed by a server operator. 
+Status values that can be added or removed by a client are prefixed with "client".  
+Corresponding status values that can be added or removed by a server are prefixed with "server".  Status values that do not begin with either "client" or "server" are server-managed.
 ```
 
 
@@ -224,9 +230,12 @@ The following stipulations apply to the pendingCreate, pendingDelete, pendingTra
 
 ```
 
-A transform command has been processed for the object (or in the case of a <transfer> command, for the host object’s superordinate domain object), but the action has not been completed by the server. Server operators can delay action completion for a variety of reasons, such as to allow for human review or third-party action.  A transform command that is processed, but whose requested action is pending, is noted with response code 1001.
+A transform command has been processed for the object (or in the case of a <transfer> command, for the host object’s superordinate domain object), but the action has not been completed by the server. 
+Server operators can delay action completion for a variety of reasons, such as to allow for human review or third-party action.  
+A transform command that is processed, but whose requested action is pending, is noted with response code 1001.
 
-When the requested action has been completed, the pendingCreate, pendingDelete, pendingTransfer, or pendingUpdate status value MUST be removed.  All clients involved in the transaction MUST be notified using a service message that the action has been completed and that the status of the object has changed.
+When the requested action has been completed, the pendingCreate, pendingDelete, pendingTransfer, or pendingUpdate status value MUST be removed. 
+ All clients involved in the transaction MUST be notified using a service message that the action has been completed and that the status of the object has changed.
 
 ```
 
