@@ -78,29 +78,21 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_response.xml)
 
-    
-In addition to this there are several OPTIONAL elements that may display. To quote the previously mentioned RFC:
-
+    The response will contain a result code of ``1000``, in addition to a ``<resData>`` node
 ```
-      -  An OPTIONAL <contact:org> element that contains the name of the
-         organization with which the contact is affiliated.
-
-         -  One, two, or three OPTIONAL <contact:street> elements that
-            contain the contact's street address.
-
-         -  An OPTIONAL <contact:sp> element that contains the contact's
-            state or province.
-
-         -  An OPTIONAL <contact:pc> element that contains the contact's
-            postal code.
-
-   -  An OPTIONAL <contact:voice> element that contains the contact's
-      voice telephone number.
-
-   -  An OPTIONAL <contact:fax> element that contains the contact's
-      facsimile telephone number.
-
+                <resData>
+                  <contact:trnData
+                       xmlns:contact="urn:ietf:params:xml:ns:contact-1.0">
+                        <contact:id>contact_id</contact:id>
+                        <contact:trStatus>pending</contact:trStatus>
+                        <contact:reID>ClientX</contact:reID>
+                        <contact:reDate>2000-06-06T22:00:00.0Z</contact:reDate>
+                        <contact:acID>ClientY</contact:acID>
+                        <contact:acDate>2000-06-11T22:00:00.0Z</contact:acDate>
+                      </contact:trnData>
+                </resData>  
 ```
+
 ===
 
 ### Example of an invalid request
