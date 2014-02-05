@@ -114,7 +114,7 @@ In addition to this there are several **OPTIONAL** elements that may display. To
 
 ===
 
-### Example of an invalid request
+### Examples of an invalid request
 
 **Requesting information for a contact that does not exist:**
 
