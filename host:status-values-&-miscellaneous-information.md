@@ -9,30 +9,11 @@ All EPP command examples referenced from this wiki page are available to be brow
 See below extract from the RFC which details  
 
 ```
- This document assumes that host name objects have a subordinate
-   relationship to a superordinate domain name object.  For example,
-   host name "ns1.example.com" has a subordinate relationship to domain
-   name "example.com".  **EPP actions (such as object transfers) that do**
-   **not preserve this relationship must be explicitly disallowed.**
+This document assumes that host name objects have a subordinate relationship to a superordinate domain name object. For example,host name "ns1.example.com" has a subordinate relationship to domain name "example.com".  **EPP actions (such as object transfers) that do not preserve this relationship must be explicitly disallowed.**
 
-   A host name object can be created in a repository for which no
-   superordinate domain name object exists.  For example, host name
-   "ns1.example.com" can be created in the ".example" repository so that
-   DNS domains in ".example" can be delegated to the host.  Such hosts
-   are described as "external" hosts in this specification since the
-   name of the host does not belong to the namespace of the repository
-   in which the host is being used for delegation purposes.
+A host name object can be created in a repository for which no superordinate domain name object exists.  For example, host name "ns1.example.com" can be created in the ".example" repository so that DNS domains in ".example" can be delegated to the host.  Such hosts are described as "external" hosts in this specification since the name of the host does not belong to the namespace of the repository in which the host is being used for delegation purposes.
 
-   Whether a host is external or internal relates to the repository in
-   which the host is being used for delegation purposes.  An internal
-   host is subordinate if the name of the host belongs to the domain
-   within the repository in which the host is being used for delegation
-   purposes.  For example, host ns1.example1.com is a subordinate host
-   of domain example1.com, but it is not a subordinate host of domain
-   example2.com. ns1.example1.com can be used as a name server for
-   example2.com.  In this case, ns1.example1.com MUST be treated as an
-   internal host, subject to the rules governing operations on
-   subordinate hosts within the same repository.
+Whether a host is external or internal relates to the repository inwhich the host is being used for delegation purposes.  An internal host is subordinate if the name of the host belongs to the domain within the repository in which the host is being used for delegation purposes.  For example, host ns1.example1.com is a subordinate host of domain example1.com, but it is not a subordinate host of domainexample2.com. ns1.example1.com can be used as a name server for example2.com.  In this case, ns1.example1.com MUST be treated as an internal host, subject to the rules governing operations on subordinate hosts within the same repository.
 ```
 
 ### Host Names
