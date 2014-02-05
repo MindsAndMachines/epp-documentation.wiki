@@ -197,17 +197,59 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-addresses-request.xml)
 
+    We try to register an in zone host, but we don't provide any IP addresses.
+
+    ```
+    <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>ns13.name.test</host:name>
+    </host:create>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-addresses-response.xml)
+
+    After successfully processing the request, the server responds with an error code ``2003 (Required parameter missing; In zone host requires IP addresses)``
+
+    ```
+    <result code='2003'>
+      <msg>Required parameter missing; In zone host requires IP addresses</msg>
+    </result>
+    ```
 
 **Invalid: Host in the zone, with no superordinate domain**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-superordinate-domain-request.xml)
 
+    We try to register a host, for which there is no superordinate domain at the server.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-superordinate-domain-response.xml)
+
+    After successfully processing the request, the server responds with an error code ``2201 (Authorization error)``
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error</msg>
+    </result>
+    ```
 
 **Invalid: Delegated host with address associated**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-delegated-host-with-address-request.xml)
 
+    We try to register a delegated host and we provide IP Address.
+
+    ```
+    <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
+        <host:name>ns10.example.com</host:name>
+        <host:addr ip='v4'>192.0.2.2</host:addr>
+    </host:create>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-delegated-host-with-address-response.xml)
 
+    The server, after successfully processing the request, rejects it with an error code ``2004 (Parameter value range error; Delegated host must not supply IP addresses)``
+
+    ```
+    <result code='2004'>
+      <msg>Parameter value range error; Delegated host must not supply IP addresses</msg>
+    </result>
+    ```
