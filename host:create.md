@@ -68,10 +68,50 @@ The following examples assume that client has the rights to create those hosts, 
 ### Examples of invalid requests
 
 **Invalid: Unauthorised**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Host name empty**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Host already exists**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Host name invalid**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Incorrect IP address format**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Host in the zone, with no addresses associated**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Host in the zone, with no superordinate domain**
+
+* [Request]()
+
+* [Response]()
+
 **Invalid: Delegated host with address associated**
+
+* [Request]()
+
+* [Response]()
+
