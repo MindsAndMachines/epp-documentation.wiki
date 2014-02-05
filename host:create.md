@@ -6,11 +6,16 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 As stated in the previously mentioned RFC:
 
-   ```
-   The EPP <create> command provides a transform operation that allows a
-   client to create a host object.  In addition to the standard EPP
-   command elements, the <create> command MUST contain a <host:create>
-   element that identifies the host namespace.  The <host:create>
+    ```
+    The EPP <create> command provides a transform operation that allows a
+    client to create a host object.  
+    ```   
+
+### Request Structure
+    ```
+   In addition to the standard EPP command elements, the 
+   <create> command MUST contain a <host:create> element 
+   that identifies the host namespace.  The <host:create>
    element contains the following child elements:
 
    -  A <host:name> element that contains the fully qualified name of
@@ -34,4 +39,4 @@ As stated in the previously mentioned RFC:
    "com" namespace and the name of the server is "ns1.example.net", the
    server is not required to produce DNS glue records for the name
    server, and IP addresses for the server are not required by the DNS.
-   ```
+    ```
