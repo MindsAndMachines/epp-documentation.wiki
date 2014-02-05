@@ -46,4 +46,4 @@ EPP <poll> Command
 * [Poll 'acknowledgement' error response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_error_response.xml)
 
 ### See also
-* [[Response Format]] (for `msgQ` elemment description)
+* [[Response Format]] (for `msgQ` element description)
