@@ -186,3 +186,13 @@ With the current server policy, **no information will be provided** if the reque
 ===
 
 ### Examples of invalid requests
+
+**request with multiple domain names:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/invalid_info_multiple_domains.xml)
+
+    In this case we are sending ``<domain:info>`` for a domain, asking for details about two domains. As per RFC spec, **exactly** one name needs to be provided.  
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/invalid_info_multiple_domains_response.xml)
+
+    Server is responding with error **``2001``** (**``command syntax error``**), stating that one name was expected and more than that are provided. 
