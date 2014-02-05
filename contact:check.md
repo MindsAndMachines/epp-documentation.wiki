@@ -26,17 +26,19 @@ As stated in the RFC:
 ```
 When a <check> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:chkData> element that
-   identifies the contact namespace.  The <contact:chkData> element
-   contains one or more <contact:cd> elements that contain the following
-   child elements:
-
+   identifies the contact namespace.
+```
+The <contact:chkData> element contains one or more <contact:cd> elements that contain the following required child element:
+```
    -  A <contact:id> element that identifies the queried object.  This
       element MUST contain an "avail" attribute whose value indicates
       object availability (can it be provisioned or not) at the moment
       the <check> command was completed.  A value of "1" or "true" means
       that the object can be provisioned.  A value of "0" or "false"
       means that the object cannot be provisioned.
-
+```
+There is also an **OPTIONAL** <contact:reason> response element, which is **NOT SUPPORTED** by our system:
+```
    -  An OPTIONAL <contact:reason> element that MAY be provided when an
       object cannot be provisioned.  If present, this element contains
       server-specific text to help explain why the object cannot be
@@ -98,4 +100,3 @@ When a <check> command has been processed successfully, the EPP
           <contact:id avail='0'>contact_id</contact:id>
         </contact:cd>
         ``` 
-
