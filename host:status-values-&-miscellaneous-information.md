@@ -67,7 +67,7 @@ A client MUST NOT alter status values set by the server.  A server MAY alter or 
 Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
 
 ```
-* Setting during during a **create** command
+* Setting during a **create** command
 
 </create>
  <host:create
