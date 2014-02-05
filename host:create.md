@@ -9,6 +9,24 @@ Quoting the previously mentioned RFC:
 ```
 The EPP <create> command provides a transform operation that allows a
 client to create a host object.  
+
+...
+
+Hosts can be provisioned for use as name servers in the Domain Name
+System (DNS), described in [RFC1034] and [RFC1035]. Hosts
+provisioned as name servers might be subject to server-operator
+policies that require or prohibit specification of IP addresses,
+depending on the name of the host and the namespace in which the
+server will be used as a name server.  When provisioned for use as a
+name server, IP addresses are REQUIRED only as needed to produce DNS
+glue records.  For example, if the server is authoritative for the
+"com" namespace and the name of the server is "ns1.example.net", the
+server is not required to produce DNS glue records for the name
+server, and IP addresses for the server are not required by the DNS.
+
+If the host name exists in a namespace for which the server is
+authoritative, then the superordinate domain of the host MUST be
+known to the server before the host object can be created.
 ```   
 
 ### Request Structure
