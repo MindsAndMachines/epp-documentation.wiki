@@ -11,4 +11,4 @@
 * **Query Commands**
  * [[poll]]
 
-The remaining Query Commands (`<check>`, `<info>`, `<transfer>`) are described in [[Domain Commands]], [[Contact Commnands]] and [[Host Commands]] sections.
+The remaining Query Commands (`<check>`, `<info>`, `<transfer>`) are described in [[Domain Commands]], [[Contact Commands]] and [[Host Commands]] sections.
