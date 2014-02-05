@@ -14,5 +14,5 @@ EPP MAY be carried over both connection-oriented and connection-less
 ### Example request
 * [Hello request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/hello_request.xml)
 
-### See also
-* [[Greeting Format]]
+### Example response
+* See [[Greeting Format]]
