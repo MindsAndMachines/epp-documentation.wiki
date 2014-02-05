@@ -257,6 +257,14 @@ The need for these status values is explained in the extract below from RFC5732
 
 ```
 
+### IP Addresses
+
+There is no limit on the amount of properly formatted IPv4/IPv6 addresses that can be added to a host using the CREATE and UPDATE commands. The syntax of which is specified in [RFC0791]/[RFC4291]. Practical considerations for publishing IPv6 address information in zone files are documented in [RFC2874] and [RFC3596]. If an IP has been allocated for public use by IANA it may be rejected. When a host object is provisioned for use as a DNS name server, IP addresses SHOULD be required only as needed to generate DNS glue records.
+
+
+
+
+
 
 
 
