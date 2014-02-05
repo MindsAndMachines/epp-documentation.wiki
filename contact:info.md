@@ -25,8 +25,8 @@ As stated in the RFC:
 
 ```
 When an <info> command has been processed successfully, the EPP
-   <resData> element MUST contain a child ``<contact:infData>`` element that
-   identifies the contact namespace.  The ``<contact:infData>`` element
+   <resData> element MUST contain a child <contact:infData> element that
+   identifies the contact namespace.  The <contact:infData> element
    contains the following child elements:
 
    -  A <contact:id> element that contains the server-unique identifier
