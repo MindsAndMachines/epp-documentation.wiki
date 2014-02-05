@@ -28,7 +28,7 @@ Taken from the RFC:
 When a <check> command has been processed successfully, the EPP 
 <resData> element MUST contain a child <host:chkData> element that 
 identifies the host namespace.  The <host:chkData> element contains
- one or more <host:cd> elements that contain the following child 
+one or more <host:cd> elements that contain the following child 
 elements:
 
    -  A <host:name> element that contains the fully qualified name of
