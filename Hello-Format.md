@@ -1,4 +1,4 @@
-From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.4.8):
+From [RFC 5730](http://tools.ietf.org/html/rfc5730) (section 2.4):
 
 ```
 EPP MAY be carried over both connection-oriented and connection-less
