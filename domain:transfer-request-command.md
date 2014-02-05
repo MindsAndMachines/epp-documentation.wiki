@@ -104,14 +104,14 @@ When a <transfer> command has been processed successfully, the EPP
 
 **requesting domain transfer and providing a valid ``authInfo`` for given domain:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_with_authorization_without_extension.xml)
 
-    In this case we are sending ``<domain:info>`` for a domain, omitting ``hosts`` attribute. Also, let's assume that the registrar who is sending this request, is the sponsoring client of this domain.
+    In this case we are sending ``<domain:transfer>`` for a domain. Lets assume, that we are providing a valid ``authInfo`` details.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_with_authorization_without_extension_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain. Even though user wasn't asking for the details about hosts, by default, all of those had been returned.
-
+    After successfully processing the request, server will respond with a response containing response code ``1000``, and stating that given transfer request has been processed and because ``authInfo`` was correct, server has automatically approved the request, finalising the transfer of given domain. (which can be seen in ``<domain:trStatus>serverApproved</domain:trStatus>`` node).
+ 
 **requesting domain transfer while domain is already pending transfer**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_without_extension.xml)
