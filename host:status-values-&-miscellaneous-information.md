@@ -79,22 +79,20 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
 
 * Setting during an **update** command
 
-<host:name>ns1.example.com</host:name>
-<host:add>
-<host:addr ip="v4">192.0.2.22</host:addr>
-  <host:status s="clientUpdateProhibited"/>
-</host:add>
-<host:rem>
-  <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
-</host:rem>
-<host:chg>
-  <host:name>ns2.example.com</host:name>
-</host:chg>
-</host:update>
-
-
+       <update>
+         <host:update
+          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+           <host:name>ns1.example.com</host:name>
+           <host:add>
+             <host:addr ip="v4">192.0.2.22</host:addr>
+             <host:status s="clientUpdateProhibited"/>
+           </host:add>
+         </host:update>
+      </update>
 
 * When either is set for a given host the following should return when the **info** command is run.
+
+<host:status s="clientUpdateProhibited"/> and/or <host:status s="clientUpdateProhibited"/>
 
 ```
 
