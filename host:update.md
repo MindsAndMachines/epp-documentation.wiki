@@ -53,7 +53,7 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
 
 When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
 
-### Request processing
+### Processing the Request
 
 All ``<host:add>``, ``<host:rem>`` and ``<host:chg>`` will be processed sequentially in the order they are sent on the request.
 
