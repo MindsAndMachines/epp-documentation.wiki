@@ -167,11 +167,23 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-request.xml)
 
+    Try to add an IP address to a non-existing host ``ns.nonexisting.host``.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-response.xml)
+
+    After successfully processing the request, the server will respond with a ``2303 (Object does not exist)``, as the host object will not be found.
+
+    ```
+    <result code='2303'>
+      <msg>Object does not exist</msg>
+    </result>
+    ```
 
 **Invalid: Request with no actions and no extension**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
+
+    
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
 
