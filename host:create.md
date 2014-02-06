@@ -41,6 +41,7 @@ The ``<create>`` MUST contain a ``<host:create>`` element that identifies the ho
          * ``<host:addr ip="v4">192.0.2.29</host:addr>``
     * ``<host:addr ip="v6">``: Will expect the IP address to be in IPv6 format.
          * ``<host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>``
+
     You can find further information on IP Address format following the link [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-ip-addresses)
 
 ### Response Structure
