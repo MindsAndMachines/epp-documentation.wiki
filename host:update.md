@@ -85,7 +85,7 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * Request: [(Status Request)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-request.xml) [(IP address Request)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-request.xml)
 
-* Response: [(Status Response)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml) [(IP address Response)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)
+* Response: [[Status Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml)] [[P address Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)]
 
 **Remove IP Address request**
 
