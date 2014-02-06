@@ -45,7 +45,7 @@ When a ``<delete>`` command has been processed successfully, the EPP ``<resData>
 
 ### Examples of valid requests
 
-**Valid host delete request - No links/associations**
+**Valid host delete**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_valid.xml)
 
