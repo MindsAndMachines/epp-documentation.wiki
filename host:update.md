@@ -183,9 +183,11 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
 
-    
+    Trying to send an update host request, but not including any action or extension.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
+
+    After processing the request, the server will respond with an error code ``2002`` and the message ``Command use error``
 
 **Invalid: Unauthorised host update**
 
