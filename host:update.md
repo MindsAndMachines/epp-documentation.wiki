@@ -85,6 +85,22 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * Request: [[Status Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-request.xml)] [[IP address Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-request.xml)]
 
+    These requests try to add a new IP address and status respectively to an already existing host.
+    Adding Status:
+    
+    ```
+    <host:add>
+          <host:status s='clientUpdateProhibited'>Client update prohibited</host:status>
+    </host:add>
+    ```    
+
+    Adding IP:
+    ```
+    <host:add>
+          <host:addr>67.67.67.67</host:addr>
+    </host:add>
+    ```
+
 * Response: [[Status Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml)] [[P address Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)]
 
 **Remove IP Address request**
