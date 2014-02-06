@@ -95,7 +95,7 @@ As stated in the RFC:
 
 ===
 
-### Example of a ``<contact:transfer>`` request on our system, which does **NOT SUPPORT** ``<contact:transfer>`` requests:
+### Example of a ``<contact:transfer>`` request on our system, which does **NOT SUPPORT** such requests:
 
 **Requesting ``<contact:transfer>`` on a system that does NOT SUPPORT them:**
 
