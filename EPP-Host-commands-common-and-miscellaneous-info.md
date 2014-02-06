@@ -207,25 +207,16 @@ There is no limit on the amount of properly formatted IPv4/IPv6 addresses that c
              <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
 </host:create>
 
-* Setting IP during an UPDATE command
-
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
+* Adding IPs during an UPDATE command
+    
+    ```
+    <update>
+       <host:update xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+          <host:name>ns1.example.com</host:name>
+          <host:add>
              <host:addr ip="v4">192.0.2.29</host:addr>
              <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
-           </host:add>
-         </host:update>
-      </update>
-
-```
-
-
-
-
-
-
-
-
+          </host:add>
+       </host:update>
+    </update>
+    ```
