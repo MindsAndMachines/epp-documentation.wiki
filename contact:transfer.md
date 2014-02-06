@@ -1,4 +1,4 @@
-The ``<contact:transfer>`` transform command has been implemented based on the [RFC 5733, section 3.2.4](http://tools.ietf.org/search/rfc5733#section-3.2.4).
+The ``<contact:transfer>`` transform command has **NOT** been implemented on our system. However, we have still provided it's description below, based on the [RFC 5733, section 3.2.4](http://tools.ietf.org/search/rfc5733#section-3.2.4).
 
 Contact create requests and responses can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
@@ -6,21 +6,25 @@ Contact create requests and responses can be referenced [in the main repository 
 
 Quoting, the previously mentioned RFC:
 ```
-   The EPP <delete> command provides a transform operation that allows a
-   client to delete a contact object.  In addition to the standard EPP
-   command elements, the <delete> command MUST contain a <contact:
-   delete> element that identifies the contact namespace. 
+   The EPP <transfer> command provides a transform operation that allows
+   a client to manage requests to transfer the sponsorship of a contact
+   object.  In addition to the standard EPP command elements, the
+   <transfer> command MUST contain a <contact:transfer> element that
+   identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:delete>`` command to the time of running ``<contact:create>``, somebody else might already deleted the id, in which case the ``<delete>`` command will fail with appropriate error message, stating that the id does not exist.
+Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of writing ``<contact:transfer>`` command to the time of running ``<contact:transfer>`` request, somebody else might already deleted the contact id, in which case the ``<transfer>`` command will fail with an appropriate error message, stating that the id does not exist.
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<delete>`` command must have:
+In addition to the standard EPP elements, ``<transfer>`` command must have:
 ```
-   -  A <contact:id> element that contains the desired server-unique
-      identifier for the contact to be created.
+   -  A <contact:id> element that contains the server-unique identifier
+      of the contact object for which a transfer request is to be
+      created, approved, rejected, or cancelled.
 
+   -  A <contact:authInfo> element that contains authorization
+      information associated with the contact object.
 ```
 
 Some important constraints to the ``<contact:delete>`` element, as outlined in the RFC, are:
