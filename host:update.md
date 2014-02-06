@@ -121,4 +121,4 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 **BUG: Changing name from in zone host to delegated host doesn't check for empty IP addresses**
 
-**BUG: Status clientUpdateProhibited status is not checked when performing updates.
+**BUG: Status clientUpdateProhibited status is not checked when performing updates.**
