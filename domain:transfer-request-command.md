@@ -142,7 +142,19 @@ When a <transfer> command has been processed successfully, the EPP
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_with_1_yr_extension_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code **``1001``** (**``Command completed successfully; action pending``**), and stating that given transfer request has been processed, but the result is pending. Also, as you can see, the expiry date reported back by the server has been increased by one year (it's equal to **2015-08-16T13:37:03.961Z**). This means, that if the transfer request will be approved by the currently owning client, domain will be extended by one year.
+    After successfully processing the request, server will respond with a response containing response code **``1001``** (**``Command completed successfully; action pending``**), and stating that given transfer request has been processed, but the result is pending. Also, as you can see, the expiry date reported back by the server has been increased by one year (it's equal to **2015-08-16**). This means, that if the transfer request will be approved by the currently owning client, domain will be extended by one year.
+
+**requesting domain transfer and asking for yearly renewal of a domain when zone is configured to minimum extend by 2 years on transfers:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_with_1_yr_extension.xml)
+
+    In this case we are sending ``<domain:transfer>`` for a domain and asking to additionally renew it for 1 year. It's not visible in the request, but the requested domain has an expiry date of **2014-08-16**
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_with_1_yr_extension_with_2_year_zone_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code **``1001``** (**``Command completed successfully; action pending``**), and stating that given transfer request has been processed, but the result is pending. 
+
+    **Please note**: Even though the domain was requested to be extended by 1 year, you can see that the expiry date in the response is set to **2016-08-16**. This had happened because the settings for given zone (as specified by the policy of zone owner) are enforcing two yearly renewals on transfers.
 
 ===
 
