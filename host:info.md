@@ -30,7 +30,7 @@ When an <info> command has been processed successfully, the EPP ``<resData>`` el
 * ``<host:name>`` containing the fully qualified name of the host object.
 * ``<host:roid>`` containing the Repository Object Identifier assigned to the host object when the object was created.
 * One or more ``<host:status>`` describing the status of the host object, [(Possible Statuses)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values).
-* Zero or more ``<host:addr>`` containing the IP addresses associated with the host object, [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values)
+* Zero or more ``<host:addr>`` containing the IP addresses associated with the host object, [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-ip-addresses)
 * ``<host:clID>`` containing the identifier of the sponsoring client.
 * ``<host:crID>`` containing the identifier of the client that created the host object.
 * ``<host:crDate>`` containing host object creation date and time
