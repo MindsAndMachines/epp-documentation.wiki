@@ -127,9 +127,9 @@ The response will contain a result code of ``2003`` within the ``<result>`` node
 
 Three EPP requests must be submitted to verify this feature. The user needs to be logged in as a basic user, admin users privileges will supercede the clientDeleteProhibited status value and cause the EPP request to successfully delete the host.
 
-* [request1](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request1.xml) - CREATE a new host
-* [request2](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request2.xml) - UPDATE the host status value using ``<host:status s="clientDeleteProhibited"/>``
-* [request3](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request3.xml) - attempt to DELETE the host.
+* [Request 1](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request1.xml) - CREATE a new host
+* [Request 2](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request2.xml) - UPDATE the host status value using ``<host:status s="clientDeleteProhibited"/>``
+* [Request 3](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request3.xml) - attempt to DELETE the host.
 
 A host is created and updated to include ``<host:status s="clientDeleteProhibited"/>``, this will result in the server rejecting attempts to delete the host. 
 
