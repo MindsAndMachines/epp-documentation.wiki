@@ -1,10 +1,11 @@
 ### Host Commands can be further divided into two groups:
 
+* **[[host:status values/miscellaneous information]]**
+
 * **EPP Query Commands**
     * [[host:check]]
     * [[host:info]]
     * [[host:transfer query command]]
-    * [[host:status values/miscellaneous information]]
 
 * **EPP Transformation Commands**
     * [[host:create]]
