@@ -13,9 +13,6 @@ The EPP <check> command is used to determine if an object can be
    ultimately a matter of server policy.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:check>`` command to the time of running ``<contact:create>``, somebody else might already created the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
-
-
 ### Request Structure
 In addition to the standard EPP elements, ``<check>`` command must have:
 * one or more ``<contact:id>`` elements that contain the fully qualified ids of the contact objects to be queried.
@@ -61,7 +58,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_single_response.xml)
 
-    After successfully processing the request, server will respond with a response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
+    After successfully processing a request, the server will respond with a response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
     
 ```            
         <contact:cd>
@@ -107,11 +104,11 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid.xml)
 
-    In this case we are asking to ``<check>`` if a contact is available to be provisioned but without providing a required contact id parameter.
+    In this case we are asking to ``<check>`` if a contact is available to be provisioned but without providing a required ``<contact:id>`` parameter.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid_response.xml)
 
-    After successfully processing the request, server will respond with a response code ``2001`` and an appropriate message within the ``<msg>`` node: 
+    After processing the request, the server will respond with a response code ``2001`` and an appropriate message within the ``<msg>`` node: 
     
 ```            
         <result code='2001'>
