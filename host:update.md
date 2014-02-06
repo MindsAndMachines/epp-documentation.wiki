@@ -188,12 +188,28 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
 
     After processing the request, the server will respond with an error code ``2002`` and the message ``Command use error``
+    
+    ```
+    <result code='2002'>
+      <msg>Command use error</msg>
+    </result>
+    ```
 
 **Invalid: Unauthorised host update**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
 
+    Logged in as a non-admin user, and not being the sponsor of the object host.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
+
+    After successfully processing the request, server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error</msg>
+    </result>
+    ```
 
 **Invalid: Add or remove forbidden status request**
 
