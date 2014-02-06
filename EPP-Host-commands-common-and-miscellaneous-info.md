@@ -133,43 +133,41 @@ do not begin with either "client" or "server" are server-managed
 
 * **ok**
 
-This is the normal status value for an object that has no pending operations or prohibitions.  This value is set and removed by the server as other status values are added or removed. "ok" status MAY only be combined with "linked" status.
+    This is the normal status value for an object that has no pending operations or prohibitions.  This value is set and removed by the server as other status values are added or removed. "ok" status MAY only be combined with "linked" status.
 
-```
+    ```
+    This status value can not be updated by the client, when set the INFO command should contain
 
-This status value can not be updated by the client, when set the INFO command should contain
+    <host:status s="ok'/>
+    ```
 
-<host:status s="ok'/>
+* **pendingCreate, pendingDelete, pendingTransfer & pendingUpdate**
 
-```
+    **Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command or EPP <transfer> command. Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
 
-- **pendingCreate, pendingDelete, pendingTransfer & pendingUpdate**
+    The following stipulations apply to the pendingCreate, pendingDelete, pendingTransfer & pendingUpdate status values. 
 
-**Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command or EPP <transfer> command. Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
+    * "pendingDelete" status MUST NOT be combined with either "clientDeleteProhibited" or "serverDeleteProhibited" status.
+    * "pendingUpdate" status MUST NOT be combined with either "clientUpdateProhibited" or "serverUpdateProhibited" status.
+    * The pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate status values MUST NOT be combined with each other.
 
-The following stipulations apply to the pendingCreate, pendingDelete, pendingTransfer & pendingUpdate status values. 
+    The need for these status values is explained in the extract below from RFC5732
 
-* "pendingDelete" status MUST NOT be combined with either "clientDeleteProhibited" or "serverDeleteProhibited" status.
-* "pendingUpdate" status MUST NOT be combined with either "clientUpdateProhibited" or "serverUpdateProhibited" status.
-* The pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate status values MUST NOT be combined with each other.
-
-The need for these status values is explained in the extract below from RFC5732
-
-```
-A transform command has been processed for the object (or in the
-case of a <transfer> command, for the host object’s superordinate
-domain object), but the action has not been completed by the
-server.  Server operators can delay action completion for a
-variety of reasons, such as to allow for human review or third-
-party action.  A transform command that is processed, but whose
-requested action is pending, is noted with response code 1001.
-
-When the requested action has been completed, the pendingCreate,
-pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
-removed.  All clients involved in the transaction MUST be notified
-using a service message that the action has been completed and that
-the status of the object has changed.
-```
+    ```
+    A transform command has been processed for the object (or in the
+    case of a <transfer> command, for the host object’s superordinate
+    domain object), but the action has not been completed by the
+    server.  Server operators can delay action completion for a
+    variety of reasons, such as to allow for human review or third-
+    party action.  A transform command that is processed, but whose
+    requested action is pending, is noted with response code 1001.
+    
+    When the requested action has been completed, the pendingCreate,
+    pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
+    removed.  All clients involved in the transaction MUST be notified
+    using a service message that the action has been completed and that
+    the status of the object has changed.
+    ```
 
 ### IP Addresses
 
