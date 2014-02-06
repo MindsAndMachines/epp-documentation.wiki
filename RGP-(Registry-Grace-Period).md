@@ -1,6 +1,6 @@
 ### EPP Query Commands
 * [[check|RGP-Extension-&lt;check&gt;]]
-* [info](rgp_info) TODO
+* [[info|RGP-Extension-&lt;info&gt;]]
 * [transfer](rpg_query_transfer) TODO
 
 ### EPP Transform Commands
