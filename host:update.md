@@ -109,7 +109,7 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * Request: [[Status Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-request.xml)] [[IP Address Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-request.xml)]
 
-These requests try to remove an IP address and an status respectively to an already existing host.
+    These requests try to remove an IP address and an status respectively to an already existing host.
 
     Removing Status 'clientUpdateProhibited':  
     ```
