@@ -45,13 +45,15 @@ When a ``<delete>`` command has been processed successfully, the EPP ``<resData>
 
 ### Examples of valid requests
 
+**Valid host delete**
+
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_valid.xml)
 
-Here we ``<delete>`` a host by providing a ``<host:name>`` to be deleted
+The ``<delete>`` command is used by providing an existing host name within the ``<host:name>`` node
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_valid.xml)
 
-he response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
+The response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
 ```
     <result code='1000'>
       <msg>Command completed successfully</msg>
@@ -60,4 +62,83 @@ he response will contain a result code of ``1000`` within the ``<result>`` node 
  
 
 ### Examples of invalid requests
+
+**Attempting to delete a host that does not exist**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_nohostexists.xml)
+
+An attempt to ``<delete>`` a host that is not present on the server, an invalid ``<host:name>`` value will be provided.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_nohostexists.xml)
+
+The response will contain a result code of ``2303`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2303'>
+      <msg>Object does not exist</msg>
+    </result>
+```
+
+**Providing a blank host name**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_blank.xml)
+
+A blank ``<host:name>`` value is provided.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_blank.xml)
+
+The response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2400'>
+      <msg>Command Failed</msg>
+    </result>
+```
+
+**Attempting to delete host linked objects**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_linkedobject.xml)
+
+A host name with any amount of associated linked objects is provided through the ``<host:name>`` command. Hosts with associated values MAY NOT be deleted.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_linkedobject.xml)
+
+The response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2305'>
+      <msg>Object association prohibits operatio</msg>
+    </result>
+```
+
+**Providing an incorrect EPP request**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_parametermissing.xml)
+
+Two epp ``<command>`` sections are provided. 
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_parametermissing.xml)
+
+The response will contain a result code of ``2003`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2305'>
+      <msg>Required parameter missing</msg>
+    </result>
+```
+
+**Attempting to delete a host which has a host status value of clientDeleteProhibited**
+
+Three EPP requests must be submitted to verify this feature. The user needs to be logged in as a basic user, admin users privileges will supercede the clientDeleteProhibited status value and cause the EPP request to successfully delete the host.
+
+* [Request 1](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request1.xml) - CREATE a new host
+* [Request 2](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request2.xml) - UPDATE the host status value using ``<host:status s="clientDeleteProhibited"/>``
+* [Request 3](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request3.xml) - attempt to DELETE the host.
+
+A host is created and updated to include ``<host:status s="clientDeleteProhibited"/>``, this will result in the server rejecting attempts to delete the host. 
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_response.xml)
+
+The response will contain a result code of ``2304`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2304'>
+      <msg>Object status prohibits operation</msg>
+    </result>
+```
 

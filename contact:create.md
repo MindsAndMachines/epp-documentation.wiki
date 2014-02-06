@@ -6,17 +6,17 @@ Contact create requests and responses can be referenced [in the main repository 
 
 Quoting, the previously mentioned RFC:
 ```
-The EPP <create> command provides a transform operation that allows a
+   The EPP <create> command provides a transform operation that allows a
    client to create a contact object.  In addition to the standard EPP
    command elements, the <create> command MUST contain a <contact:
    create> element that identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:create>`` command to the time of running ``<contact:create>``, somebody else might already create the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
+Due to the nature of how EPP operates, it might be possible that from the time of writing a ``<contact:create>`` command to the time of running ``<contact:create>``, somebody else might already created the same ``<contact:id>``, in which case the ``<contact:create>`` command will fail with appropriate error message, stating that the ``<contact:id>`` is already taken.
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<create>`` command must have:
+In addition to the standard EPP elements, the ``<contact:create>`` command must have:
 ```
    -  A <contact:id> element that contains the desired server-unique
       identifier for the contact to be created.
@@ -79,7 +79,7 @@ There are also some **OPTIONAL** ``<contact:create>`` elements that can be inclu
 As stated in the RFC:
 
 ```
- When a <create> command has been processed successfully, the EPP
+   When a <create> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:creData> element that
    identifies the contact namespace.  
 ```
@@ -94,13 +94,13 @@ The ``<contact:creData>`` element contains the following child elements:
 
 ===
 
-### Example of a valid contact create request
+### Example of a valid ``<contact:create>`` request
 
-**Valid contact create request to provision a new contact id:**
+**Valid contact create request to provision a new ``<contact:id>``:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create.xml)
 
-    In this case we are asking to ``<create>`` a contact with id ``contact_id`` so that a new contact id can be provisioned.
+    In this case we are asking to ``<contact:create>`` a contact with ``<contact:id>`` ``contact_id`` so that a new ``<contact:id>`` can be provisioned.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_response.xml)
 
@@ -116,17 +116,17 @@ The ``<contact:creData>`` element contains the following child elements:
  
 ===
 
-### Examples of an invalid contact create request:
+### Examples of an invalid ``<contact:create>`` request:
 
 **Requesting a contact create query with a missing required parameter:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid.xml)
 
-    In this case we are asking to create a ``<contact>`` but with the required parameter contact id missing.
+    In this case we are asking to ``<contact:create>`` a ``<contact:id>`` but with the required parameter ``<contact:id>`` missing.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_invalid_response.xml)
 
-    After processing the request, server will respond with a response containing response code ``2003`` and a an appropriate message with the <result> node: 
+    After processing the request, server will respond with a response containing response code ``2003`` and an appropriate message within the <result> node: 
     
 ```    
         <result code='2003'>
@@ -135,15 +135,15 @@ The ``<contact:creData>`` element contains the following child elements:
 ```
 
 
-**Requesting a contact create query with an already existing contact id:**
+**Requesting a contact create query for a contact that already exists:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_duplicate.xml)
 
-    In this case we are asking to create a ``<contact>`` but with the required parameter contact id already provisioned to an existing contact.
+    In this case we are asking to ``<contact:create>`` a ``<contact:id>`` ``duplicate_contact_id`` with the required parameter ``<contact:id>`` already provisioned to an existing contact.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_create_duplicate_response.xml)
 
-    After processing the request, server will respond with a response containing response code ``2302`` and an appropriate message with the <result> node: 
+    After processing the request, the server will respond with a response code ``2302`` and an appropriate message with the <result> node: 
     
 ```    
         <result code='2302'>

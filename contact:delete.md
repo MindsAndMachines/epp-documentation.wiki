@@ -1,4 +1,4 @@
-The ``<contact:delete>`` transform command has been implemented based on the [RFC 5733, section 3.2.2](http://tools.ietf.org/search/rfc5733#section-3.2.2).
+``<contact:delete>`` request has been implemented based on the [RFC 5733, section 3.2.2](http://tools.ietf.org/search/rfc5733#section-3.2.2).
 
 Contact create requests and responses can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
@@ -12,17 +12,15 @@ Quoting, the previously mentioned RFC:
    delete> element that identifies the contact namespace. 
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:delete>`` command to the time of running ``<contact:create>``, somebody else might already deleted the id, in which case the ``<delete>`` command will fail with appropriate error message, stating that the id does not exist.
+Due to the nature of how EPP operates, it might be possible that from the time of writing a ``<contact:delete>`` command to the time of running ``<contact:delete>``, somebody else might already deleted the ``<contact:id>``, in which case the ``<contact:delete>`` command will fail with appropriate error message, stating that the id does not exist.
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<delete>`` command must have:
+In addition to the standard EPP elements, a ``<contact:delete>`` command must have:
 ```
    -  A <contact:id> element that contains the desired server-unique
       identifier for the contact to be created.
-
 ```
-
 Some important constraints to the ``<contact:delete>`` element, as outlined in the RFC, are:
 
 ```
@@ -43,13 +41,13 @@ As stated in the RFC:
 
 ===
 
-### Example of a valid contact delete request
+### Example of a valid ``<contact:delete>`` request
 
-**Valid contact delete request to remove a new contact id:**
+**Valid ``<contact:delete>`` request:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete.xml)
 
-    In this case we are asking to ``<delete>`` a contact with id ``contact_id`` so that the contact id can be removed.
+    In this case we are asking to ``<contact:delete>`` a contact with ``<contact:id>`` ``contact_id`` so that the ``<contact:id>`` can be removed.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_response.xml)
 
@@ -62,17 +60,17 @@ As stated in the RFC:
  
 ===
 
-### Examples of an invalid contact delete request:
+### Examples of an invalid ``<contact:delete>`` request:
 
-**Requesting to perform a contact delete for a contact id that does not exist:**
+**Requesting to delete a contact that does not exist:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown.xml)
 
-    In this case we are asking to create a ``<contact>`` but with the required parameter contact id missing.
+    In this case we are asking to ``<contact:delete>`` a ``<contact:id>`` but with the required parameter ``<contact:id>`` missing.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown_response.xml)
 
-    After processing the request, server will respond with a response code ``2303`` and a an appropriate message with the <result> node: 
+    After processing the request, the server will respond with a response code ``2303`` and an appropriate message with the <result> node: 
     
 ```    
         <result code='2303'>
@@ -80,11 +78,11 @@ As stated in the RFC:
         </result>
 ```
 
-**Requesting to perform a contact delete query for a contact id that is associated with an active domain:**
+**Requesting to delete a contact associated with an active domain:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association.xml)
 
-    In this case we are asking to delete a ``<contact>`` that is associated with an active domain.
+    In this case we are asking to ``<contact:delete>`` a ``<contact:id>`` ``contact_associated_id`` that is associated with an active domain.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association_response.xml)
 

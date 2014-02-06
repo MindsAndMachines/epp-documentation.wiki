@@ -3,7 +3,6 @@ The ``<contact:transfer>`` transform command has not been implemented on our sys
 Contact transfer requests and the response you will receive from our system can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
 ===
-
 Quoting, the previously mentioned RFC:
 ```
    The EPP <transfer> command provides a transform operation that allows
@@ -13,11 +12,10 @@ Quoting, the previously mentioned RFC:
    identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of writing ``<contact:transfer>`` command to the time of running ``<contact:transfer>`` request, somebody else might already deleted the contact id, in which case the ``<transfer>`` command will fail with an appropriate error message, stating that the id does not exist.
-
+Due to the nature of how EPP operates, it might be possible that from the time of writing ``<contact:transfer>`` command to the time of running ``<contact:transfer>`` request, somebody else might already deleted the contact id, in which case the ``<transfer>`` command will fail with an appropriate error message, stating that the id does not exist.
 
 ### Request Structure
-In addition to the standard EPP elements, ``<transfer>`` command must have:
+In addition to the standard EPP elements, a ``<contact:transfer>`` command must have:
 ```
    -  A <contact:id> element that contains the server-unique identifier
       of the contact object for which a transfer request is to be
@@ -27,7 +25,7 @@ In addition to the standard EPP elements, ``<transfer>`` command must have:
       information associated with the contact object.
 ```
 
-Every EPP <transfer> command MUST contain an "op" attribute that identifies the transfer operation to be performed.
+Every ``<contact:transfer>`` command **MUST** contain an ``op`` attribute that identifies the ``<contact:transfer>`` operation to be performed.
 
 ### Response Structure
 As stated in the RFC:
@@ -42,13 +40,13 @@ As stated in the RFC:
 
 ===
 
-### Example of a contact transfer request
+### Example of a ``<contact:transfer>`` request
 
 **Contact transfer request to transfer an existing contact id:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_transfer.xml)
 
-    In this case we are requesting to ``<transfer>`` a contact with id ``contact_id``.
+    In this case we are requesting to ``<contact:transfer>`` a contact with ``<contact:id>`` ``contact_id``.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_transfer_response.xml)
 

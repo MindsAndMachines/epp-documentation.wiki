@@ -49,10 +49,130 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
         other objects sponsored by the client.
         ```
 
+All ``<host:add>``, ``<host:rem>`` and ``<host:chg>`` will be processed sequentially in the order they are sent on the request.
+
+Therefore if we send:
+
+```
+<host:add>
+    <host:addr>0.0.0.0</host:addr>
+</host:add>
+<host:rem>
+    <host:addr>0.0.0.0</host:addr>
+</host:rem>
+```
+
+Result being that the host will have no new ip. On the other hand, if we swap the order of this commands:
+
+```
+<host:rem>
+    <host:addr>0.0.0.0</host:addr>
+</host:rem>
+<host:add>
+    <host:addr>0.0.0.0</host:addr>
+</host:add>
+```
+
+We will end up trying to delete a non-existing entry, and later adding the entry we were trying to delete in the first place. At the end, the host will have a new IP address 0.0.0.0.
+
 ### Response Structure
 
 When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
 
 ### Examples of valid requests
 
+**Add a new Status/IP Address request**
+
+* Request: [[Status Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-request.xml)] [[IP address Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-request.xml)]
+
+    These requests try to add a new IP address and status respectively to an already existing host.
+
+    Adding Status 'clientUpdateProhibited':  
+    ```
+    <host:add>
+          <host:status s='clientUpdateProhibited'>Client update prohibited</host:status>
+    </host:add>
+    ```    
+
+    Adding IP 67.67.67.67:
+    ```
+    <host:add>
+          <host:addr>67.67.67.67</host:addr>
+    </host:add>
+    ```
+
+* Response: [[Status Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml)] [[P address Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)]
+
+    Both responses are identical, as server processes the requests, it will respond with ``1000 (Command completed successfully)``
+
+**Remove Status/IP Address request**
+
+* Request: [[Status Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-request.xml)] [[IP Address Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-request.xml)]
+
+    These requests try to remove an IP address and an status respectively to an already existing host.
+
+    Removing Status 'clientUpdateProhibited':  
+    ```
+    <host:rem>
+          <host:status s='clientUpdateProhibited'></host:status>
+    </host:rem>
+    ```    
+
+    Removing IP 67.67.67.67:
+    ```
+    <host:rem>
+          <host:addr>67.67.67.67</host:addr>
+    </host:rem>
+    ```
+
+* Response: [[Status Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml)] [[IP Address Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)]
+
+    In both cases, after successfully processing the requests, the server will respond with ``1000 (Command completed successfully)``
+
+**Change Host name request**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/chg-host-name-request.xml)
+
+    This request will try to change ``test.dev`` host name to ``renamed.test.dev``, in order to do it, we need to include a ``<host:chg>`` after the ``<host:name>`` that identifies the host object target. And inside the ``<host:chg>``, we must include the new fully qualified host name.
+
+    ```
+    <host:chg>
+          <host:name>renamed.test.dev</host:name>
+    </host:chg>
+    ```
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/chg-host-name-response.xml)
+
+    After successfully processing the request, server will respond with ``1000 (Command completed successfully)``
+
+**Multiple update request**
+
 ### Examples of invalid requests
+
+**Invalid: Request with no actions and no extension**
+
+**Invalid: Unauthorised host update**
+
+**Invalid: Add or remove forbidden status request**
+
+**Invalid: Add or remove unknown status request**
+
+**Invalid: Change host name involves changes in other objects sponsored by different user**
+
+**Invalid: Removing all addresses of an in zone host**
+
+**Invalid: Unauthorised host update** 
+
+### Examples of BUGs
+
+**BUG: Not validating host name**
+
+**BUG: Not validating new IP addresses**
+
+**BUG: Adding an IP address to a delegated host**
+
+**BUG: Changing name from delegated host to in zone host doesn't check for existing IPs**
+
+**BUG: Changing name from in zone host to delegated host doesn't check for empty IP addresses**
+
+**BUG: Status clientUpdateProhibited status is not checked when performing updates.**

@@ -12,19 +12,27 @@ Quoting, the previously mentioned RFC:
    that identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:info>`` command to the time of running ``<contact:create>``, somebody else might already create the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
-
+Due to the nature of how EPP operates, it might be possible that from the time of writing a ``<contact:info>`` command to the time of running ``<contact:info>``, somebody else might have already deleted the ``<contact:id>`` requested, in which case the ``<contact:info>`` command will fail with an appropriate error message, stating that the ``<contact:id>`` does not exist.
 
 ### Request Structure
-In addition to the standard EPP elements, ``<info>`` command must have:
-* a ``<contact:id>`` element that contains the server-unique identifier
+In addition to the standard EPP elements, ``<contact:info>`` command must have:
+```
+   -  a <contact:id> element that contains the server-unique identifier
       of the contact object to be queried.
-
+```
+``<contact:info>`` also supports the following **OPTIONAL** child element, which **IS SUPPORTED** by our system:
+```
+   -  An OPTIONAL <contact:authInfo> element that contains authorization
+      information associated with the contact object.  If this element
+      is not provided or if the authorization information is invalid,
+      server policy determines if the command is rejected or if response
+      information will be returned to the client.
+```
 ### Response Structure
 As stated in the RFC:
 
 ```
-When an <info> command has been processed successfully, the EPP
+   When an <info> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:infData> element that
    identifies the contact namespace.
 ```
@@ -73,7 +81,7 @@ The ``<contact:infData>`` element contains the following required child elements
    -  A <contact:email> element that contains the contact's email
       address.
 ```
-In addition to this there are several **OPTIONAL** elements that may display. To quote the previously mentioned RFC:
+In addition to these required child elements there are several **OPTIONAL** child elements that may display. To quote the previously mentioned RFC:
 
 ```
       -  An OPTIONAL <contact:org> element that contains the name of the
@@ -98,31 +106,41 @@ In addition to this there are several **OPTIONAL** elements that may display. To
 
 ===
 
-### Example of valid requests
+### Example of valid ``<contact:info>`` requests
 
 **Requesting information from an existing contact:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info.xml)
 
-    In this case we are asking to ``<info>`` a contact with id ``contact_id`` so that it's information can be viewed.
+    In this case we are requesting ``<contact:info>`` about a  contact with id ``contact_id`` so that it's information can be viewed.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node.
+    After successfully processing the request, the server will respond with a response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node.
+
+**Requesting information from an existing contact with ``<contact:authInfo>``:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_auth_info.xml)
+
+    In this case we are requesting ``<contact:info>`` about a contact with ``<contact:id>`` ``contact_id`` so that it's information can be viewed.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_auth_info_response.xml)
+
+    After successfully processing the request, the server will respond with a response code ``1000`` and (assuming that ``<contact:id>`` exists), a ``<contact:infData>`` node.
 
 ===
 
-### Examples of an invalid request
+### Examples of an invalid ``<contact:info>`` request
 
 **Requesting information for a contact that does not exist:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid.xml)
 
-    In this case we are asking to ``<info>`` a contact with id ``invalid_contact``.
+    In this case we are requesting ``<info>`` about a contact with id ``invalid_contact``.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_invalid_response.xml)
 
-    After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
+    After successfully processing the request, the server will respond with a response code ``2303`` and a an appropriate message within the <result> node:
     
 ```    
         <result code='2303'>
@@ -134,11 +152,11 @@ In addition to this there are several **OPTIONAL** elements that may display. To
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_missing.xml)
 
-    In this case we are asking to ``<info>`` a contact with with a required parameter missing from the request.
+    In this case we are requesting ``<info>`` about a contact but our request is missing a required parameter.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_missing_response.xml)
 
-    After unsuccessfully processing the request, server will respond with a response containing response code ``2303`` and a an appropriate message with the <result> node: 
+    After successfully processing the request, the server will respond with a response code ``2303`` and a an appropriate message with the <result> node: 
     
 ```    
         <result code='2303'>

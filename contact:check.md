@@ -48,7 +48,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 ===
 
-### Examples of valid requests
+### Examples of valid ``<contact:check>`` requests
 
 **Checking existence of a single contact:**
 
@@ -98,7 +98,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
         </contact:cd>
         ``` 
 
-### Example of an invalid request
+### Example of an invalid ``<contact:check>`` request
 
 **Checking existence of a single contact with a missing parameter:**
 
