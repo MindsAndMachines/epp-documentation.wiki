@@ -95,8 +95,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
 
 ```
 
-
-* Setting during an UPDATE command
+* Setting serverDeleteProhibited, using UPDATE command
 
        <update>
          <host:update
@@ -104,7 +103,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
            <host:name>ns1.example.com</host:name>
            <host:add>
              <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="server DeleteProhibited"/>
+             <host:status s="serverDeleteProhibited"/>
            </host:add>
          </host:update>
       </update>
@@ -121,7 +120,7 @@ Prevents users/servers updateing a host, any attempt to update the given host by
 
 ```
 
-* Setting during an UPDATE command
+* Setting clientUpdateProhibited using an UPDATE command
 
        <update>
          <host:update
@@ -146,7 +145,7 @@ The host object has at least one active association with another object, such as
 
 ```
 
-* Setting during an UPDATE command
+* Setting linked using an UPDATE command
 
        <update>
          <host:update
@@ -171,7 +170,7 @@ This is the normal status value for an object that has no pending operations or 
 
 ```
 
-* Setting during an UPDATE command
+* Setting ok status using an UPDATE command
 
        <update>
          <host:update
