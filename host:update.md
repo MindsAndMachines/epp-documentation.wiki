@@ -49,6 +49,12 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
         other objects sponsored by the client.
         ```
 
+### Response Structure
+
+When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
+
+### Request processing
+
 All ``<host:add>``, ``<host:rem>`` and ``<host:chg>`` will be processed sequentially in the order they are sent on the request.
 
 Therefore if we send:
@@ -75,11 +81,7 @@ Result being that the host will have no new ip. On the other hand, if we swap th
 
 We will end up trying to delete a non-existing entry, and later adding the entry we were trying to delete in the first place. At the end, the host will have a new IP address 0.0.0.0.
 
-If any of the actions fails, none of them will be application to the host object.
-
-### Response Structure
-
-When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
+If any of the actions fails to be processed, none of them will be applied to the host object.
 
 ### Examples of valid requests
 
