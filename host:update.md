@@ -233,16 +233,40 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-request.xml)]
 
+    We try to add or remove a server's unknown status ``unknownStatus`` in an update request. See [valid status info](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values)
+
 * Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-response.xml)]
+
+    Server will successfully process the request, but will respond with an error code ``2005`` and a message ``Parameter value syntax error`` as the status is not valid.
+    
+    ```
+    <result code='2005'>
+      <msg>Parameter value syntax error</msg>
+    </result>
+    ```
 
 **Invalid: Change host name involves changes in other objects sponsored by different user**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-request.xml)
 
+    We try to modify a host name, which involves modifications in other server objects which we are not their sponsors.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-response.xml)
+
+    After successfully processing the request, the server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
+
+    ```
+    <result code='2305'>
+      <msg>Object association prohibits operation</msg>
+    </result>
+    ```
 
 **Invalid: Removing all addresses of an in zone host**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-request.xml)
 
+   We try to remove all addresses associated to an in zone host.
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
+
+   After processing the request, the server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
