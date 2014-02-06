@@ -50,7 +50,7 @@ As stated in the RFC:
 
     In this case we are requesting to ``<transfer>`` a contact with id ``contact_id``.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_transfer_response.xml)
 
     Since our system does **NOT SUPPORT** this option, the response will contain a result code of ``2102`` within the ``<result>`` node and will display an appropriate message:
 ```
