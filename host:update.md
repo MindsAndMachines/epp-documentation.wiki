@@ -13,5 +13,13 @@ client to modify the attributes of a host object.
 
 ### Request Structure
 
+The ``<update>`` command MUST contain a ``<host:update>`` element that identifies the host namespace and it contains the following elements:
+
+* ``<host:name>`` containing the fully qualified name of the host object to be updated.
+* At least one of the following MUST be included:
+    * ``<host:add>`` containing attribute values to be added to the object.
+    * ``<host:rem>`` containing attribute values to be removed from the object.
+    * ``<host:chg>`` containing object attribute values to be changed.
+
 ### Response Structure
 
