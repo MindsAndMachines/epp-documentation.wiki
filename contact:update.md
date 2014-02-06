@@ -32,7 +32,7 @@ The user **must** also specify one of the following **OPTIONAL** elements if it 
    -  An OPTIONAL <contact:chg> element that contains object attribute
       values to be changed.
 ```
-All of the above elements **MAY** be omitted if a <contact:update> extension is present.
+All of the above elements **MAY** be omitted if a ``<contact:update>`` extension is present.
 
 The ``<contact:add>`` and ``<contact:rem>`` elements contain the following common child element, which is currently **NOT SUPPORTED**:
 ```
@@ -127,7 +127,7 @@ As stated in the RFC:
  
 ===
 
-### Examples of an invalid <contact:update> request:
+### Examples of an invalid ``<contact:update>`` request:
 
 **Change a contact that does not exist:**
 
