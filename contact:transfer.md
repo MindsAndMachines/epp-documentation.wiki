@@ -59,38 +59,3 @@ As stated in the RFC:
         </result>
 ```
  
-===
-
-### Examples of an invalid contact delete request:
-
-**Requesting to perform a contact delete for a contact id that does not exist:**
-
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown.xml)
-
-    In this case we are asking to create a ``<contact>`` but with the required parameter contact id missing.
-
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown_response.xml)
-
-    After processing the request, server will respond with a response code ``2303`` and a an appropriate message with the <result> node: 
-    
-```    
-        <result code='2303'>
-            <msg>Object does not exist</msg>
-        </result>
-```
-
-**Requesting to perform a contact delete query for a contact id that is associated with an active domain:**
-
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association.xml)
-
-    In this case we are asking to delete a ``<contact>`` that is associated with an active domain.
-
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association_response.xml)
-
-    After processing the request, server will respond with a response code ``2305`` and an appropriate message with the <result> node: 
-    
-```    
-        <result code='2305'>
-            <msg>Object association prohibits operation</msg>
-        </result>
-```
