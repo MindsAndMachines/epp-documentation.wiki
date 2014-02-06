@@ -215,7 +215,19 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-request.xml)]
 
+    The statuses that a client may be able to modify are only those prefixed with ``client``, such as ``clientUpdateProhibited`` and ``clientDeleteProhibited``, see [Host Status Values](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values) for more info.
+  
+    In this case the client is trying to add or remove an 'ok' status ``<host:status s='ok'></host:status>``.  
+
 * Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-response.xml)]
+
+    After successfully processing the request, the server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
+
+    ```
+    <result code='2004'>
+      <msg>Parameter value range error</msg>
+    </result>
+    ```
 
 **Invalid: Add or remove unknown status request**
 
