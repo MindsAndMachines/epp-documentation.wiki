@@ -1,6 +1,6 @@
 ### Host Commands can be further divided into two groups:
 
-* **[[host:status values/miscellaneous information]]**
+* **[[EPP Host commands common and miscellaneous info]]**
 
 * **EPP Query Commands**
     * [[host:check]]
