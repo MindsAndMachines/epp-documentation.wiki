@@ -91,11 +91,11 @@ Host Status Values are explained in the exert from RFC5372 below:
 
 *  **clientDeleteProhibited, serverDeleteProhibited**
 
-Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. examples of uses below. 
+Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. Examples of uses below. 
 
 ```
 
-* Setting serverDeleteProhibited, using UPDATE command
+* Setting clientDeleteProhibited, using UPDATE command
 
        <update>
          <host:update
@@ -103,7 +103,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
            <host:name>ns1.example.com</host:name>
            <host:add>
              <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="serverDeleteProhibited"/>
+             <host:status s="clientDeleteProhibited"/>
            </host:add>
          </host:update>
       </update>
@@ -116,7 +116,7 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
 
 * **clientUpdateProhibited, serverUpdateProhibited**
 
-Prevents users/servers updateing a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
+Prevents users/servers updating a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
 
 ```
 
@@ -144,21 +144,7 @@ Prevents users/servers updateing a host, any attempt to update the given host by
 The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
 
 ```
-
-* Setting linked using an UPDATE command
-
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
-             <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="linked"/>
-           </host:add>
-         </host:update>
-      </update>
-
-* When linked is set for a given host the following should return when the INFO command is run.
+This status value can not be updated by the client, when set the INFO command should contain
 
 <host:status s="linked'/>
 
@@ -170,20 +156,7 @@ This is the normal status value for an object that has no pending operations or 
 
 ```
 
-* Setting ok status using an UPDATE command
-
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
-             <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="ok"/>
-           </host:add>
-         </host:update>
-      </update>
-
-* When ok is set for a given host the following should return when the INFO command is run.
+This status value can not be updated by the client, when set the INFO command should contain
 
 <host:status s="ok'/>
 
