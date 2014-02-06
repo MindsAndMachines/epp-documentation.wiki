@@ -123,3 +123,26 @@ The response will contain a result code of ``2003`` within the ``<result>`` node
     </result>
 ```
 
+**Attempting to delete a host which has a host status value of clientDeleteProhibited**
+
+Three EPP requests must be submitted to verify this feature. The user needs to be logged in as a basic user, admin users privileges will supercede the clientDeleteProhibited status value and cause the EPP request to successfully delete the host.
+
+-Request1 - CREATE a new host
+-Request2 - UPDATE the host status value using ``<host:status s="clientDeleteProhibited"/>``
+-Request3 - attempt to DELETE the host.
+
+* [request1](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request1.xml)
+* [request2](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request2.xml)
+* [request3](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_request3.xml)
+
+A host is created and updated to include ``<host:status s="clientDeleteProhibited"/>``, this will result in the server rejecting attempts to delete the host. 
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_deleteprohibited_response.xml)
+
+The response will contain a result code of ``2304`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2304'>
+      <msg>Object status prohibits operation</msg>
+    </result>
+```
+
