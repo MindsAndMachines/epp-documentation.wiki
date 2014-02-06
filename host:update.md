@@ -147,7 +147,21 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 **Multiple update request**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/multiple-update-request.xml)
+
+    We try to apply the following actions to the host ``ns.test.dev`` in order:
+
+    * ``<host:add>``: Add IP address 192.0.2.22 in IPv4 format and add status ``clientUpdateProhibited``
+    * ``<host:rem>``: Remove IP address 1080:0:0:0:8:800:200C in IPv6 format
+    * ``<host:chg>``: Change the host name to ``ns2.example.com``
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/multiple-update-response.xml)
+
+    After successfully processing the request, server will apply all the changes in order and respond with a ``1000 (Command completed successfully)``
+
 ### Examples of invalid requests
+
+**Invalid: Host non-existing
 
 **Invalid: Request with no actions and no extension**
 
@@ -162,17 +176,3 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 **Invalid: Removing all addresses of an in zone host**
 
 **Invalid: Unauthorised host update** 
-
-### Examples of BUGs
-
-**BUG: Not validating host name**
-
-**BUG: Not validating new IP addresses**
-
-**BUG: Adding an IP address to a delegated host**
-
-**BUG: Changing name from delegated host to in zone host doesn't check for existing IPs**
-
-**BUG: Changing name from in zone host to delegated host doesn't check for empty IP addresses**
-
-**BUG: Status clientUpdateProhibited status is not checked when performing updates.**
