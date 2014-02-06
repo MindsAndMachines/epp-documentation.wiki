@@ -12,11 +12,11 @@ Quoting, the previously mentioned RFC:
    a <contact:update> element that identifies the contact namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of writing ``<contact:update>`` command to the time of running ``<contact:update>``, somebody else might have already deleted the contact id, in which case the ``<update>`` command will fail with appropriate error message, stating that the id does not exist.
+Due to the nature of how EPP operates, it might be possible that from the time of writing ``<contact:update>`` command to the time of running ``<contact:update>``, somebody else might have already deleted the ``<contact:id>``, in which case the ``<contact:update>`` command will fail with appropriate error message, stating that the ``<contact:id>`` does not exist.
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<update>`` command must have:
+In addition to the standard EPP elements, ``<contact:update>`` command must have:
 ```
    -  A <contact:id> element that contains the server-unique identifier
       of the contact object to be updated.
@@ -32,9 +32,9 @@ The user **must** also specify one of the following **OPTIONAL** elements if it 
    -  An OPTIONAL <contact:chg> element that contains object attribute
       values to be changed.
 ```
-All of the above elements **MAY** be omitted if an <update> extension is present.
+All of the above elements **MAY** be omitted if a <contact:update> extension is present.
 
-The ``<contact:add>`` and ``<contact:rem>`` elements contain the following common child element:
+The ``<contact:add>`` and ``<contact:rem>`` elements contain the following common child element, which is currently **NOT SUPPORTED**:
 ```
    -  One or more <contact:status> elements that contain status values
       to be associated with or removed from the object.  When specifying
@@ -96,7 +96,7 @@ The ``<contact:update>`` element contains the following **OPTIONAL** child eleme
       elements that require exceptional server-operator handling to
       allow or restrict disclosure to third parties.
 ```
-Note that **AT LEAST ONE** of the above child elements **MUST** be present in a ``<contact:update>`` element.
+Note that **AT LEAST ONE** of the above child elements **MUST** be present in a ``<contact:update>`` request.
 
 ### Response Structure
 As stated in the RFC:
@@ -108,13 +108,13 @@ As stated in the RFC:
 
 ===
 
-### Examples of valid contact update requests
+### Examples of valid ``<contact:update>`` requests
 
-**Valid contact update request to change a new attribute to an existing contact id:**
+**Change an attribute of an existing contact:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change.xml)
 
-    In this case we are asking to ``<change>`` the existing attributes of a contact with id ``contact_id``.
+    In this case we are asking to ``<contact:chg>`` the existing attributes of a contact with ``<contact:id>`` ``contact_id``.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change_response.xml)
 
@@ -127,13 +127,13 @@ As stated in the RFC:
  
 ===
 
-### Examples of an invalid contact update request:
+### Examples of an invalid <contact:update> request:
 
-**Requesting to perform a contact update for a contact id that does not exist:**
+**Change a contact that does not exist:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change_unkown.xml)
 
-    In this case we are asking to update a ``<contact>`` but with an invalid contact id.
+    In this case we are asking to ``<contact:chg>`` a ``<contact:id>`` ``invalid_contact_id``, which does not exist.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change_unkown_response.xml)
 
