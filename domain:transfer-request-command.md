@@ -132,6 +132,18 @@ When a <transfer> command has been processed successfully, the EPP
 
     Server responds with error code **``2300``** (**``object pending transfer``**).
 
+
+
+**requesting domain transfer and asking for yearly renewal of a domain:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_with_1_yr_extension.xml)
+
+    In this case we are sending ``<domain:transfer>`` for a domain and asking to additionally renew it for 1 year. It's not visible in the request, but the requested domain has an expiry date of **2014-08-16**
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/request_without_authorization_with_1_yr_extension_response.xml)
+
+    After successfully processing the request, server will respond with a response containing response code **``1001``** (**``Command completed successfully; action pending``**), and stating that given transfer request has been processed, but the result is pending. Also, as you can see, the expiry date reported back by the server has been increased by one year (it's equal to **2015-08-16T13:37:03.961Z**). This means, that if the transfer request will be approved by the currently owning client, domain will be extended by one year.
+
 ===
 
 ### Examples of invalid requests
