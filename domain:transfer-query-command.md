@@ -98,8 +98,29 @@ When a <transfer> query command has been processed successfully, the
 
     **Please note:** if request sent from a registrar who is neither the sponsoring client of a domain nor the client who issued latest transfer request, even if he will submit valid ``authInfo`` details, he will be rejected the access to view the status of the transfer request (**``2202``** (**``authorization error``**) )
 
+**query about nonexistant object:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_nonexisting_object.xml)
+
+    In this case we are sending ``<domain:transfer>`` query command to ask about nonexistant object (but the same result will be given if the the ``tld`` of the object is not existing
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_nonexisting_object_response.xml)
+
+    Server is responding with error **``2303``** (**``object does not exist``**)
+
 
 ===
 
 ### Examples of invalid requests
+
+**invalid operation specified:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/invalid_query_operation.xml)
+
+    In this case we are sending ``<domain:transfer>`` command with invalid operation specified.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/invalid_query_operation_response.xml)
+
+    Server is responding with error **``2004``** (**``parameter value range error``**)
+
 
