@@ -23,7 +23,7 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
 
 ``<host:add>`` and ``<host:rem>`` contains the following elements:
 
-* One or more ``<host:addr>`` that will contain IP addresses to be associated with or removed from the host object accordingly. See [[host:create]] to see IP address restrictions, which also applies here. See [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-ip-addresses)
+* One or more ``<host:addr>`` that will contain IP addresses to be associated with or removed from the host object accordingly. See [(host:create)](https://github.com/MindsAndMachines/epp-documentation/wiki/host:create#request-structure) to see IP address restrictions, which also applies here. See [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#ip-addresses)
 
 ### Response Structure
 
