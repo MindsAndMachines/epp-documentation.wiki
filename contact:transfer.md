@@ -1,6 +1,6 @@
-The ``<contact:transfer>`` transform command has **NOT** been implemented on our system. However, we have still provided it's description below, based on the [RFC 5733, section 3.2.4](http://tools.ietf.org/search/rfc5733#section-3.2.4).
+The ``<contact:transfer>`` transform command has not been implemented on our system, and as such is **NOT SUPPORTED**. However, we have still provided it's description below, based on the [RFC 5733, section 3.2.4](http://tools.ietf.org/search/rfc5733#section-3.2.4).
 
-Contact create requests and responses can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
+Contact transfer requests and the response you will receive from our system can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
 ===
 
@@ -27,41 +27,36 @@ In addition to the standard EPP elements, ``<transfer>`` command must have:
       information associated with the contact object.
 ```
 
-Some important constraints to the ``<contact:delete>`` element, as outlined in the RFC, are:
-
-```
-   -  A contact object SHOULD NOT be deleted if it is associated with other known objects.
-  
-   -  An associated contact SHOULD NOT be deleted until associations with other known objects have been broken.
-
-   -  A server SHOULD notify clients that object relationships exist by sending a 2305 error response code when a <delete> command is attempted and fails due to existing object relationships.
-```
+Every EPP <transfer> command MUST contain an "op" attribute that identifies the transfer operation to be performed.
 
 ### Response Structure
 As stated in the RFC:
 
 ```
-   When a <delete> command has been processed successfully, a server
-   MUST respond with an EPP response with no <resData> element.  
+   When a <transfer> command has been processed successfully, the EPP
+   <resData> element MUST contain a child <contact:trnData> element that
+   identifies the contact namespace.  The <contact:trnData> element
+   contains the same child elements defined for a <transfer> query
+   response.
 ```
 
 ===
 
-### Example of a valid contact delete request
+### Example of a contact transfer request
 
-**Valid contact delete request to remove a new contact id:**
+**Contact transfer request to transfer an existing contact id:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_transfer.xml)
 
-    In this case we are asking to ``<delete>`` a contact with id ``contact_id`` so that the contact id can be removed.
+    In this case we are requesting to ``<transfer>`` a contact with id ``contact_id``.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_response.xml)
 
-    The response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
+    Since our system does **NOT SUPPORT** this option, the response will contain a result code of ``2102`` within the ``<result>`` node and will display an appropriate message:
 ```
-    <result code='1000'>
-      <msg>Command completed successfully</msg>
-    </result>
+        <result code='2102'>
+            <msg>Unimplemented option</msg>
+        </result>
 ```
  
 ===
