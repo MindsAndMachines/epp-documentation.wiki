@@ -1,11 +1,11 @@
 ### EPP Query Commands
 * [[check|RGP-Extension-&lt;check&gt;]]
 * [[info|RGP-Extension-&lt;info&gt;]]
-* [transfer](rpg_query_transfer) TODO
+* [[transfer|RGP-Extension-&lt;transfer&gt;-(query)]]
 
 ### EPP Transform Commands
-* [create](rpg_create) TODO
-* [delete](rpg_delete) TODO
-* [renew](rpg_renew) TODO
-* [transfer](rpg_transfer) TODO
-* [update](rpg_update) TODO
+* [[create|RGP-Extension-&lt;create&gt;]]
+* [[delete|RGP-Extension-&lt;delete&gt;]]
+* [[renew|RGP-Extension-&lt;renew&gt;]]
+* [[transfer|RGP-Extension-&lt;transfer&gt;-(transform)]]
+* [[update|RGP-Extension-&lt;update&gt;]]
