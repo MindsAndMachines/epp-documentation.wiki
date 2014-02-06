@@ -265,8 +265,14 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-request.xml)
 
-   We try to remove all addresses associated to an in zone host.
+    We try to remove all addresses associated to an in zone host.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
 
-   After processing the request, the server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
+    After processing the request, the server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
+    
+    ```
+    <result code='2308'>
+      <msg>Data management policy violation; In Zone hosts must have an address</msg>
+    </result>
+    ```
