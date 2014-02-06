@@ -127,9 +127,23 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 * Response: [[Status Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml)] [[IP Address Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)]
 
-In both cases, after successfully processing the requests, the server will respond with ``1000 (Command completed successfully)``
+    In both cases, after successfully processing the requests, the server will respond with ``1000 (Command completed successfully)``
 
 **Change Host name request**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/chg-host-name-request.xml)
+
+    This request will try to change ``test.dev`` host name to ``renamed.test.dev``, in order to do it, we need to include a ``<host:chg>`` after the ``<host:name>`` that identifies the host object target. And inside the ``<host:chg>``, we must include the new fully qualified host name.
+
+    ```
+    <host:chg>
+          <host:name>renamed.test.dev</host:name>
+    </host:chg>
+    ```
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/chg-host-name-response.xml)
+
+    After successfully processing the request, server will respond with ``1000 (Command completed successfully)``
 
 **Multiple update request**
 
