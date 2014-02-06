@@ -17,7 +17,7 @@ Quoting, the previously mentioned RFC:
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<transfer>`` commands with an ``op`` of ``query`` commands MUST have:
+In addition to the standard EPP elements, ``<transfer>`` commands with an ``op`` of ``query`` MUST have:
 
 * a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.
 * an OPTIONAL ``<domain:authInfo>`` element that contains authorization
