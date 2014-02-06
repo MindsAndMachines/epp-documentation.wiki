@@ -81,6 +81,44 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 ### Examples of valid requests
 
-**
+**Add a new IP Address request**
+
+**Add a new Status request**
+
+**Remove IP Address request**
+
+**Remove Status request**
+
+**Change Host name request**
+
+**Multiple update request**
 
 ### Examples of invalid requests
+
+**Invalid: Request with no actions and no extension**
+
+**Invalid: Unauthorised host update**
+
+**Invalid: Add or remove forbidden status request**
+
+**Invalid: Add or remove unknown status request**
+
+**Invalid: Change host name involves changes in other objects sponsored by different user**
+
+**Invalid: Removing all addresses of an in zone host**
+
+**Invalid: Unauthorised host update** 
+
+### Examples of BUGs
+
+**BUG: Not validating host name**
+
+**BUG: Not validating new IP addresses**
+
+**BUG: Adding an IP address to a delegated host**
+
+**BUG: Changing name from delegated host to in zone host doesn't check for existing IPs**
+
+**BUG: Changing name from in zone host to delegated host doesn't check for empty IP addresses**
+
+**BUG: Status clientUpdateProhibited status is not checked when performing updates.
