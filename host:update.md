@@ -51,3 +51,8 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
 
 ### Response Structure
 
+When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
+
+### Examples of valid requests
+
+### Examples of invalid requests
