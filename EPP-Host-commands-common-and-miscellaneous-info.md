@@ -101,6 +101,7 @@ do not begin with either "client" or "server" are server-managed
     ``<host:status s="clientDeleteProhibited"/>`` and/or ``<host:status s="clientDeleteProhibited"/>``
 
 ```
+```
 
 * **clientUpdateProhibited, serverUpdateProhibited**
 
