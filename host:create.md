@@ -47,6 +47,8 @@ The ``<create>`` MUST contain a ``<host:create>`` element that identifies the ho
 
          ``<host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>``
 
+    An unlimited number of IP Addresses may be provided.
+
     You can find further information on IP Address format following the link [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-ip-addresses)
 
 ### Response Structure
