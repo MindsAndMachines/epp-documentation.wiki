@@ -31,7 +31,7 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
 
 * ``<host:name>`` containing a new fully qualified host name by which the host object will be known.
 
-And quoting the RFC:
+    And quoting the RFC:
 
     ```
     Host name changes MAY require the addition or removal of IP addresses
