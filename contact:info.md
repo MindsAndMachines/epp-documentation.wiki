@@ -12,7 +12,7 @@ Quoting, the previously mentioned RFC:
    that identifies the contact namespace.
 ```
 
-Due to the nature of how EPP operates, it might be possible that from the time of writing a ``<contact:info>`` command to the time of running ``<contact:info>``, somebody else might have already deleted the ``<contact:id>`` requested, in which case the ``<contact:info>`` command will fail with an appropriate error message, stating that the id does not exist.
+Due to the nature of how EPP operates, it might be possible that from the time of writing a ``<contact:info>`` command to the time of running ``<contact:info>``, somebody else might have already deleted the ``<contact:id>`` requested, in which case the ``<contact:info>`` command will fail with an appropriate error message, stating that the ``<contact:id>`` does not exist.
 
 ### Request Structure
 In addition to the standard EPP elements, ``<contact:info>`` command must have:
