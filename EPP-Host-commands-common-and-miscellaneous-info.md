@@ -147,9 +147,9 @@ do not begin with either "client" or "server" are server-managed
 
     The following stipulations apply to the pendingCreate, pendingDelete, pendingTransfer & pendingUpdate status values. 
 
-    * "pendingDelete" status MUST NOT be combined with either "clientDeleteProhibited" or "serverDeleteProhibited" status.
-    * "pendingUpdate" status MUST NOT be combined with either "clientUpdateProhibited" or "serverUpdateProhibited" status.
-    * The pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate status values MUST NOT be combined with each other.
+    * ``pendingDelete`` status MUST NOT be combined with either ``clientDeleteProhibited`` or ``serverDeleteProhibited`` status.
+    * ``pendingUpdate`` status MUST NOT be combined with either ``clientUpdateProhibited`` or ``serverUpdateProhibited`` status.
+    * The ``pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate`` status values MUST NOT be combined with each other.
 
     The need for these status values is explained in the extract below from RFC5732
 
