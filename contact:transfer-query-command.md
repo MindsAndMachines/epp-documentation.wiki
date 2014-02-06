@@ -1,6 +1,6 @@
-``<contact:transfer>`` query command has **NOT** been implemented. However, the following is a description of the command based on the [RFC 5733, section 3.1.3](http://tools.ietf.org/search/rfc5733#section-3.1.3)
+``<contact:transfer>`` query command has not been implemented in our system and as such is **NOT SUPPORTED**. However, the following is a description of the command based on the [RFC 5733, section 3.1.3](http://tools.ietf.org/search/rfc5733#section-3.1.3)
 
-Since ``<contact:transfer>`` is **NOT** supported, the sample requests and responses provided [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/) are purely based on the previously mentioned [RFC](http://tools.ietf.org/search/rfc5733#section-3.1.3).
+Since ``<contact:transfer>`` is **NOT SUPPORTED**, the sample requests and responses provided [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/) are purely based on the previously mentioned [RFC](http://tools.ietf.org/search/rfc5733#section-3.1.3).
 
 ===
 
@@ -18,10 +18,11 @@ Due to the nature of how EPP operates, it might be possible that from the time o
 
 
 ### Request Structure
-In addition to the standard EPP elements, ``<transfer>`` command must have:
-* a ``<contact:id>`` element that contains the server-unique identifier
+In addition to the standard EPP elements, the ``<contact:transfer>`` command must have:
+```
+   -  a ``<contact:id>`` element that contains the server-unique identifier
       of the contact object to be queried.
-
+```
 There is also an **OPTIONAL** ``<contact:authInfo>`` element, which as stated in the RFC:
 ```
    -  An OPTIONAL <contact:authInfo> element that contains authorization
@@ -30,7 +31,6 @@ There is also an **OPTIONAL** ``<contact:authInfo>`` element, which as stated in
       server policy determines if the command is rejected or if response
       information will be returned to the client.
 ```
-
 
 ### Response Structure
 As stated in the RFC:
@@ -68,13 +68,13 @@ As stated in the RFC:
 
 ===
 
-### Example of a valid request
+### Example of a valid ``<contact:transfer>`` request
 
 **Requesting transfer from an existing contact:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_query_transfer.xml)
 
-    In this case we are asking to ``<transfer>`` a contact with id ``contact_id`` so that it's information can be viewed.
+    In this case we are asking to ``<contact:transfer>`` a contact with ``<contact:id>`` ``contact_id`` so that it's information can be viewed.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_query_transfer_response.xml)
 
@@ -95,17 +95,17 @@ As stated in the RFC:
 
 ===
 
-### Example of a request on our system, which does **NOT** support contact transfer query requests:
+### Example of a ``<contact:transfer>`` request on our system, which does **NOT SUPPORT** ``<contact:transfer>`` requests:
 
-**Requesting transfer query for a contact on a system that does NOT support them:**
+**Requesting ``<contact:transfer>`` on a system that does NOT SUPPORT them:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_query_transfer.xml)
 
-    In this case we are asking to query a ``<transfer>`` a contact with id ``contact_id``.
+    In this case we are requesting a ``<contact:transfer>`` for a contact with ``<contact:id>`` ``contact_id``.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_request_transfer_not_supported_response.xml)
 
-    After processing the request, server will respond with a response containing response code ``2102`` and a an appropriate message with the <result> node: 
+    After processing the request, the server will respond with a response containing response code ``2102`` and a an appropriate message with the <result> node: 
     
 ```    
         <result code='2102'>
