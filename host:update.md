@@ -4,3 +4,14 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 ===
 
+Quoting the previously mentioned RFC:
+
+```
+The EPP <update> command provides a transform operation that allows a
+client to modify the attributes of a host object.
+```
+
+### Request Structure
+
+### Response Structure
+
