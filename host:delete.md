@@ -63,3 +63,63 @@ he response will contain a result code of ``1000`` within the ``<result>`` node 
 
 ### Examples of invalid requests
 
+**Attempting to delete a host that does not exist**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_nohostexists.xml)
+
+Here we attempt ``<delete>`` a host that is not present on the server, an invalid ``<host:name>`` value will be provided.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_nohostexists.xml)
+
+the response will contain a result code of ``2303`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2303'>
+      <msg>Object does not exist</msg>
+    </result>
+```
+
+**Providing a blank host name**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_blank.xml)
+
+A blank ``<host:name>`` value is provided.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_blank.xml)
+
+the response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2400'>
+      <msg>Command Failed</msg>
+    </result>
+```
+
+**Attempting to delete host linked objects**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_linkedobject.xml)
+
+A host name with a number of associated linked object is provided through the ``<host:name>`` command. Host with associated values MAY NOT be deleted.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_linkedobject.xml)
+
+the response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2305'>
+      <msg>Object association prohibits operatio</msg>
+    </result>
+```
+
+**Providing an incorrect EPP request**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_parametermissing.xml)
+
+Two epp ``<command>`` sections are provided. 
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_parametermissing.xml)
+
+The response will contain a result code of ``2003`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='2305'>
+      <msg>Required parameter missing</msg>
+    </result>
+```
+
