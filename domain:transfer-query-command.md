@@ -73,7 +73,7 @@ When a <transfer> query command has been processed successfully, the
 ### Examples of valid requests
 **Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``query`` is dependent on whether the client who is sending the request has provided the auth info for given domain.
 
-**query without authorization details, when registrar rejects all requests without authorization:**
+**query without authorization details, when registrar rejects all requests without authorization or when the query was sent not by the client who created latest transfer request**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_without_authorization.xml)
 
@@ -81,7 +81,10 @@ When a <transfer> query command has been processed successfully, the
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_without_authorization_response.xml)
 
-    The response in here is dependant on the policy of registrar owning the domain. If he is automatically rejecting any transfer requests without authorization details, server will respond with the response seen above: **``2202``** (**``authorization error``**)
+    The response in here is dependant on:
+        * If he is automatically rejecting any transfer requests without authorization details, server will respond with the response seen above: **``2202``** (**``authorization error``**)
+        * if he is not the client who had created the latest transfer request, server will respond with the response seen above: **``2202``** (**``authorization error``**)
+        * if he is the client who had created the latest transfer request, results can be seen in the next example.
 
 **query with valid authorization details:**
 
