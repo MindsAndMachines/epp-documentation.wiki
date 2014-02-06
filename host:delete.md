@@ -1,6 +1,6 @@
 ``<host:delete>`` transformation command has been implemented based on [RFC 5732, Section 3.2.2](http://tools.ietf.org/html/rfc5732#section-3.2.2)
 
-All EPP command examples referenced from this wiki page are available to be browsed [in the main repository ](https://github.com/Mi ndsAndMachines/epp-documentation/tree/master/src/epp/host/delete).
+All EPP command examples referenced from this wiki page are available to be browsed [in the main repository ](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/host/delete).
 
 ===
 
