@@ -1,12 +1,12 @@
-``<contact:transfer>`` query command has **NOT** been implemented. Regardless, the following is a description of the command based on the [RFC 5733, section 3.1.3](http://tools.ietf.org/search/rfc5733#section-3.1.3)
+``<contact:transfer>`` query command has **NOT** been implemented. However, the following is a description of the command based on the [RFC 5733, section 3.1.3](http://tools.ietf.org/search/rfc5733#section-3.1.3)
 
-Since contact transfer is **NOT** supported, the sample requests and responses provided [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/) are purely based on the previously mentioned [RFC](http://tools.ietf.org/search/rfc5733#section-3.1.3).
+Since ``<contact:transfer>`` is **NOT** supported, the sample requests and responses provided [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/) are purely based on the previously mentioned [RFC](http://tools.ietf.org/search/rfc5733#section-3.1.3).
 
 ===
 
 Quoting, the previously mentioned RFC:
 ```
-The EPP <transfer> command provides a query operation that allows a
+   The EPP <transfer> command provides a query operation that allows a
    client to determine the real-time status of pending and completed
    transfer requests.  In addition to the standard EPP command elements,
    the <transfer> command MUST contain an "op" attribute with value
@@ -14,7 +14,7 @@ The EPP <transfer> command provides a query operation that allows a
    namespace.
 ```
 
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:transfer>`` command to the time of running ``<contact:create>``, somebody else might already create the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
+Due to the nature of how EPP operates, it might be possible that from the time of writing a ``<contact:transfer>`` command to the time of running ``<contact:transfer>``, somebody else might already deleted the ``<contact:id>``, in which case the ``<contact:transfer>`` command will fail with appropriate error message, stating that the ``<contact:id>`` does not exist.
 
 
 ### Request Structure
