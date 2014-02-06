@@ -95,15 +95,6 @@ Prevents users/servers deleting a host, any attempt to delete the host by the se
 
 ```
 
-* Setting during a CREATE command
-
-</create>
- <host:create
-  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-   <host:name>ns1.example.com</host:name>
-   <host:addr ip="v4">192.0.2.2</host:addr>
-   <host:status s="clientDeleteProhibited"/> 
-</host:create>
 
 * Setting during an UPDATE command
 
@@ -130,16 +121,6 @@ Prevents users/servers updateing a host, any attempt to update the given host by
 
 ```
 
-* Setting during a CREATE command
-
-</create>
- <host:create
-  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-   <host:name>ns1.example.com</host:name>
-   <host:addr ip="v4">192.0.2.2</host:addr>
-   <host:status s="severUpdateProhibited"/> 
-</host:create>
-
 * Setting during an UPDATE command
 
        <update>
@@ -164,15 +145,6 @@ Prevents users/servers updateing a host, any attempt to update the given host by
 The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
 
 ```
-* Setting during a CREATE command
-
-</create>
- <host:create
-  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-   <host:name>ns1.example.com</host:name>
-   <host:addr ip="v4">192.0.2.2</host:addr>
-   <host:status s="linked"/>
-</host:create>
 
 * Setting during an UPDATE command
 
@@ -198,15 +170,6 @@ The host object has at least one active association with another object, such as
 This is the normal status value for an object that has no pending operations or prohibitions.  This value is set and removed by the server as other status values are added or removed. "ok" status MAY only be combined with "linked" status.
 
 ```
-* Setting during a CREATE command
-
-</create>
- <host:create
-  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-   <host:name>ns1.example.com</host:name>
-   <host:addr ip="v4">192.0.2.2</host:addr>
-   <host:status s="ok"/>
-</host:create>
 
 * Setting during an UPDATE command
 
