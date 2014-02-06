@@ -1,5 +1,5 @@
 ### EPP Query Commands
-* [check](rgp_check) TODO
+* [check|RGP-Extension-&lt;check&gt;]
 * [info](rgp_info) TODO
 * [transfer](rpg_query_transfer) TODO
 
