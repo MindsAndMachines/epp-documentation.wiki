@@ -47,7 +47,7 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
         change can be provisioned by creating a new external host with a new
         name and any needed new attributes, and subsequently updating the
         other objects sponsored by the client.
-    ```
+        ```
 
 ### Response Structure
 
