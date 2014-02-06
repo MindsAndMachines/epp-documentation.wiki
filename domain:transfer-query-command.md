@@ -71,7 +71,7 @@ When a <transfer> query command has been processed successfully, the
 ===
 
 ### Examples of valid requests
-**Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``query`` is dependent on whether the client who is sending the request has provided the auth info for given domain.
+**Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``query`` is dependent on whether the client who is sending the request has provided the auth info for given domain **AND** if he had created the latest transfer request.
 
 **query without authorization details, when registrar rejects all requests without authorization or when the query was sent not by the client who created latest transfer request**
 
@@ -82,21 +82,21 @@ When a <transfer> query command has been processed successfully, the
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_without_authorization_response.xml)
 
     The response in here is dependant on:
-        * If he is automatically rejecting any transfer requests without authorization details, server will respond with the response seen above: **``2202``** (**``authorization error``**)
-        * if he is not the client who had created the latest transfer request, server will respond with the response seen above: **``2202``** (**``authorization error``**)
-        * if he is the client who had created the latest transfer request, results can be seen in the next example.
+        * If registrar owning the domain is automatically rejecting any transfer requests without authorization details, server will respond with the response seen above: **``2202``** (**``authorization error``**)
+        * if registrar who is sending the query is not the one who had created the latest transfer request, server will respond with the response seen above: **``2202``** (**``authorization error``**)
+        * if registrar who is sending the query is the one who had created the latest transfer request, results can be seen in the next example.
 
 **query with valid authorization details:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_with_authorization.xml)
 
-    In this case we are sending ``<domain:transfer>`` query command without authorization details.
+    In this case we are sending ``<domain:transfer>`` query command with valid authorization details.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_with_authorization_response.xml)
 
     If request was sent from registrar who created the transfer request, he will receive a response with result code of ``1000`` and the current status of the pending transfer request.
 
-    **Please note:** if request sent from a registrar who is neither the sponsoring client of a domain nor the client who issued transfer request, even if he will submit valid ``authInfo`` details, he will be rejected the access to view the status of the transfer request (**``2202``** (**``authorization error``**) )
+    **Please note:** if request sent from a registrar who is neither the sponsoring client of a domain nor the client who issued latest transfer request, even if he will submit valid ``authInfo`` details, he will be rejected the access to view the status of the transfer request (**``2202``** (**``authorization error``**) )
 
 
 ===
