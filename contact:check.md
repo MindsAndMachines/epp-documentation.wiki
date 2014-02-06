@@ -21,7 +21,7 @@ In addition to the standard EPP elements, ``<check>`` command must have:
 As stated in the RFC:
 
 ```
-When a <check> command has been processed successfully, the EPP
+   When a <check> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:chkData> element that
    identifies the contact namespace.
 ```
