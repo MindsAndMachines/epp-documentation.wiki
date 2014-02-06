@@ -49,7 +49,7 @@ When a ``<delete>`` command has been processed successfully, the EPP ``<resData>
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_valid.xml)
 
-The ``<delete>`` command is used a host by providing a ``<host:name>`` to be deleted
+The ``<delete>`` command is used by providing an existing host name within the ``<host:name>`` node
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_valid.xml)
 
@@ -97,11 +97,11 @@ The response will contain a result code of ``2400`` within the ``<result>`` node
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_linkedobject.xml)
 
-A host name with a number of associated linked object is provided through the ``<host:name>`` command. Host with associated values MAY NOT be deleted.
+A host name with any amount of associated linked objects is provided through the ``<host:name>`` command. Hosts with associated values MAY NOT be deleted.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_linkedobject.xml)
 
-the response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
+The response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
 ```
     <result code='2305'>
       <msg>Object association prohibits operatio</msg>
