@@ -1,4 +1,4 @@
-``<contact:check>`` query command has been implemented based on the [RFC 5733, section 3.1.1](http://tools.ietf.org/search/rfc5733#section-3.1.1)
+``<contact:check>`` query command has been implemented based on the [RFC 5733, section 3.1.1](http://tools.ietf.org/search/rfc5733#section-3.1.1).
 
 All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
@@ -6,15 +6,12 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 Quoting, the previously mentioned RFC:
 ```
-The EPP <check> command is used to determine if an object can be
+   The EPP <check> command is used to determine if an object can be
    provisioned within a repository.  It provides a hint that allows a
    client to anticipate the success or failure of provisioning an object
    using the <create> command, as object-provisioning requirements are
    ultimately a matter of server policy.
 ```
-
-Please note that this command provides just a ***hint***. Due to the nature of how EPP operates, it might be possible that from the time of running ``<contact:check>`` command to the time of running ``<contact:create>``, somebody else might already created the id, in which case the ``<create>`` command will fail with appropriate error message, stating that the id is already taken.
-
 
 ### Request Structure
 In addition to the standard EPP elements, ``<check>`` command must have:
@@ -24,7 +21,7 @@ In addition to the standard EPP elements, ``<check>`` command must have:
 As stated in the RFC:
 
 ```
-When a <check> command has been processed successfully, the EPP
+   When a <check> command has been processed successfully, the EPP
    <resData> element MUST contain a child <contact:chkData> element that
    identifies the contact namespace.
 ```
@@ -61,7 +58,7 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_single_response.xml)
 
-    After successfully processing the request, server will respond with a response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
+    After successfully processing a request, the server will respond with a response code ``1000`` and (assuming that contact id was available), a ``<cd>`` node: 
     
 ```            
         <contact:cd>
@@ -107,11 +104,11 @@ There is also an **OPTIONAL** ``<contact:reason>`` response element, which is **
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid.xml)
 
-    In this case we are asking to ``<check>`` if a contact is available to be provisioned but without providing a required contact id parameter.
+    In this case we are asking to ``<check>`` if a contact is available to be provisioned but without providing a required ``<contact:id>`` parameter.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_check_invalid_response.xml)
 
-    After successfully processing the request, server will respond with a response code ``2001`` and an appropriate message within the ``<msg>`` node: 
+    After processing the request, the server will respond with a response code ``2001`` and an appropriate message within the ``<msg>`` node: 
     
 ```            
         <result code='2001'>

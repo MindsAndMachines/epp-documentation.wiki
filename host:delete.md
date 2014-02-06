@@ -34,16 +34,30 @@ DNS resolution failure for domain objects that refer to the deleted host object.
 
 The ``<delete>`` MUST contain a ``<host:delete>`` element that identifies the host namespace, which contains:
 
-* 1 or more ``<host:name>`` element that contains the fully qualified name of the host object to be deleted.
+* 1 or more ``<host:name>`` elements containing the fully qualified name of the host object to be deleted.
 
 ### Response Structure
 
-When a ``<delete>`` command has been processed successfully, the EPP ``<resData>`` element MUST NOT be returned in the response. The follwoing should be returned -  
+When a ``<delete>`` command has been processed successfully, the EPP ``<resData>`` element MUST NOT be returned in the response. The following should be returned -  
 
 * A ``<result code=1000>`` confirmation of successful deletion
 * A ``<msg> Command completed successfully</msg>``
 
 ### Examples of valid requests
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_valid.xml)
+
+Here we ``<delete>`` a host by providing a ``<host:name>`` to be deleted
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_valid.xml)
+
+he response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
+```
+    <result code='1000'>
+      <msg>Command completed successfully</msg>
+    </result>
+```
+ 
 
 ### Examples of invalid requests
 
