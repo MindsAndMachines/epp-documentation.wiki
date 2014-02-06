@@ -6,7 +6,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 Quoting, the previously mentioned RFC:
 ```
-The EPP <check> command is used to determine if an object can be
+   The EPP <check> command is used to determine if an object can be
    provisioned within a repository.  It provides a hint that allows a
    client to anticipate the success or failure of provisioning an object
    using the <create> command, as object-provisioning requirements are
