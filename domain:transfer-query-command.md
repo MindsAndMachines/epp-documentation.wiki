@@ -108,6 +108,16 @@ When a <transfer> query command has been processed successfully, the
 
     Server is responding with error **``2303``** (**``object does not exist``**)
 
+**query when no transfer request has been made:**
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_no_transfer_request_made.xml)
+
+    In this case we are sending ``<domain:transfer>`` query command to ask about status of the transfer request when no transfer request is pending
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_no_transfer_request_made_response.xml)
+
+    Server is responding with error **``2301``** (**``object not pending transfer``**)
+
 
 ===
 
