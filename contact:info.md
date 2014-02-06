@@ -17,7 +17,7 @@ Due to the nature of how EPP operates, it might be possible that from the time o
 ### Request Structure
 In addition to the standard EPP elements, ``<contact:info>`` command must have:
 ```
-   -  a ``<contact:id>`` element that contains the server-unique identifier
+   -  a <contact:id> element that contains the server-unique identifier
       of the contact object to be queried.
 ```
 ``<contact:info>`` also supports the following **OPTIONAL** child element:
