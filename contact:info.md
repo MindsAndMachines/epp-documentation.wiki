@@ -112,7 +112,7 @@ In addition to these required child elements there are several **OPTIONAL** chil
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info.xml)
 
-    In this case we are requesting ``<info>`` about a  contact with id ``contact_id`` so that it's information can be viewed.
+    In this case we are requesting ``<contact:info>`` about a  contact with id ``contact_id`` so that it's information can be viewed.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
