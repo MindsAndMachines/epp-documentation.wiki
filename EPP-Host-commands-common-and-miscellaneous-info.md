@@ -100,44 +100,36 @@ do not begin with either "client" or "server" are server-managed
 
     ``<host:status s="clientDeleteProhibited"/>`` and/or ``<host:status s="clientDeleteProhibited"/>``
 
-```
-```
-
 * **clientUpdateProhibited, serverUpdateProhibited**
 
-Prevents users/servers updating a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
+    Prevents users/servers updating a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
 
-```
+    * Setting clientUpdateProhibited using an UPDATE command
+        ```
+        <update>
+           <host:update xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+              <host:name>ns1.example.com</host:name>
+              <host:add>
+                 <host:addr ip="v4">192.0.2.22</host:addr>
+                 <host:status s="clientUpdateProhibited"/>
+              </host:add>
+           </host:update>
+        </update>
+        ```
 
-* Setting clientUpdateProhibited using an UPDATE command
+    * When either is set for a given host the following should return when the INFO command is run.
 
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
-             <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="clientUpdateProhibited"/>
-           </host:add>
-         </host:update>
-      </update>
-
-* When either is set for a given host the following should return when the INFO command is run.
-
-<host:status s="clientUpdateProhibited"/> and/or <host:status s="clientUpdateProhibited"/>
-
-```
+    ``<host:status s="clientUpdateProhibited"/>`` and/or ``<host:status s="clientUpdateProhibited"/>``
 
 * **linked**
 
-The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
+    The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
 
-```
-This status value can not be updated by the client, when set the INFO command should contain
+    ```
+    This status value can not be updated by the client, when set the INFO command should contain
 
-<host:status s="linked'/>
-
-```
+    <host:status s="linked'/>
+    ```
 
 * **ok**
 
