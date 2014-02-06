@@ -105,9 +105,29 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
     Both responses are identical, as server processes the requests, it will respond with ``1000 (Command completed successfully)``
 
-**Remove IP Address request**
+**Remove Status/IP Address request**
 
-**Remove Status request**
+* Request: [[Status Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-request.xml)] [[IP Address Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-request.xml)]
+
+These requests try to remove an IP address and an status respectively to an already existing host.
+
+    Removing Status 'clientUpdateProhibited':  
+    ```
+    <host:rem>
+          <host:status s='clientUpdateProhibited'></host:status>
+    </host:rem>
+    ```    
+
+    Removing IP 67.67.67.67:
+    ```
+    <host:rem>
+          <host:addr>67.67.67.67</host:addr>
+    </host:rem>
+    ```
+
+* Response: [[Status Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-status-response.xml)] [[IP Address Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-ip-address-response.xml)]
+
+In both cases, after successfully processing the requests, the server will respond with ``1000 (Command completed successfully)``
 
 **Change Host name request**
 
