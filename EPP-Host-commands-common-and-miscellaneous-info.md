@@ -175,37 +175,37 @@ The following stipulations apply to the pendingCreate, pendingDelete, pendingTra
 The need for these status values is explained in the extract below from RFC5732
 
 ```
+A transform command has been processed for the object (or in the
+case of a <transfer> command, for the host object’s superordinate
+domain object), but the action has not been completed by the
+server.  Server operators can delay action completion for a
+variety of reasons, such as to allow for human review or third-
+party action.  A transform command that is processed, but whose
+requested action is pending, is noted with response code 1001.
 
-   A transform command has been processed for the object (or in the
-   case of a <transfer> command, for the host object’s superordinate
-   domain object), but the action has not been completed by the
-   server.  Server operators can delay action completion for a
-   variety of reasons, such as to allow for human review or third-
-   party action.  A transform command that is processed, but whose
-   requested action is pending, is noted with response code 1001.
-
-   When the requested action has been completed, the pendingCreate,
-   pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
-   removed.  All clients involved in the transaction MUST be notified
-   using a service message that the action has been completed and that
-   the status of the object has changed.
-
+When the requested action has been completed, the pendingCreate,
+pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
+removed.  All clients involved in the transaction MUST be notified
+using a service message that the action has been completed and that
+the status of the object has changed.
 ```
 
 ### IP Addresses
 
 There is no limit on the amount of properly formatted IPv4/IPv6 addresses that can be added to a host using the CREATE and UPDATE commands. The syntax of which is specified in [RFC0791]/[RFC4291]. Practical considerations for publishing IPv6 address information in zone files are documented in [RFC2874] and [RFC3596]. If an IP has been allocated for public use by IANA it may be rejected. When a host object is provisioned for use as a DNS name server, IP addresses SHOULD be required only as needed to generate DNS glue records.
 
-```
+
 * Setting IP during a CREATE command
 
-</create>
- <host:create
-  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-   <host:name>ns1.example.com</host:name>
-             <host:addr ip="v4">192.0.2.29</host:addr>
-             <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
-</host:create>
+    ```
+    <create>
+       <host:create xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+          <host:name>ns1.example.com</host:name>
+          <host:addr ip="v4">192.0.2.29</host:addr>
+          <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
+       </host:create>
+    </create>
+    ```
 
 * Adding IPs during an UPDATE command
     
