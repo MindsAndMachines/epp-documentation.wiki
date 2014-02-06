@@ -108,15 +108,15 @@ As stated in the RFC:
 
 ===
 
-### Example of a valid contact update request
+### Examples of valid contact update requests
 
-**Valid contact delete request to remove a new contact id:**
+**Valid contact update request to change a new attribute to an existing contact id:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change.xml)
 
-    In this case we are asking to ``<delete>`` a contact with id ``contact_id`` so that the contact id can be removed.
+    In this case we are asking to ``<change>`` the existing attributes of a contact with id ``contact_id``.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change_response.xml)
 
     The response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
 ```
@@ -127,36 +127,20 @@ As stated in the RFC:
  
 ===
 
-### Examples of an invalid contact delete request:
+### Examples of an invalid contact update request:
 
-**Requesting to perform a contact delete for a contact id that does not exist:**
+**Requesting to perform a contact update for a contact id that does not exist:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change_unkown.xml)
 
-    In this case we are asking to create a ``<contact>`` but with the required parameter contact id missing.
+    In this case we are asking to update a ``<contact>`` but with an invalid contact id.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_unkown_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_update_change_unkown_response.xml)
 
     After processing the request, server will respond with a response code ``2303`` and a an appropriate message with the <result> node: 
     
 ```    
         <result code='2303'>
             <msg>Object does not exist</msg>
-        </result>
-```
-
-**Requesting to perform a contact delete query for a contact id that is associated with an active domain:**
-
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association.xml)
-
-    In this case we are asking to delete a ``<contact>`` that is associated with an active domain.
-
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_delete_association_response.xml)
-
-    After processing the request, server will respond with a response code ``2305`` and an appropriate message with the <result> node: 
-    
-```    
-        <result code='2305'>
-            <msg>Object association prohibits operation</msg>
         </result>
 ```
