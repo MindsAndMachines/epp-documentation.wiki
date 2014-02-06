@@ -23,7 +23,13 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
 
 ``<host:add>`` and ``<host:rem>`` contains the following elements:
 
-* One or more ``<host:addr>`` that will contain IP addresses to be associated with or removed from the host object accordingly. See [(host:create)](https://github.com/MindsAndMachines/epp-documentation/wiki/host:create#request-structure) to see IP address restrictions, which also applies here. See [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#ip-addresses)
+* One or more ``<host:addr>`` that will contain IP addresses to be associated with or removed from the host object accordingly. See [(host:create)](https://github.com/MindsAndMachines/epp-documentation/wiki/host:create#request-structure) to see IP address restrictions, which also applies here. See [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#ip-addresses) for a reference on IP supported formats.
+
+* One or more ``<host:status>`` containing status values to be associated with or removed from the object. The ``value`` attribute is the only significant part, any inner text will be ignored. See [(Possible Statuses)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values).
+
+``<host:chg>`` contains the following element:
+
+* ``<host:name>`` containing a new fully qualified host name by which the host object will be known.
 
 ### Response Structure
 
