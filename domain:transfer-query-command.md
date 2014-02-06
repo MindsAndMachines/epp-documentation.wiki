@@ -21,17 +21,14 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 
 * a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.
 * an OPTIONAL ``<domain:authInfo>`` element that contains authorization
-      information associated with the domain object or authorization
-      information associated with the domain object's registrant or
-      associated contacts.  
-    * An OPTIONAL ``roid`` attribute MUST be used to
-      identify the registrant or contact object if and only if the given
-      authInfo is associated with a registrant or contact object, and
-      not the domain object itself.  If this element is not provided or
-      if the authorization information is invalid, server policy
-      determines if the command is rejected or if response information
-      will be returned to the client.
+      information associated with the domain object.
 
+**Points of Interest**:
+* difference from RFC: if providing ``<domain:authInfo>`` there is no support currently for specifying ``roid`` attribute of registrant or related contacts - it will be ignored if given. If ``authInfo`` is provided, it **needs to be the ``authInfo`` of the domain**.
+
+* if the requesting client has specified invalid ``<domain:authInfo>`` details, there are two possible outcomes:
+    * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
+    * if that registrar is allowing requests without invalid / missing ``authInfo``, it will return basic information about the latest domain transfer. 
 
 ### Response Structure
 As stated in the RFC:
@@ -76,15 +73,27 @@ When a <transfer> query command has been processed successfully, the
 ### Examples of valid requests
 **Please note**: processing of ``<domain:transfer>`` requests with ``op`` attribute equal to ``query`` is dependent on whether the client who is sending the request has provided the auth info for given domain.
 
-**request without authorization details (from sponsoring client), omitting hosts attribute:**
+**query without authorization details, when registrar rejects all requests without authorization:**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_without_authorization.xml)
 
-    In this case we are sending ``<domain:info>`` for a domain, omitting ``hosts`` attribute. Also, let's assume that the registrar who is sending this request, is the sponsoring client of this domain.
+    In this case we are sending ``<domain:transfer>`` query command without authorization details.
 
-* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/info/info_without_authorization_response.xml)
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_without_authorization_response.xml)
 
-    After successfully processing the request, server will respond with a response containing response code ``1000``, giving all information currently present in the registry, along with the authorization code for this domain. Even though user wasn't asking for the details about hosts, by default, all of those had been returned.
+    The response in here is dependant on the policy of registrar owning the domain. If he is automatically rejecting any transfer requests without authorization details, server will respond with the response seen above: **``2202``** (**``authorization error``**)
+
+**query with valid authorization details:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_with_authorization.xml)
+
+    In this case we are sending ``<domain:transfer>`` query command without authorization details.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/query/query_with_authorization_response.xml)
+
+    If request was sent from registrar who created the transfer request, he will receive a response with result code of ``1000`` and the current status of the pending transfer request.
+
+    **Please note:** if request sent from a registrar who is neither the sponsoring client of a domain nor the client who issued transfer request, even if he will submit valid ``authInfo`` details, he will be rejected the access to view the status of the transfer request (**``2202``** (**``authorization error``**) )
 
 
 ===
