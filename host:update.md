@@ -49,10 +49,38 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
         other objects sponsored by the client.
         ```
 
+All ``<host:add>``, ``<host:rem>`` and ``<host:chg>`` will be processed sequentially in the order they are sent on the request.
+
+Therefore if we send:
+
+```
+<host:add>
+    <host:addr>0.0.0.0</host:addr>
+</host:add>
+<host:rem>
+    <host:addr>0.0.0.0</host:addr>
+</host:rem>
+```
+
+Result being that the host will have no new ip. On the other hand, if we swap the order of this commands:
+
+```
+<host:rem>
+    <host:addr>0.0.0.0</host:addr>
+</host:rem>
+<host:add>
+    <host:addr>0.0.0.0</host:addr>
+</host:add>
+```
+
+We will end up trying to delete a non-existing entry, and later adding the entry we were trying to delete in the first place. At the end, the host will have a new IP address 0.0.0.0.
+
 ### Response Structure
 
 When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
 
 ### Examples of valid requests
+
+**
 
 ### Examples of invalid requests
