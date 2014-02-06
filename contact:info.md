@@ -20,7 +20,7 @@ In addition to the standard EPP elements, ``<contact:info>`` command must have:
    -  a <contact:id> element that contains the server-unique identifier
       of the contact object to be queried.
 ```
-``<contact:info>`` also supports the following **OPTIONAL** child element:
+``<contact:info>`` also supports the following **OPTIONAL** child element, which **IS SUPPORTED** by our system:
 ```
    -  An OPTIONAL <contact:authInfo> element that contains authorization
       information associated with the contact object.  If this element
@@ -117,6 +117,16 @@ In addition to these required child elements there are several **OPTIONAL** chil
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_info_response.xml)
 
     After successfully processing the request, the server will respond with a response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node.
+
+**Requesting information from an existing contact with <contact:authInfo>:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_auth_info.xml)
+
+    In this case we are requesting ``<contact:info>`` about a contact with ``<contact:id>`` ``contact_id`` so that it's information can be viewed.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_auth_info_response.xml)
+
+    After successfully processing the request, the server will respond with a response code ``1000`` and (assuming that ``<contact:id>`` exists), a ``<contact:infData>`` node.
 
 ===
 
