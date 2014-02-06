@@ -36,7 +36,7 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
       at completion of the transfer process.  This element can only be
       used when a transfer is requested, and it MUST be ignored if used
       otherwise.  The number of units available MAY be subject to limits
-      imposed by the server.
+      imposed by the server. When requesting a renewal, **the only supported unit is ``y`` (standing for a year). The number of units available can be ranging from ``1`` to ``10`` years, depending on the current expiry date of a domain and specific settings which are applying to given registrar
 * a ``<domain:authInfo>`` element that contains authorization
       information associated with the domain object or authorization
       information associated with the domain object's registrant or
@@ -159,3 +159,25 @@ When a <transfer> command has been processed successfully, the EPP
 ===
 
 ### Examples of invalid requests
+
+**invalid: unsupported zone or non-existing domain:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/invalid_request_for_unsupported_zone.xml)
+
+    In this case we are sending ``<domain:transfer>`` request for a domain which doesn't exist in the registry.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/invalid_request_for_unsupported_zone_response.xml)
+
+    Server is responding with error **``2303``** (**``object does not exist``**)
+
+**invalid: unsupported period extension unit:**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/invalid_request_unsupported_period_extension_unit.xml)
+
+    In this case we are sending ``<domain:transfer>`` request for a domain and asking for an extension of one year. 
+
+    **Error**: specified unit (``year``) is invalid - the only supported one is ``y`` (standing for a year)
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/request/invalid_request_unsupported_period_extension_unit_response.xml)
+
+    Server is responding with error **``2004``** (**``parameter value range error``**)
