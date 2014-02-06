@@ -16,10 +16,14 @@ client to modify the attributes of a host object.
 The ``<update>`` command MUST contain a ``<host:update>`` element that identifies the host namespace and it contains the following elements:
 
 * ``<host:name>`` containing the fully qualified name of the host object to be updated.
-* At least one of the following MUST be included:
+* At least one of the following MUST be included, unless and ``<update>`` extension is present:
     * ``<host:add>`` containing attribute values to be added to the object.
     * ``<host:rem>`` containing attribute values to be removed from the object.
     * ``<host:chg>`` containing object attribute values to be changed.
+
+``<host:add>`` and ``<host:rem>`` contains the following elements:
+
+* One or more ``<host:addr>`` that will contain IP addresses to be associated with or removed from the host object accordingly. See [[host:create]] to see IP address restrictions, which also applies here. See [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-ip-addresses)
 
 ### Response Structure
 
