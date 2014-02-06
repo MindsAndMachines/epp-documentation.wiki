@@ -163,18 +163,44 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 ### Examples of invalid requests
 
-**Invalid: Host non-existing
+**Invalid: Host non-existing**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-response.xml)
 
 **Invalid: Request with no actions and no extension**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
+
 **Invalid: Unauthorised host update**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
 
 **Invalid: Add or remove forbidden status request**
 
+* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-request.xml)]
+
+* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-response.xml)]
+
 **Invalid: Add or remove unknown status request**
+
+* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-request.xml)]
+
+* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-response.xml)]
 
 **Invalid: Change host name involves changes in other objects sponsored by different user**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-response.xml)
+
 **Invalid: Removing all addresses of an in zone host**
 
-**Invalid: Unauthorised host update** 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
