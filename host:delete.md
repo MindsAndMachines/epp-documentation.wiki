@@ -49,11 +49,11 @@ When a ``<delete>`` command has been processed successfully, the EPP ``<resData>
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_valid.xml)
 
-Here we ``<delete>`` a host by providing a ``<host:name>`` to be deleted
+The ``<delete>`` command is used a host by providing a ``<host:name>`` to be deleted
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_valid.xml)
 
-he response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
+The response will contain a result code of ``1000`` within the ``<result>`` node and will display an appropriate message:
 ```
     <result code='1000'>
       <msg>Command completed successfully</msg>
@@ -67,11 +67,11 @@ he response will contain a result code of ``1000`` within the ``<result>`` node 
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_request_nohostexists.xml)
 
-Here we attempt ``<delete>`` a host that is not present on the server, an invalid ``<host:name>`` value will be provided.
+An attempt to ``<delete>`` a host that is not present on the server, an invalid ``<host:name>`` value will be provided.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_nohostexists.xml)
 
-the response will contain a result code of ``2303`` within the ``<result>`` node and will display an appropriate message:
+The response will contain a result code of ``2303`` within the ``<result>`` node and will display an appropriate message:
 ```
     <result code='2303'>
       <msg>Object does not exist</msg>
@@ -86,7 +86,7 @@ A blank ``<host:name>`` value is provided.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/delete/delete_response_blank.xml)
 
-the response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
+The response will contain a result code of ``2400`` within the ``<result>`` node and will display an appropriate message:
 ```
     <result code='2400'>
       <msg>Command Failed</msg>
