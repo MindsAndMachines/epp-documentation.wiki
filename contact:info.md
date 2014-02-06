@@ -118,7 +118,7 @@ In addition to these required child elements there are several **OPTIONAL** chil
 
     After successfully processing the request, the server will respond with a response code ``1000`` and (assuming that contact id exist), a ``<contact:infData>`` node.
 
-**Requesting information from an existing contact with <contact:authInfo>:**
+**Requesting information from an existing contact with ``<contact:authInfo>``:**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_auth_info.xml)
 
