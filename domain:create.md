@@ -22,7 +22,7 @@ The ``<create>`` command MUST contain a ``<domain:create>`` element that identif
     * ``<domain:period>`` containing the initial registration period of the domain object. Server may define a default initial registration period if not specified by the client.
     * ``<domain:ns>`` following the format specified at [[Host Objects format](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Domain-commons#wiki-host-objects-format)]. A host object MUST be known to the server before the host object can be associated with a domain object.
     * Zero or more ``<domain:contact>`` containing the identifiers for other contact objects to be associated with the domain object. Contact object identifiers MUST be known to the server before the contact object can be associated with the domain object.
-    * ``<domain:authInfo>`` containing authorisation information to be associated with the domain object. It must include a ``<domain:pw>`` with the password which its longitude should be between 1 and 64.
+    * ``<domain:authInfo>`` containing authorisation information to be associated with the domain object. It must include a ``<domain:pw>`` containing the password. More info at [Authorization information](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Domain-commons#wiki-authorization-information)
 
 If no ``<domain:authInfo>`` is provided, server will create a random one, and the sponsoring client may then do a ``<domain:info>`` request to retrieve it.
 
