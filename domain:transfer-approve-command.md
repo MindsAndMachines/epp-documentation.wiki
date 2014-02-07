@@ -1,4 +1,4 @@
-``<domain:transfer>`` provides an ``approve`` operation which allows to approve pending transfer request by the registrar who owns the domain. Command has been implemented based on the [RFC 5730, section 2.9.3.4](http://tools.ietf.org/html/rfc5730#section-2.9.3.4)
+``<domain:transfer>`` provides an ``approve`` operation which allows to approve pending transfer request by the registrar who owns the domain. Command has been implemented based on the [RFC 5730, section 2.9.3.4](http://tools.ietf.org/html/rfc5730#section-2.9.3.4) and [RFC 5731, section 3.2.4](http://tools.ietf.org/html/rfc5731#section-3.2.4)
 
 All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/domain/transfer/approve).
 
@@ -98,7 +98,7 @@ When a <transfer> command has been processed successfully, a server
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/approve/approve_already_finalised_request.xml)
 
-    In this case we are sending ``<domain:transfer>`` approve command to approve a transfer request, which was already approved. 
+    In this case we are sending ``<domain:transfer>`` approve command to approve a transfer request, which was already finalised. 
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/approve/approve_already_finalised_request_response.xml)
 
@@ -123,7 +123,6 @@ When a <transfer> command has been processed successfully, a server
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/approve/approve_nonexisting_domain.xml)
 
     In this case we are sending ``<domain:transfer>`` approve command to approve a transfer request for a domain which doesn't exist.
-
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/transfer/approve/approve_nonexisting_domain_response.xml)
 
     Server is responding with error result code - **``2303``** (**``object does not exist``**).
