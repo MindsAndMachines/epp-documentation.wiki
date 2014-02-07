@@ -1,8 +1,34 @@
-### Relationship of Domain Objects and Host Objects
+### Host Objects Format
+
+Name servers are specified within a ``<domain:ns>`` element. This element MUST contain one ``<domain:hostObj>`` containing the fully qualified name of a **known** name server host object.
+
+Example:
+   
+    ```
+   <domain:ns>
+     <domain:hostObj>ns1.example.net</domain:hostObj>
+     <domain:hostObj>ns2.example.net</domain:hostObj>
+   </domain:ns>
+    ```
+
+Current server policy disallows ``<domain:hostAttr>``. If it's used, an error will be responded indicating it.
 
 ### Domain and Host names
 
-### Contact and Client Identifiers
+Quoted from [RFC 5731, Section 2.1](http://tools.ietf.org/html/rfc5731#section-2.1):
+
+```
+The syntax for domain and host names described in this document MUST
+conform to [RFC0952] and [RFC1123].  At the time of this writing, RFC
+3490 [RFC3490] describes a standard to use certain ASCII name labels
+to represent non-ASCII name labels.  These conformance requirements
+might change as a result of progressing work in developing standards
+for internationalized domain names.  A server MAY restrict allowable
+domain names to a particular top-level domain, second-level domain,
+or other domain for which the server is authoritative.  The trailing
+dot required when these names are stored in a DNS zone is implicit
+and MUST NOT be provided when exchanging host and domain names.
+```
 
 ### Status Values
 
@@ -49,12 +75,6 @@ Possible status value descriptions:
     A transform command has been processed for the object, but the action has not been completed by the server. Server operators can delay action completion for a variety of reasons, such as to allow for human review or third-party action. A transform command that is processed, but whose requested action is pending, is noted with response code 1001. NONE of these status may enabled together.
 
     When the requested action has been completed, the pendingCreate, pendingDelete, pendingRenew, pendingTransfer, or pendingUpdate status value MUST be removed, and the clients involved in the transaction MUST be notified.
-
-Status combination restrictions:
-
-* ``ok`` status MUST NOT be combined with any other status
-* ``pendingDelete`` status MUST NOT be combined with either ``clientDeleteProhibited`` or ``serverDeleteProhibited``
-* ``pendingRenew`` status MUST NOT be combined with either ``clientRenewProhibited`` or ``serverRenewProhibited``
 
 ### Dates and Times
 
