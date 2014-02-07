@@ -30,11 +30,11 @@ addPeriod: This grace period is provided after the initial
    to the registrar for the cost of the registration.
 ```
 
-When a domain is created and Grace period or Refund Expiry period is set for a zone, the domain's RGP status will be set to `addPeriod`.<br>
+When domain is created and Grace period or Refund Expiry period is set for a zone, the domain's RGP status will be set to `addPeriod`.<br>
 An example response:
 * [`addPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_addPeriod_response.xml)
 
-### `renewPeriod` response
+### `renewPeriod` status
 
 From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
 
@@ -46,13 +46,44 @@ renewPeriod: This grace period is provided after a domain name
    the cost of the renewal.
 ```
 
-When a domain is renewed and Grace period or Refund Expiry period is set for a zone, the domain's RGP status will be set to `renewPeriod`.<br>
+When domain is renewed (which happens also after transferring a domain) and Grace period or Refund Expiry period is set for a zone, the domain's RGP status will be set to `renewPeriod`.<br>
 An example response:
 * [`renewPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_renewPeriod_response.xml)
 
-### `autoRenewPeriod` response
+### `autoRenewPeriod` status
 
 **Raised defects: DE644, DE645.**
+
+### `transferPeriod` status
+
+From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
+
+```
+transferPeriod: This grace period is provided after the
+   successful transfer of domain name registration sponsorship from
+   one registrar to another registrar.  If the domain name is deleted
+   by the new sponsoring registrar during this period, the registry
+   provides a credit to the registrar for the cost of the transfer.
+```
+
+When domain is transferred from one registrar to another and transfer grace period is set for a zone, the domain's status will be set to `transferPeriod`.<br>
+An example response:
+* [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_transferPeriod_response.xml)
+
+### `redemptionPeriod` status
+
+From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
+
+```
+redemptionPeriod: This status value is used to describe a
+   domain for which a <delete> command has been received, but the
+   domain has not yet been purged because an opportunity exists to
+   restore the domain and abort the deletion process.
+```
+
+If redemption period is configured for a zone and domain `delete` request has been received, the domain's status will be set to `redemptionPeriod`.<br>
+An example response:
+* [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_redemptionPeriod_response.xml)
 
 ### See also
 * [[Domain info command|domain:info]]
