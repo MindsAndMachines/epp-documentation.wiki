@@ -17,9 +17,9 @@ EPP <info> Command
    grace period status of the domain.
 ```
 
-## Responses
+## Response statuses
 
-### `addPeriod` response
+### `addPeriod` status
 
 From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
 
@@ -30,9 +30,25 @@ addPeriod: This grace period is provided after the initial
    to the registrar for the cost of the registration.
 ```
 
-When a domain is within Grace period or Refund Expiry period its RGP status will be set to `addPeriod`.<br>
+When a domain is created and Grace period or Refund Expiry period is set for a zone, the domain's RGP status will be set to `addPeriod`.<br>
 An example response:
 * [`addPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_addPeriod_response.xml)
+
+### `renewPeriod` response
+
+From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
+
+```
+renewPeriod: This grace period is provided after a domain name
+   registration period is explicitly extended (renewed) by the
+   registrar.  If the domain name is deleted by the registrar during
+   this period, the registry provides a credit to the registrar for
+   the cost of the renewal.
+```
+
+When a domain is renewed and Grace period or Refund Expiry period is set for a zone, the domain's RGP status will be set to `renewPeriod`.<br>
+An example response:
+* [`renewPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_renewPeriod_response.xml)
 
 ### `autoRenewPeriod` response
 
