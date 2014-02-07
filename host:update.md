@@ -49,6 +49,12 @@ The ``<update>`` command MUST contain a ``<host:update>`` element that identifie
         other objects sponsored by the client.
         ```
 
+### Response Structure
+
+When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
+
+### Processing the Request
+
 All ``<host:add>``, ``<host:rem>`` and ``<host:chg>`` will be processed sequentially in the order they are sent on the request.
 
 Therefore if we send:
@@ -75,9 +81,7 @@ Result being that the host will have no new ip. On the other hand, if we swap th
 
 We will end up trying to delete a non-existing entry, and later adding the entry we were trying to delete in the first place. At the end, the host will have a new IP address 0.0.0.0.
 
-### Response Structure
-
-When an ``<update>`` command has been processed successfully, a server MUST respond with an EPP response with no ``<resData>`` element.
+If any of the actions fails to be processed, none of them will be applied to the host object.
 
 ### Examples of valid requests
 
@@ -147,32 +151,130 @@ When an ``<update>`` command has been processed successfully, a server MUST resp
 
 **Multiple update request**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/multiple-update-request.xml)
+
+    We try to apply the following actions to the host ``ns.test.dev`` in order:
+
+    * ``<host:add>``: Add IP address 192.0.2.22 in IPv4 format and add status ``clientUpdateProhibited``
+    * ``<host:rem>``: Remove IP address 1080:0:0:0:8:800:200C in IPv6 format
+    * ``<host:chg>``: Change the host name to ``ns2.example.com``
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/multiple-update-response.xml)
+
+    After successfully processing the request, server will apply all the changes in order and respond with a ``1000 (Command completed successfully)``
+
 ### Examples of invalid requests
+
+**Invalid: Host non-existing**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-request.xml)
+
+    Try to add an IP address to a non-existing host ``ns.nonexisting.host``.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-response.xml)
+
+    After successfully processing the request, the server will respond with a ``2303 (Object does not exist)``, as the host object will not be found.
+
+    ```
+    <result code='2303'>
+      <msg>Object does not exist</msg>
+    </result>
+    ```
 
 **Invalid: Request with no actions and no extension**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
+
+    Trying to send an update host request, but not including any action or extension.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
+
+    After processing the request, the server will respond with an error code ``2002`` and the message ``Command use error``
+    
+    ```
+    <result code='2002'>
+      <msg>Command use error</msg>
+    </result>
+    ```
+
 **Invalid: Unauthorised host update**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
+
+    Logged in as a non-admin user, and not being the sponsor of the object host.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
+
+    After successfully processing the request, server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error</msg>
+    </result>
+    ```
 
 **Invalid: Add or remove forbidden status request**
 
+* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-request.xml)]
+
+    The statuses that a client may be able to modify are only those prefixed with ``client``, such as ``clientUpdateProhibited`` and ``clientDeleteProhibited``, see [Host Status Values](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values) for more info.
+  
+    In this case the client is trying to add or remove an 'ok' status ``<host:status s='ok'></host:status>``.  
+
+* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-response.xml)]
+
+    After successfully processing the request, the server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
+
+    ```
+    <result code='2004'>
+      <msg>Parameter value range error</msg>
+    </result>
+    ```
+
 **Invalid: Add or remove unknown status request**
+
+* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-request.xml)]
+
+    We try to add or remove a server's unknown status ``unknownStatus`` in an update request. See [valid status info](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values)
+
+* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-response.xml)]
+
+    Server will successfully process the request, but will respond with an error code ``2005`` and a message ``Parameter value syntax error`` as the status is not valid.
+    
+    ```
+    <result code='2005'>
+      <msg>Parameter value syntax error</msg>
+    </result>
+    ```
 
 **Invalid: Change host name involves changes in other objects sponsored by different user**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-request.xml)
+
+    We try to modify a host name, which involves modifications in other server objects which we are not their sponsors.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-response.xml)
+
+    After successfully processing the request, the server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
+
+    ```
+    <result code='2305'>
+      <msg>Object association prohibits operation</msg>
+    </result>
+    ```
+
 **Invalid: Removing all addresses of an in zone host**
 
-**Invalid: Unauthorised host update** 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-request.xml)
 
-### Examples of BUGs
+    We try to remove all addresses associated to an in zone host.
 
-**BUG: Not validating host name**
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
 
-**BUG: Not validating new IP addresses**
-
-**BUG: Adding an IP address to a delegated host**
-
-**BUG: Changing name from delegated host to in zone host doesn't check for existing IPs**
-
-**BUG: Changing name from in zone host to delegated host doesn't check for empty IP addresses**
-
-**BUG: Status clientUpdateProhibited status is not checked when performing updates.**
+    After processing the request, the server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
+    
+    ```
+    <result code='2308'>
+      <msg>Data management policy violation; In Zone hosts must have an address</msg>
+    </result>
+    ```

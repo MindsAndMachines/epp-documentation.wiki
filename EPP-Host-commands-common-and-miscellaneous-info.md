@@ -4,11 +4,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 ===
 
-
-
 ### Relationship of Host Objects and Domain Objects
-
-
 
 See below extract from the RFC which details  
 
@@ -39,11 +35,7 @@ internal host, subject to the rules governing operations on
 subordinate hosts within the same repository.
 ```
 
-
-
 ### Host Names
-
-
 
 Host names must confirm to the standards outlined in RFC1123 (& RFC952), which state the following:
 
@@ -52,6 +44,7 @@ Host names must confirm to the standards outlined in RFC1123 (& RFC952), which s
 * Whenever a user inputs the identity of an Internet host, it should be possible to enter either 
     1) a host domain name or 
     2) an IP address in dotted-decimal ("#.#.#.#") form. 
+
 The host should check the string syntactically for a dotted-decimal number before looking it up in the Domain Name System.
 * No blank or space characters are permitted as part of a name. 
 * No distinction is made between upper and lower case. 
@@ -63,169 +56,146 @@ The host should check the string syntactically for a dotted-decimal number befor
 Host Status Values are explained in the exert from RFC5372 below:
 
 ```
-   A host object MUST always have at least one associated status value.
-   Status values MAY be set only by the client that sponsors a host
-   object and by the server on which the object resides.  A client can
-   change the status of a host object using the EPP <update> command.
-   Each status value MAY be accompanied by a string of human-readable
-   text that describes the rationale for the status applied to the
-   object.
+A host object MUST always have at least one associated status value.
+Status values MAY be set only by the client that sponsors a host
+object and by the server on which the object resides.  A client can
+change the status of a host object using the EPP <update> command.
+Each status value MAY be accompanied by a string of human-readable
+text that describes the rationale for the status applied to the
+object.
 
-   A client MUST NOT alter status values set by the server.  A server
-   MAY alter or override status values set by a client, subject to local
-   server policies.  The status of an object MAY change as a result of
-   either a client-initiated transform command or an action performed by
-   a server operator.
+A client MUST NOT alter status values set by the server.  A server
+MAY alter or override status values set by a client, subject to local
+server policies.  The status of an object MAY change as a result of
+either a client-initiated transform command or an action performed by
+a server operator.
 
-   Status values that can be added or removed by a client are prefixed
-   with "client".  Corresponding status values that can be added or
-   removed by a server are prefixed with "server".  Status values that
-   do not begin with either "client" or "server" are server-managed
+Status values that can be added or removed by a client are prefixed
+with "client".  Corresponding status values that can be added or
+removed by a server are prefixed with "server".  Status values that
+do not begin with either "client" or "server" are server-managed
 ```
-
-
 
 #### Status Value descriptions: 
 
-
-
 *  **clientDeleteProhibited, serverDeleteProhibited**
 
-Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. Examples of uses below. 
+    Prevents users/servers deleting a host, any attempt to delete the host by the server and/or client should be rejected. Examples of uses below. 
 
-```
+    * Setting clientDeleteProhibited, using UPDATE command
 
-* Setting clientDeleteProhibited, using UPDATE command
+        ```
+        <update>
+           <host:update xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+              <host:name>ns1.example.com</host:name>
+              <host:add>
+                 <host:addr ip="v4">192.0.2.22</host:addr>
+                 <host:status s="clientDeleteProhibited"/>
+              </host:add>
+           </host:update>
+        </update>
+        ```
 
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
-             <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="clientDeleteProhibited"/>
-           </host:add>
-         </host:update>
-      </update>
+    * When either is set for a given host the following should return when the INFO command is run.
 
-* When either is set for a given host the following should return when the INFO command is run.
-
-<host:status s="clientDeleteProhibited"/> and/or <host:status s="clientDeleteProhibited"/>
-
-```
+    ``<host:status s="clientDeleteProhibited"/>`` and/or ``<host:status s="clientDeleteProhibited"/>``
 
 * **clientUpdateProhibited, serverUpdateProhibited**
 
-Prevents users/servers updating a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
+    Prevents users/servers updating a host, any attempt to update the given host by the server and/or client should be rejected. Examples of uses below. 
 
-```
+    * Setting clientUpdateProhibited using an UPDATE command
+        ```
+        <update>
+           <host:update xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+              <host:name>ns1.example.com</host:name>
+              <host:add>
+                 <host:addr ip="v4">192.0.2.22</host:addr>
+                 <host:status s="clientUpdateProhibited"/>
+              </host:add>
+           </host:update>
+        </update>
+        ```
 
-* Setting clientUpdateProhibited using an UPDATE command
+    * When either is set for a given host the following should return when the INFO command is run.
 
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
-             <host:addr ip="v4">192.0.2.22</host:addr>
-             <host:status s="clientUpdateProhibited"/>
-           </host:add>
-         </host:update>
-      </update>
-
-* When either is set for a given host the following should return when the INFO command is run.
-
-<host:status s="clientUpdateProhibited"/> and/or <host:status s="clientUpdateProhibited"/>
-
-```
+    ``<host:status s="clientUpdateProhibited"/>`` and/or ``<host:status s="clientUpdateProhibited"/>``
 
 * **linked**
 
-The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
+    The host object has at least one active association with another object, such as a domain object. Servers SHOULD provide services to determine existing object associations. Linked may be combined with any other status. A host name object SHOULD NOT be deleted if the host object is associated with any other object, the command should be rejected.
 
-```
-This status value can not be updated by the client, when set the INFO command should contain
+    ```
+    This status value can not be updated by the client, when set the INFO command should contain
 
-<host:status s="linked'/>
-
-```
+    <host:status s="linked'/>
+    ```
 
 * **ok**
 
-This is the normal status value for an object that has no pending operations or prohibitions.  This value is set and removed by the server as other status values are added or removed. "ok" status MAY only be combined with "linked" status.
+    This is the normal status value for an object that has no pending operations or prohibitions.  This value is set and removed by the server as other status values are added or removed. "ok" status MAY only be combined with "linked" status.
 
-```
+    ```
+    This status value can not be updated by the client, when set the INFO command should contain
 
-This status value can not be updated by the client, when set the INFO command should contain
+    <host:status s="ok'/>
+    ```
 
-<host:status s="ok'/>
+* **pendingCreate, pendingDelete, pendingTransfer & pendingUpdate**
 
-```
+    **Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command or EPP <transfer> command. Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
 
-- **pendingCreate, pendingDelete, pendingTransfer & pendingUpdate**
+    The following stipulations apply to the pendingCreate, pendingDelete, pendingTransfer & pendingUpdate status values. 
 
-**Transfer semantics do not directly apply to host objects, so there is no mapping defined for the EPP <transfer> query command or EPP <transfer> command. Host objects are subordinate to an existing superordinate domain object and, as such, they are subject to transfer when a domain object is transferred.**
+    * ``pendingDelete`` status MUST NOT be combined with either ``clientDeleteProhibited`` or ``serverDeleteProhibited`` status.
+    * ``pendingUpdate`` status MUST NOT be combined with either ``clientUpdateProhibited`` or ``serverUpdateProhibited`` status.
+    * The ``pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate`` status values MUST NOT be combined with each other.
 
-The following stipulations apply to the pendingCreate, pendingDelete, pendingTransfer & pendingUpdate status values. 
+    The need for these status values is explained in the extract below from RFC5732
 
-* "pendingDelete" status MUST NOT be combined with either "clientDeleteProhibited" or "serverDeleteProhibited" status.
-* "pendingUpdate" status MUST NOT be combined with either "clientUpdateProhibited" or "serverUpdateProhibited" status.
-* The pendingCreate, pendingDelete, pendingTransfer, and pendingUpdate status values MUST NOT be combined with each other.
-
-The need for these status values is explained in the extract below from RFC5732
-
-```
-
-   A transform command has been processed for the object (or in the
-   case of a <transfer> command, for the host object’s superordinate
-   domain object), but the action has not been completed by the
-   server.  Server operators can delay action completion for a
-   variety of reasons, such as to allow for human review or third-
-   party action.  A transform command that is processed, but whose
-   requested action is pending, is noted with response code 1001.
-
-   When the requested action has been completed, the pendingCreate,
-   pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
-   removed.  All clients involved in the transaction MUST be notified
-   using a service message that the action has been completed and that
-   the status of the object has changed.
-
-```
+    ```
+    A transform command has been processed for the object (or in the
+    case of a <transfer> command, for the host object’s superordinate
+    domain object), but the action has not been completed by the
+    server.  Server operators can delay action completion for a
+    variety of reasons, such as to allow for human review or third-
+    party action.  A transform command that is processed, but whose
+    requested action is pending, is noted with response code 1001.
+    
+    When the requested action has been completed, the pendingCreate,
+    pendingDelete, pendingTransfer, or pendingUpdate status value MUST be
+    removed.  All clients involved in the transaction MUST be notified
+    using a service message that the action has been completed and that
+    the status of the object has changed.
+    ```
 
 ### IP Addresses
 
 There is no limit on the amount of properly formatted IPv4/IPv6 addresses that can be added to a host using the CREATE and UPDATE commands. The syntax of which is specified in [RFC0791]/[RFC4291]. Practical considerations for publishing IPv6 address information in zone files are documented in [RFC2874] and [RFC3596]. If an IP has been allocated for public use by IANA it may be rejected. When a host object is provisioned for use as a DNS name server, IP addresses SHOULD be required only as needed to generate DNS glue records.
 
-```
+
 * Setting IP during a CREATE command
 
-</create>
- <host:create
-  xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-   <host:name>ns1.example.com</host:name>
+    ```
+    <create>
+       <host:create xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+          <host:name>ns1.example.com</host:name>
+          <host:addr ip="v4">192.0.2.29</host:addr>
+          <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
+       </host:create>
+    </create>
+    ```
+
+* Adding IPs during an UPDATE command
+    
+    ```
+    <update>
+       <host:update xmlns:host="urn:ietf:params:xml:ns:host-1.0">
+          <host:name>ns1.example.com</host:name>
+          <host:add>
              <host:addr ip="v4">192.0.2.29</host:addr>
              <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
-</host:create>
-
-* Setting IP during an UPDATE command
-
-       <update>
-         <host:update
-          xmlns:host="urn:ietf:params:xml:ns:host-1.0">
-           <host:name>ns1.example.com</host:name>
-           <host:add>
-             <host:addr ip="v4">192.0.2.29</host:addr>
-             <host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>
-           </host:add>
-         </host:update>
-      </update>
-
-```
-
-
-
-
-
-
-
-
+          </host:add>
+       </host:update>
+    </update>
+    ```
