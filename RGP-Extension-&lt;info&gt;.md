@@ -39,4 +39,4 @@ An example response:
 **Raised defects: DE644, DE645.**
 
 ### See also
-* [[Domain info command|domain%3Ainfo]]
+* [[Domain info command|domain:info]]
