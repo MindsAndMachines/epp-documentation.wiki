@@ -28,7 +28,7 @@ If no ``<domain:authInfo>`` is provided, server will create a random one, and th
 
 ### Response Structure
 
-When a ``<domain:create>`` command has been successfully processed, the EPP ``<resData>`` element MUST contain a child ``<domain:creData> element that identifies the domain namespace, which contains:
+When a ``<domain:create>`` command has been successfully processed, the EPP ``<resData>`` element MUST contain a child ``<domain:creData>`` element that identifies the domain namespace, which contains:
 
 * ``<domain:name>`` containing the fully qualified name of the domain object.
 * ``<domain:crDate>`` containing the date and time of domain object creation.
