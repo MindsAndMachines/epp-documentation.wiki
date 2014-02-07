@@ -36,4 +36,7 @@ An example response:
 
 ### `autoRenewPeriod` response
 
-Raised defects: DE644.
+**Raised defects: DE644, DE645.**
+
+### See also
+* [[Domain info command|domain%3Ainfo]]
