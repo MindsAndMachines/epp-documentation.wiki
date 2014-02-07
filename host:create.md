@@ -123,7 +123,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-response.xml)
 
-    After the request is successfully processed, we receive back a response with result code ``2201 (Authorization error)``.
+    We will receive back from the server a response with result code ``2201 (Authorization error)``.
 
     ```
     <result code='2201'>
@@ -139,7 +139,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-empty-response.xml)
 
-    The command gets processed successfully, and server responds with an error code ``2005 (Parameter value syntax error)``
+    The server responds with an error code ``2005 (Parameter value syntax error)``
 
     ```
     <result code='2005'>
@@ -155,7 +155,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-response.xml)
 
-    After successfully processing the request, the server responds with an error code ``2302 (Object exists)``.
+    The server responds with an error code ``2302 (Object exists)``.
 
     ```
     <result code='2302'>
@@ -177,7 +177,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-name-invalid-response.xml)
 
-    After successfully processing the request, the server responds with an error code ``2005 (Parameter value syntax error)``
+    The server responds with an error code ``2005 (Parameter value syntax error)``
 
     ```
     <result code='2005'>
@@ -200,7 +200,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-ip-address-format-incorrect-response.xml)
 
-    After successfully processing the request, server will respond with an error code ``2004 (Parameter value range error; (X.X.X.X) is not a valid, public ip)``
+    The server will respond with an error code ``2004 (Parameter value range error; (X.X.X.X) is not a valid, public ip)``
 
     ```
     <result code='2004'>
@@ -222,7 +222,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-addresses-response.xml)
 
-    After successfully processing the request, the server responds with an error code ``2003 (Required parameter missing; In zone host requires IP addresses)``
+    The server responds with an error code ``2003 (Required parameter missing; In zone host requires IP addresses)``
 
     ```
     <result code='2003'>
@@ -238,7 +238,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-inzone-host-no-superordinate-domain-response.xml)
 
-    After successfully processing the request, the server responds with an error code ``2201 (Authorization error)``
+    The server responds with an error code ``2201 (Authorization error)``
 
     ```
     <result code='2201'>
@@ -261,7 +261,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-delegated-host-with-address-response.xml)
 
-    The server, after successfully processing the request, rejects it with an error code ``2004 (Parameter value range error; Delegated host must not supply IP addresses)``
+    The server rejects it with an error code ``2004 (Parameter value range error; Delegated host must not supply IP addresses)``
 
     ```
     <result code='2004'>
