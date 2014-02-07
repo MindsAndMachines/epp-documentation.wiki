@@ -104,7 +104,7 @@ elements:
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-no-host-names-response.xml)
 
-    After successfully processing the request, the server responds with a 2001 error code (``Command syntax error``)
+    The server responds with a 2001 error code (``Command syntax error``)
 
     ```
     <result code='2001'>
@@ -120,7 +120,7 @@ elements:
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/check/invalid-empty-hostname-response.xml)
 
-    After successfully processing the request, the server responds with a 2003 error code (``Required parameter missing``)
+    The server responds with a 2003 error code (``Required parameter missing``)
 
     ```
     <result code='2003'>
