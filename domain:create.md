@@ -11,3 +11,19 @@ The EPP <create> command provides a transform operation that allows a
 client to create a domain object. 
 ```
 
+### Request Structure
+
+The ``<create>`` command MUST contain a ``<domain:create>`` element that identifies de domain namespace. The ``<domain:create>`` contains:
+
+* ``<domain:name>`` contains the fully qualified name of the domain object to be created.
+* OPTIONAL:
+    * ``<domain:period>`` containing the initial registration period of the domain object. Server may define a default initial registration period if not specified by the client.
+    * ``<domain:ns>`` following the format specified at [[RFC Section 1.1 - Link Pending]()]
+
+### Response Structure
+
+### Examples of valid Requests
+
+### Examples of invalid Requests
+
+
