@@ -92,4 +92,3 @@ Authorization information is associated with domain objects to facilitate transf
 
 * Must not be empty
 * Must not be longer than 64 characters
-* Must be composed by alphabetic characters.
