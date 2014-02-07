@@ -70,5 +70,20 @@ When domain is transferred from one registrar to another and transfer grace peri
 An example response:
 * [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_transferPeriod_response.xml)
 
+### `redemptionPeriod` status
+
+From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
+
+```
+redemptionPeriod: This status value is used to describe a
+   domain for which a <delete> command has been received, but the
+   domain has not yet been purged because an opportunity exists to
+   restore the domain and abort the deletion process.
+```
+
+If redemption period is configured for a zone and domain `delete` request has been received, the domain's status will be set to `redemptionPeriod`.
+An example response:
+* [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_redemptionPeriod_response.xml)
+
 ### See also
 * [[Domain info command|domain:info]]
