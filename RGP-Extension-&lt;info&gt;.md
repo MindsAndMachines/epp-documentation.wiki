@@ -33,3 +33,7 @@ addPeriod: This grace period is provided after the initial
 When a domain is within Grace period or Refund Expiry period its RGP status will be set to `addPeriod`.<br>
 An example response:
 * [`addPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_addPeriod_response.xml)
+
+### `autoRenewPeriod` response
+
+Raised defects: DE644.
