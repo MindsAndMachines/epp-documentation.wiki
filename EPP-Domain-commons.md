@@ -5,10 +5,10 @@ Name servers are specified within a ``<domain:ns>`` element. This element MUST c
 Example:
    
     ```
-   <domain:ns>
-     <domain:hostObj>ns1.example.net</domain:hostObj>
-     <domain:hostObj>ns2.example.net</domain:hostObj>
-   </domain:ns>
+    <domain:ns>
+      <domain:hostObj>ns1.example.net</domain:hostObj>
+      <domain:hostObj>ns2.example.net</domain:hostObj>
+    </domain:ns>
     ```
 
 Current server policy disallows ``<domain:hostAttr>``. If it's used, an error will be responded indicating it.
