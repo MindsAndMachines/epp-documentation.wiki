@@ -1,6 +1,6 @@
 ### Host Objects Format
 
-Name servers are specified within a ``<domain:ns>`` element. This element MUST contain one ``<domain:hostObj>`` containing the fully qualified name of a **known** name server host object.
+Name servers are specified within a ``<domain:ns>`` element. This element MUST contain at least one ``<domain:hostObj>`` containing the fully qualified name of a **known** name server host object.
 
 Example:
    
