@@ -1,4 +1,4 @@
-``<domain:transfer>`` provides a ``cancel`` operation which allows to canel pending transfer request by the registrar who had it issued. Command has been implemented based on the [RFC 5730, section 2.9.3.4](http://tools.ietf.org/html/rfc5730#section-2.9.3.4)
+``<domain:transfer>`` provides a ``cancel`` operation which allows to cancel pending transfer request by the registrar who created that pull request originally. Command has been implemented based on the [RFC 5730, section 2.9.3.4](http://tools.ietf.org/html/rfc5730#section-2.9.3.4)
 
 All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/domain/transfer/cancel).
 

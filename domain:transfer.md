@@ -7,3 +7,7 @@ To make it easier to understand the logic of ``transfer`` EPP commands, each of 
 * [[domain:transfer query command]]
 * [[domain:transfer reject command]]
 * [[domain:transfer request command]]
+
+**Points of interest**:
+* pending ``<domain:tranfer>`` requests might be automatically rejected or approved by the server, if no action is taken in specified timeframe. This setting is a ``tld`` specific option and is to be decided by the owner of given ``tld``.
+
