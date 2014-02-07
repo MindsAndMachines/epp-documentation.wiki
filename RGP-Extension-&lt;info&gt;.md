@@ -66,7 +66,7 @@ transferPeriod: This grace period is provided after the
    provides a credit to the registrar for the cost of the transfer.
 ```
 
-When domain is transferred from one registrar to another and transfer grace period is set for a zone, the domain's status will be set to `transferPeriod`.
+When domain is transferred from one registrar to another and transfer grace period is set for a zone, the domain's status will be set to `transferPeriod`.<br>
 An example response:
 * [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_transferPeriod_response.xml)
 
@@ -81,7 +81,7 @@ redemptionPeriod: This status value is used to describe a
    restore the domain and abort the deletion process.
 ```
 
-If redemption period is configured for a zone and domain `delete` request has been received, the domain's status will be set to `redemptionPeriod`.
+If redemption period is configured for a zone and domain `delete` request has been received, the domain's status will be set to `redemptionPeriod`.<br>
 An example response:
 * [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_redemptionPeriod_response.xml)
 
