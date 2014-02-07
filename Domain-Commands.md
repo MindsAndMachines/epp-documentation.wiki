@@ -1,5 +1,7 @@
 Domain Commands can be further divided into two groups:
 
+* [[EPP Domain commons]]
+
 * **EPP Query Commands**
     * [[domain:check]]
     * [[domain:info]]
