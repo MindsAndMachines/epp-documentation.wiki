@@ -173,7 +173,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-response.xml)
 
-    After successfully processing the request, the server will respond with a ``2303 (Object does not exist)``, as the host object will not be found.
+    The server will respond with a ``2303 (Object does not exist)``, as the host object will not be found.
 
     ```
     <result code='2303'>
@@ -189,7 +189,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
 
-    After processing the request, the server will respond with an error code ``2002`` and the message ``Command use error``
+    The server will respond with an error code ``2002`` and the message ``Command use error``
     
     ```
     <result code='2002'>
@@ -205,7 +205,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
 
-    After successfully processing the request, server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
+    The server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
 
     ```
     <result code='2201'>
@@ -223,7 +223,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-response.xml)]
 
-    After successfully processing the request, the server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
+    The server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
 
     ```
     <result code='2004'>
@@ -239,7 +239,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-response.xml)]
 
-    Server will successfully process the request, but will respond with an error code ``2005`` and a message ``Parameter value syntax error`` as the status is not valid.
+    The server will respond with an error code ``2005`` and a message ``Parameter value syntax error`` as the status is not valid.
     
     ```
     <result code='2005'>
@@ -255,7 +255,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-response.xml)
 
-    After successfully processing the request, the server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
+    The server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
 
     ```
     <result code='2305'>
@@ -271,7 +271,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
 
-    After processing the request, the server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
+    The server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
     
     ```
     <result code='2308'>
