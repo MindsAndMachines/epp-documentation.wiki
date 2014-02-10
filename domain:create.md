@@ -29,7 +29,7 @@ There are several reasons why a domain create command may not succeed, including
     * Domain already registered.
     * Zone period accepting applications only, and not accepting duplicates.
 
-See [Valid](#) and [Invalid](#) examples for some examples on these issues.
+See [Valid](#wiki-examples-of-valid-requests) and [Invalid](#wiki-examples-of-invalid-requests) examples for some examples on these issues.
 
 ### Request Structure
 
