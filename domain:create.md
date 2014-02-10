@@ -15,6 +15,7 @@ It will, if the zone the domain belongs to is in "Only Application" period, crea
 
 There are several reasons why a domain create command may not succeed, including:
 
+* Incorrect contact or registrant details provided
 * Domain name format incorrect
 * Domain not belonging to any zone managed by the server.
 * Exceeding credit limit for that client/zone
@@ -76,6 +77,15 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
     Server responds with an error code `2302 (Object exists; domain already exists)`.
 
 **Unknown contact request**
+
+* Request: [[1](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/unknown-contact-request.xml)] [[2](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/unknown-registrant-request.xml)]
+
+    Assuming that the contact id ``Unknown`` is an unknown contact object to the server. We try to register a domain with that contact as ``admin`` on one of the requests, on the other, we try that contact as registrant.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/unknown-contact-response.xml)
+
+    In both cases, server responds with an error code `2303 (Object does not exists; contact is not existing in the system: Unknown)`.
+
 **Unknown registrant request**
 **Unauthorised domain creation**
 **Profane domain name**
@@ -96,4 +106,5 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 **Invalid: Domain name invalid**
 **Invalid: No domain name**
 **Invalid: No registrant**
+**Invalid: Contact type invalid**
 
