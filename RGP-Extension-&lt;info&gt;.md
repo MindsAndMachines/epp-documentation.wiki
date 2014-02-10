@@ -95,7 +95,7 @@ pendingRestore: This status value is used to describe a domain that
    redemptionPeriod state.
 ```
 
-If domain was in `redemptionPeriod` and `<restore>` request was received the domain status will be restored, provided that the following conditions are met:
+If domain was in `redemptionPeriod` and `<restore>` request was received, the domain status will be restored, provided that the following conditions are met:
 * zone is configured to allow automatic restoring and `report` element was included in the request
 * registrar is a zone administrator
 
@@ -103,6 +103,7 @@ If the above conditions are not met, the domain's status will be changed to `pen
 
 An example responses:
 * [`pendingRestore` response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_response.xml)
-* 
+* [Restore successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
+
 ### See also
 * [[Domain info command|domain:info]]
