@@ -165,11 +165,11 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 **Unauthorised host update**
 
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/no-actions-no-extension-request.xml)
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/unauthorised-host-update-request.xml)
 
     Logged in as a non-admin user, and not being the sponsor of the object host.
 
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/no-actions-no-extension-response.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/unauthorised-host-update-response.xml)
 
     The server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
 
