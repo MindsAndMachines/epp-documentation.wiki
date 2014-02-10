@@ -11,6 +11,10 @@ The EPP <create> command provides a transform operation that allows a
 client to create a domain object. 
 ```
 
+It will, if the zone the domain belongs to is in "Only Application" period, create an application, instead of a Domain.
+
+Depending on the settings the zone may or may not accept application duplicates, but, it will never accept a domain create order if there is another one created.
+
 ### Request Structure
 
 The ``<create>`` command MUST contain a ``<domain:create>`` element that identifies de domain namespace. The ``<domain:create>`` contains:
