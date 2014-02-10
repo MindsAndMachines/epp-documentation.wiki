@@ -175,7 +175,7 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_ns_response.xml)
 
-    Server can nont proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2303``** (**``object does not exist``**).
+    Server can not proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2303``** (**``object does not exist``**).
 
 **addition of non-existing contact**
 
@@ -188,6 +188,20 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_contact_response.xml)
 
-    Server can nont proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2303``** (**``object does not exist``**).
+    Server can not proceed with given command as given contact is not known to the registry. In this case, it's returning result code of **``2303``** (**``object does not exist``**).
+
+
+**addition of invalid contact type**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_invalid_contact_type.xml)
+
+    In this case we are sending ``<domain:update>`` command which will try to add new a contact to given domain, but this time, the contact type of that object is invalid.
+
+    **Please note** that the same logic (result) will be applied when user is trying to remove a contact with invalid contact type.
+
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_invalid_contact_type_response.xml)
+
+    Server can not proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2004``** (**``parameter value range error``**).
 
 
