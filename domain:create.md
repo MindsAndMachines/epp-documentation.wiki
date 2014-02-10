@@ -175,12 +175,60 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
     Server will respond with a ``2400 (Command failed Could not locate pricing for this user)``
 
 **Credit limit exceeded**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/credit-limit-exceeded-request.xml)
+
+    Client tries to create a domain which belongs to a zone for which the client has no credit left.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/credit-limit-exceeded-response.xml)
+
+    Server will try to register the domain, but as it won't be able to charge the client, it will respond with ``2104 (Billing failure; will exceed credit limit)`` and no domain will be created.
+
 **No matching period phase**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/no-matching-period-phase-request.xml)
+
+    We try to register a domain for which there is no open period phase at the registering date.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/no-matching-period-phase-response.xml)
+    
+    Server tries to find the period phase that matches the current date, but as it won't be able to find one opened, it will respond with an ``2001 (Command syntax error; no matching period phase)``.
+
 **TMCH extension required**
 
 * Request: [[Token validation required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/token-validation-required-request.xml)] [[Claims details required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/claims-details-required-request.xml)]
 
+    Due to server policy, it may be required to use some extension, in this both cases, due to different reasons server requires the Launch extension added to this command.
+
+    In the first case, as token validation is required for the period phase that matches the request. The only way to provide the token is using the Launch extension.
+
+    In the second case, period phase requires CNID (Claims Notice Identifier) and it's on the Domain Name List.
+
 * Response: [[Token validation required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/token-validation-required-response.xml)] [[Claims details required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/claims-details-required-response.xml)]
+
+    Server responses are:
+
+    In the first case returns a message with error code ``2001`` and message ``Command syntax error; registration requires submission of token and usage of EPP Launch Extension``.
+
+    ```
+    <result code='2001'>
+      <msg>
+        Command syntax error; registration requires submission of token and
+        usage of EPP Launch Extension
+      </msg>
+    </result>
+    ```
+
+    In the second case returns the same error code ``2001`` and message ``Command syntax error; Claims details are required for domain name testand validate.dev!``
+
+    ```
+    <result code='2001'>
+      <msg>
+        Command syntax error; Claims details are required for domain name
+        testandvalidate.dev!
+      </msg>
+    </result>
+    ``` 
 
 ### Examples of invalid Requests
 
