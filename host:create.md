@@ -129,6 +129,21 @@ The following examples assume that client has the rights to create those hosts, 
     </result>
     ```
 
+**Host already exists**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-request.xml)
+
+    We try to create a host that already exists on the server.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-response.xml)
+
+    The server responds with an error code ``2302 (Object exists)``.
+
+    ```
+    <result code='2302'>
+      <msg>Object exists</msg>
+    </result>
+    ```
 
 ### Examples of invalid requests
 
@@ -145,22 +160,6 @@ The following examples assume that client has the rights to create those hosts, 
     ```
     <result code='2005'>
       <msg>Parameter value syntax error</msg>
-    </result>
-    ```
-
-**Invalid: Host already exists**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-request.xml)
-
-    We try to create a host that already exists on the server.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-response.xml)
-
-    The server responds with an error code ``2302 (Object exists)``.
-
-    ```
-    <result code='2302'>
-      <msg>Object exists</msg>
     </result>
     ```
 
