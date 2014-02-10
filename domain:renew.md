@@ -28,5 +28,30 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
 ### Valid examples
 
+**Renew domain with default period**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-default-period-request.xml)
+
+    Trying to renew a domain, as the request doesn't specify a particular renewal length, the server will pick  a default renewal length up from the registrar/zone pricing rules. In this particular case, 1 year.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-default-period-response.xml)
+
+    After successfully processing the request, and updating the domain expiration date, the server responds with a ``1000 (Command completed successfully)``, indicating the new expiration date:
+
+    ```
+    <resData>
+      <domain:renData xmlns:domain='urn:ietf:params:xml:ns:domain-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:domain-1.0 domain-1.0.xsd'>
+        <domain:name>epptest34.kiwi</domain:name>
+        <domain:exDate>2018-02-10T14:11:20.0243Z</domain:exDate>
+      </domain:renData>
+    </resData>
+    ```
+
+**Renew domain for 3 years**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-three-years-period-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-three-years-period-response.xml)
+
 ### Invalid examples
 
