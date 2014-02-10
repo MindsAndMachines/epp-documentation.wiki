@@ -74,6 +74,16 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
     </resData>
     ```
 
+**Renew a non-existing domain**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/non-existing-domain-request.xml)
+
+    Trying to renew a domain that is not known to the server.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/non-existing-domain-response.xml)
+  
+    After not finding the domain, the server will respond with an error: ``2303 (Object does not exist)``
+
 **Unauthorised domain renewal**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/unauthorised-domain-renewal-request.xml)
@@ -84,6 +94,25 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
     As expected, server will reject the request, with an error code `2201 (Authorization error)`
 
+**Status prevents renewal**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/status-prevents-renewal-request.xml)
+
+    Domain's current status list, includes serverProhibitedRenewal. Even though, we try to renew it.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/status-prevents-renewal-response.xml)
+
+    As expected, renewal request will be rejected, and the respond code will be ``2304 (Object status prohibits operation)``
+
+**Maximum renewal period exceeded**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/maximum-renewal-period-exceeded-request.xml)
+
+    Trying to register a domain beyond the maximum registration period.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/maximum-renewal-period-exceeded-response.xml)
+
+    Server will respond with an error: ``2306 (Parameter value policy error; epptest34.kiwi can be renewed max for 10 years from it's registration date``
 
 ### Invalid examples
 
