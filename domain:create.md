@@ -17,6 +17,20 @@ It will, if the zone the domain belongs to is in "Only Application" period, crea
 
 Depending on the settings the zone may or may not accept application duplicates, but, it will never accept a domain create order if there is another one created.
 
+There are several reasons why a domain create command may not succeed, including:
+
+    * Domain name format incorrect
+    * Domain not belonging to any zone managed by the server.
+    * Exceeding credit limit for that client/zone
+    * Minimal or Maximum registration period not met.
+    * No pricing settings for client.
+    * Domain name may be considered profane and therefore not admitted.
+    * Client may not be authorised to register a domain for that zone.
+    * Domain already registered.
+    * Zone period accepting applications only, and not accepting duplicates.
+
+See [Valid](#) and [Invalid](#) examples for some examples on these issues.
+
 ### Request Structure
 
 The ``<create>`` command MUST contain a ``<domain:create>`` element that identifies de domain namespace. The ``<domain:create>`` contains:
@@ -43,6 +57,8 @@ When a ``<domain:create>`` command has been successfully processed, the EPP ``<r
 An EPP error response MUST be returned if a ``<create>`` command cannot be processed for any reason.
 
 ### Examples of valid Requests
+
+
 
 ### Examples of invalid Requests
 
