@@ -24,6 +24,7 @@ There are several reasons why a domain create command may not succeed, including
 * Client may not be authorised to register a domain for that zone, in order to create a Domain, client must have "Registrar rights" for the domain's zone. Or be that zone administrator.
 * Domain already registered.
 * Zone period accepting applications only, but not accepting application duplicates.
+* Particular server or zone policy may force the use of certain extension
 
 See [Valid](#wiki-examples-of-valid-requests) and [Invalid](#wiki-examples-of-invalid-requests) examples for some examples on these issues.
 
@@ -64,6 +65,35 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
     After successfully processing the request, it will respond with a ``1000 (Command completed successfully)``
 
+**Domain duplicated**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/domain-duplicated-request.xml)
+
+    Assuming that ``epptest.test`` is already a known domain object to the server. We try to register it again.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/domain-duplicated-response.xml)
+
+    Server responds with an error code `2302 (Object exists; domain already exists)`.
+
+**Unknown contact request**
+**Unknown registrant request**
+**Unauthorised domain creation**
+**Profane domain name**
+**Non existing host**
+**No pricing for client and zone set**
+**No matching period phase**
+**Minimum registration period not meet**
+**Maximum registration period exceeded**
+**TMCH extension required**
+
+* Request: [[Token validation required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/token-validation-required-request.xml)] [[Claims details required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/claims-details-required-request.xml)]
+
+* Response: [[Token validation required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/token-validation-required-response.xml)] [[Claims details required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/claims-details-required-response.xml)]
+
 ### Examples of invalid Requests
 
+**Invalid: Auth info longitude exceeded**
+**Invalid: Domain name invalid**
+**Invalid: No domain name**
+**Invalid: No registrant**
 
