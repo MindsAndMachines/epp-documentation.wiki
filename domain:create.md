@@ -19,15 +19,15 @@ Depending on the settings the zone may or may not accept application duplicates,
 
 There are several reasons why a domain create command may not succeed, including:
 
-    * Domain name format incorrect
-    * Domain not belonging to any zone managed by the server.
-    * Exceeding credit limit for that client/zone
-    * Minimal or Maximum registration period not met.
-    * No pricing settings for client.
-    * Domain name may be considered profane and therefore not admitted.
-    * Client may not be authorised to register a domain for that zone.
-    * Domain already registered.
-    * Zone period accepting applications only, and not accepting duplicates.
+* Domain name format incorrect
+* Domain not belonging to any zone managed by the server.
+* Exceeding credit limit for that client/zone
+* Minimal or Maximum registration period not met.
+* No pricing settings for client.
+* Domain name may be considered profane and therefore not admitted.
+* Client may not be authorised to register a domain for that zone.
+* Domain already registered.
+* Zone period accepting applications only, and not accepting duplicates.
 
 See [Valid](#wiki-examples-of-valid-requests) and [Invalid](#wiki-examples-of-invalid-requests) examples for some examples on these issues.
 
