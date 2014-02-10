@@ -72,7 +72,18 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
         <domain:exDate>2021-02-10T14:11:20.0243Z</domain:exDate>
       </domain:renData>
     </resData>
-
     ```
+
+**Unauthorised domain renewal**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/unauthorised-domain-renewal-request.xml)
+
+    The logged in client has no admin rights or domain's zone admin rights, and it's not the domain's sponsor. Even though he tries to renew that domain.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/unauthorised-domain-renewal-response.xml)
+
+    As expected, server will reject the request, with an error code `2201 (Authorization error)`
+
+
 ### Invalid examples
 
