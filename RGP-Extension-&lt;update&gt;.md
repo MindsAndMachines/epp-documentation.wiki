@@ -15,7 +15,7 @@ EPP <update> Command
 ```
 
 ### Examples
-The following request is used to **restore** domain name after it's been deleted (the domain must be in `redemptionPeriod` state):
+The following request is used to **restore** domain name after it's been deleted (the domain must be in `redemptionPeriod` state). Note, that if the registrar is not a zone administrator, the domain will not be restored immediately, but will go into `pendingRestore` status instead:
 * [Restore request (no report)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_request.xml)
 
 From [RFC 3915, section 4.2.5](http://tools.ietf.org/search/rfc3915):
@@ -31,4 +31,10 @@ When an extended <update> command without a restore report has been
    "pendingRestore" if the <restore> request has been accepted.
 ```
 
-* [Restore processed successfully response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_response.xml)
+* [Restore processed successfully (no report) response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_response.xml)
+
+The following request is used to **restore** domain name after it's been deleted (the domain must be in `redemptionPeriod` state). If zone is configured to allow automatic domain restoring, the domain will be restored immediately:
+
+* [Restore request (with report)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_with_report_request.xml)
+
+* [Restore processed successfully (with report) response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
