@@ -128,10 +128,44 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
     Server will reject the request, with an error code ``2303 (Object does not exist; host doesn't exist: onenonexistinghost.tested)``
 
+**Minimum registration period not meet**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/minimum-registration-period-request.xml)
+
+    Server's zone policy states that **minimum** registration period for .dev is 3 years, but we try to register a domain belonging to that zone for only 2 years.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/minimum-registration-period-response.xml)
+
+    Server responds with a ``2306 (Parameter value policy error; registrations in this zone must be for 3 years or more)
+
+    ```
+    <result code='2306'>
+      <msg>
+        Parameter value policy error; registrations in this zone must be for 3
+        years or more.
+      </msg>
+    </result>
+    ```
+
+**Maximum registration period exceeded**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/maximum-registration-zone-registrar-request.xml)
+
+    Server's zone policy states that **maximum** registration period for .dev is 3 years, but we try to register a domain belonging to that zone for 5 years.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/maximum-registration-zone-registrar-response.xml)
+
+    Server responds with a ``2306 (Parameter value policy error; registrations in this zone and registrar can be done max for 3 years or more)``
+
+    ```
+    <msg>
+        Parameter value policy error; registrations in this zone and registrar
+        can be done max for 3 years or more.
+    </msg>
+    ```
+
 **No pricing for client and zone set**
 **No matching period phase**
-**Minimum registration period not meet**
-**Maximum registration period exceeded**
 **TMCH extension required**
 
 * Request: [[Token validation required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/token-validation-required-request.xml)] [[Claims details required](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/claims-details-required-request.xml)]
