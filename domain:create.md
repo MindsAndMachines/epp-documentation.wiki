@@ -233,6 +233,25 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 ### Examples of invalid Requests
 
 **Invalid: Auth info longitude exceeded**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-auth-info-incorrect-request.xml)
+
+    Client tries to set an AuthInfo Password too big.
+
+    ```
+    <domain:authInfo>
+        <domain:pw>    
+            ThisAuthenticationInfoPasswordIsInvalidBecauseItExceeds64CharactersSimplyTooBig 
+        </domain:pw>
+    </domain:authInfo>
+    ```
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-auth-info-incorrect-response.xml)
+
+    Server will reject the request and respond with a ``2005 (Parameter value syntax error; AuthInfo PW is too long``
+
+
+
 **Invalid: Domain name invalid**
 **Invalid: No domain name**
 **Invalid: No registrant**
