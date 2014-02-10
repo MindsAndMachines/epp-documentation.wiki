@@ -163,15 +163,29 @@ If any of the actions fails to be processed, none of them will be applied to the
 
     After successfully processing the request, server will apply all the changes in order and respond with a ``1000 (Command completed successfully)``
 
-### Examples of invalid requests
+**Unauthorised host update**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/no-actions-no-extension-request.xml)
+
+    Logged in as a non-admin user, and not being the sponsor of the object host.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/no-actions-no-extension-response.xml)
+
+    The server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error</msg>
+    </result>
+    ```
 
 **Invalid: Host non-existing**
 
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-request.xml)
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/non-existing-host-request.xml)
 
     Try to add an IP address to a non-existing host ``ns.nonexisting.host``.
 
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-response.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/non-existing-host-response.xml)
 
     The server will respond with a ``2303 (Object does not exist)``, as the host object will not be found.
 
@@ -180,6 +194,26 @@ If any of the actions fails to be processed, none of them will be applied to the
       <msg>Object does not exist</msg>
     </result>
     ```
+
+**Invalid: Add or remove forbidden status request**
+
+* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-forbidden-status-request.xml)]
+
+    The statuses that a client may be able to modify are only those prefixed with ``client``, such as ``clientUpdateProhibited`` and ``clientDeleteProhibited``, see [Host Status Values](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values) for more info.
+  
+    In this case the client is trying to add or remove an 'ok' status ``<host:status s='ok'></host:status>``.  
+
+* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-forbidden-status-response.xml)]
+
+    The server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
+
+    ```
+    <result code='2004'>
+      <msg>Parameter value range error</msg>
+    </result>
+    ```
+
+### Examples of invalid requests
 
 **Invalid: Request with no actions and no extension**
 
@@ -194,40 +228,6 @@ If any of the actions fails to be processed, none of them will be applied to the
     ```
     <result code='2002'>
       <msg>Command use error</msg>
-    </result>
-    ```
-
-**Invalid: Unauthorised host update**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
-
-    Logged in as a non-admin user, and not being the sponsor of the object host.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
-
-    The server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
-
-    ```
-    <result code='2201'>
-      <msg>Authorization error</msg>
-    </result>
-    ```
-
-**Invalid: Add or remove forbidden status request**
-
-* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-request.xml)]
-
-    The statuses that a client may be able to modify are only those prefixed with ``client``, such as ``clientUpdateProhibited`` and ``clientDeleteProhibited``, see [Host Status Values](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values) for more info.
-  
-    In this case the client is trying to add or remove an 'ok' status ``<host:status s='ok'></host:status>``.  
-
-* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-response.xml)]
-
-    The server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
-
-    ```
-    <result code='2004'>
-      <msg>Parameter value range error</msg>
     </result>
     ```
 
