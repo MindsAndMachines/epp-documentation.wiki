@@ -84,6 +84,16 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
   
     After not finding the domain, the server will respond with an error: ``2303 (Object does not exist)``
 
+**Incorrect current expiration date**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/incorrect-current-expiration-date-supplied-request.xml)
+
+    Normal renewal request, in which the ``<domain:curExpDate>`` is incorrect.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/incorrect-current-expiration-date-supplied-response.xml)
+
+    As the current expiration date is incorrect, the server responds with an error: ``2306 (Parameter value policy error; Expiry date supplied is not the date on record.``
+
 **Unauthorised domain renewal**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/unauthorised-domain-renewal-request.xml)
@@ -126,3 +136,42 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
 ### Invalid examples
 
+**Invalid: Empty domain name**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-empty-domain-name-request.xml)
+
+    Trying to make a renewal request of an empty domain name.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-empty-domain-name-response.xml)
+
+    Server responds with an error: ``2003 (Required parameter missing)`` as domain name must not be empty.
+
+**Invalid: No Current expiration date set**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-no-curExpDate-request.xml)
+
+    Request made without the mandatory field ``<domain:curExpDate>``.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-no-curExpDate-response.xml)
+
+    As no current expiration date is set on the request, the server can't process it, and will respond with an error: ``2003 (Requited parameter missing)``
+
+** Invalid: Incorrect period unit/length combination**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-period-unit-length-invalid-request.xml)
+
+    The period specified in the ``<domain:period>`` tag of the request is not allowed.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-period-unit-length-invalid-response.xml)
+
+    Server can't use the period specified, so it will respond with an error: ``2005 (Parameter value syntax error; Given combination of unit and length is invalid.``
+
+**Invalid: Registration period unit is unknown or invalid**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-registration-period-unit-invalid-request.xml)
+
+    We try to renew a domain for 3 hours ``unit="h"``, it is not valid as server only accepts years for renewals.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/maximum-renewal-period-exceeded-response.xml)
+
+    Server will respond with an error ``2306 (Parameter value range error; Invalid registration period units)`` as he won't be able to use the period provided in the request.
