@@ -136,7 +136,7 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/minimum-registration-period-response.xml)
 
-    Server responds with a ``2306 (Parameter value policy error; registrations in this zone must be for 3 years or more)
+    Server responds with a ``2306 (Parameter value policy error; registrations in this zone must be for 3 years or more)``
 
     ```
     <result code='2306'>
@@ -165,6 +165,16 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
     ```
 
 **No pricing for client and zone set**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/no-pricing-for-client-and-zone-request.xml)
+
+    We try to create a domain which its zone has no pricing settings for the client.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/no-pricing-for-client-and-zone-response.xml)
+
+    Server will respond with a ``2400 (Command failed Could not locate pricing for this user)``
+
+**Credit limit exceeded**
 **No matching period phase**
 **TMCH extension required**
 
