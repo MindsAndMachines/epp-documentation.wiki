@@ -86,10 +86,48 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
     In both cases, server responds with an error code `2303 (Object does not exists; contact is not existing in the system: Unknown)`.
 
-**Unknown registrant request**
 **Unauthorised domain creation**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/unauthorised-domain-creation-request.xml)
+
+    Client logged in, is not registrar or admin of ``.test``.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/unauthorised-domain-creation-response.xml)
+
+    Server rejects the request with an ``2201 (Authorization error; no permissions to create this domain)``.
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error; no permissions to create this domain</msg>
+    </result>
+    ```
+
 **Profane domain name**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/profane-name-request.xml)
+
+    Server has a forbidden domain name rule set to prevent certain domain names from being registered, the domain name we try to register now meets one the rules.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/profane-name-response.xml)
+
+    Server will reject the request, responding with an ``2308 (Data management policy violation; name is profane)``
+
+    ```
+    <result code='2308'>
+      <msg>Data management policy violation; name is profane</msg>
+    </result>
+    ```
+
 **Non existing host**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/non-existing-host-obj-request.xml)
+
+    Trying to register a domain name,  with an nameserver associated which isn't known to the server ``onenonexistinghost.tested``.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/non-existing-host-obj-response.xml)
+
+    Server will reject the request, with an error code ``2303 (Object does not exist; host doesn't exist: onenonexistinghost.tested)``
+
 **No pricing for client and zone set**
 **No matching period phase**
 **Minimum registration period not meet**
