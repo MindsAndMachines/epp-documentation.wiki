@@ -166,7 +166,7 @@ As stated in the RFC:
 
 **addition of non-existing nameserver**
 
-* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_ns_response.xml)
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_ns.xml)
 
     In this case we are sending ``<domain:update>`` command which will try to add new nameserver to given domain, but the nameserver is not known to the registry.
 
