@@ -213,6 +213,38 @@ If any of the actions fails to be processed, none of them will be applied to the
     </result>
     ```
 
+**Change host name involves changes in other objects sponsored by different user**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/change-host-name-involves-other-user-changes-request.xml)
+
+    We try to modify a host name, which involves modifications in other server objects which we are not sponsors of.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/change-host-name-involves-other-user-changes-response.xml)
+
+    The server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
+
+    ```
+    <result code='2305'>
+      <msg>Object association prohibits operation</msg>
+    </result>
+    ```
+
+**Removing all addresses of an in zone host**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-all-address-inzone-host-request.xml)
+
+    We try to remove all addresses associated to an in zone host.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-all-address-inzone-host-response.xml)
+
+    The server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
+    
+    ```
+    <result code='2308'>
+      <msg>Data management policy violation; In Zone hosts must have an address</msg>
+    </result>
+    ```
+
 ### Examples of invalid requests
 
 **Invalid: Request with no actions and no extension**
@@ -244,37 +276,5 @@ If any of the actions fails to be processed, none of them will be applied to the
     ```
     <result code='2005'>
       <msg>Parameter value syntax error</msg>
-    </result>
-    ```
-
-**Invalid: Change host name involves changes in other objects sponsored by different user**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-request.xml)
-
-    We try to modify a host name, which involves modifications in other server objects which we are not their sponsors.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-response.xml)
-
-    The server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
-
-    ```
-    <result code='2305'>
-      <msg>Object association prohibits operation</msg>
-    </result>
-    ```
-
-**Invalid: Removing all addresses of an in zone host**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-request.xml)
-
-    We try to remove all addresses associated to an in zone host.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
-
-    The server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
-    
-    ```
-    <result code='2308'>
-      <msg>Data management policy violation; In Zone hosts must have an address</msg>
     </result>
     ```
