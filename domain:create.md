@@ -11,11 +11,7 @@ The EPP <create> command provides a transform operation that allows a
 client to create a domain object. 
 ```
 
-In order to create a Domain, client must have "Registrar rights" for the domain's zone. Or be that zone administrator.
-
 It will, if the zone the domain belongs to is in "Only Application" period, create an application, instead of a Domain.
-
-Depending on the settings the zone may or may not accept application duplicates, but, it will never accept a domain create order if there is another one created.
 
 There are several reasons why a domain create command may not succeed, including:
 
@@ -25,9 +21,9 @@ There are several reasons why a domain create command may not succeed, including
 * Minimal or Maximum registration period not met.
 * No pricing settings for client.
 * Domain name may be considered profane and therefore not admitted.
-* Client may not be authorised to register a domain for that zone.
+* Client may not be authorised to register a domain for that zone, in order to create a Domain, client must have "Registrar rights" for the domain's zone. Or be that zone administrator.
 * Domain already registered.
-* Zone period accepting applications only, and not accepting duplicates.
+* Zone period accepting applications only, but not accepting application duplicates.
 
 See [Valid](#wiki-examples-of-valid-requests) and [Invalid](#wiki-examples-of-invalid-requests) examples for some examples on these issues.
 
@@ -58,7 +54,15 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
 ### Examples of valid Requests
 
+**Simplest create domain command**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/create-domain-with-name-registrant-request.xml)
+
+    The simplest create command, it only includes ``<domain:name>`` and ``<domain:registrant>`` tags. It will use default registration period and generate an authInfo password.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/create-domain-with-name-registrant-response.xml)
+
+    After successfully processing the request, it will respond with a ``1000 (Command completed successfully)``
 
 ### Examples of invalid Requests
 
