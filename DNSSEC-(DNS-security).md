@@ -1,3 +1,6 @@
+### Extension Details
+This page describes changes introduced by the DNSSEC EPP extension to specific EPP commands. The extension was introduced by [RFC 5910](http://tools.ietf.org/html/rfc5910)
+
 ### EPP Query Commands
 * [[check|DNSSEC-Extension-&lt;check&gt;]]
 * [[info|DNSSEC-Extension-&lt;info&gt;]]
