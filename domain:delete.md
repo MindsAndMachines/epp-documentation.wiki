@@ -34,6 +34,8 @@ The EPP <delete> command provides a transform operation that allows a
 
 * only registrars who are the sponsoring clients or administrators can issue ``<domain:delete>`` command for that specific domain - in all other cases result code **``2201``** (**``authorization error``**) will be returned.
 
+* currently, if domain will be requested to be deleted and that domain has subordinate hosts assigned, they will also got deleted, without providing any notice to the user issuing the command.
+
 
 ### Response Structure
 As stated in the RFC:
