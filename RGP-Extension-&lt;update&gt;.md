@@ -14,7 +14,8 @@ EPP <update> Command
    processed, but the name has not yet been purged.
 ```
 
-### Examples
+### No `<report>` element example
+
 The following request is used to **restore** domain name after it's been deleted (the domain must be in `redemptionPeriod` state). Note, that if the registrar is not a zone administrator, the domain will not be restored immediately, but will go into `pendingRestore` status instead:
 * [Restore request (no report)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_request.xml)
 
@@ -32,6 +33,8 @@ When an extended <update> command without a restore report has been
 ```
 
 * [Restore processed successfully (no report) response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_response.xml)
+
+### `<report>` element example
 
 The following request is used to **restore** domain name after it's been deleted (the domain must be in `redemptionPeriod` state). If zone is configured to allow automatic domain restoring, the domain will be restored immediately:
 
