@@ -15,7 +15,7 @@ EPP <update> Command
 ```
 
 ### Examples
-The following request is used to `<restore>` domain name after it's been deleted (the domain must be in `redemptionPeriod` state):
+The following request is used to **restore** domain name after it's been deleted (the domain must be in `redemptionPeriod` state):
 * [Restore request (no report)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_request.xml)
 
 From [RFC 3915, section 4.2.5](http://tools.ietf.org/search/rfc3915):
