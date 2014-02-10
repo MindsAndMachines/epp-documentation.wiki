@@ -149,4 +149,18 @@ As stated in the RFC:
 
     After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
 
+**addition of nameserver and removal of status**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_ns_remove_status.xml)
+
+    In this case we are sending ``<domain:update>`` command which will:
+
+    * assign new nameserver to given domain
+    * remove a status of ``clientUpdateProhibited`` from the domain
+
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_ns_remove_status_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+
 
