@@ -95,7 +95,7 @@ pendingRestore: This status value is used to describe a domain that
    redemptionPeriod state.
 ```
 
-If domain was in `redemptionPeriod` and `<restore>` request was received, the domain status will be restored, provided that the following conditions are met:
+If domain was in `redemptionPeriod` and `<restore>` request was received, the domain will be restored, provided that the following conditions are met:
 * zone is configured to allow automatic restoring and `report` element was included in the request
 * registrar is a zone administrator
 
