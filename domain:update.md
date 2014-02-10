@@ -75,7 +75,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 * if removing an existing host, which is not assigned to given domain, command will do nothing and return the response stating that it had finished successfully (as the end result will be exactly as requested: given host will not be assigned to a domain).
 
-* RFC states, that if blank domain registrant will be given, it can be used to remove registrant information from a domain - this is a difference from our implementation as  **we do not allow removing (through ``<domain:chg>``) of domain registrant**.
+* RFC states, that if blank domain registrant will be given, it can be used to remove registrant information from a domain - this is a difference from our implementation as  **we do not allow removal (through ``<domain:chg>``) of domain registrant**.
 
 ### Response Structure
 As stated in the RFC:
@@ -203,5 +203,4 @@ As stated in the RFC:
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_invalid_contact_type_response.xml)
 
     Server can not proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2004``** (**``parameter value range error``**).
-
 
