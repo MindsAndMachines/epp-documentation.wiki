@@ -108,11 +108,21 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/maximum-renewal-period-exceeded-request.xml)
 
-    Trying to register a domain beyond the maximum registration period.
+    Trying to renew a domain beyond the maximum registration period.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/maximum-renewal-period-exceeded-response.xml)
 
     Server will respond with an error: ``2306 (Parameter value policy error; epptest34.kiwi can be renewed max for 10 years from it's registration date``
+
+**Credit limit exceeded**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/credit-limit-exceeded-request.xml)
+
+    Request trying to renew a domain which its zone for this client is about to overcome its credit limit.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/credit-limit-exceeded-response.xml)
+
+    Server responds with an error: ``2104 (Billing failure; Will exceed credit limit)``
 
 ### Invalid examples
 
