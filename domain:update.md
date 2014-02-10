@@ -2,9 +2,10 @@
 
 All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/domain/update)
 
+
 ===
 
-Quoting the previously mentioned RFC:
+### Request Structure
 
 ```
    The EPP <update> command provides a transform operation that allows a
@@ -59,8 +60,7 @@ Quoting the previously mentioned RFC:
       human or organizational social information (contact) object to be
       associated with the domain object as the object registrant.  This
       object identifier MUST be known to the server before the contact
-      object can be associated with the domain object.  An empty element
-      can be used to remove registrant information.
+      object can be associated with the domain object. (...)
 
    -  A <domain:authInfo> element that contains authorization
       information associated with the domain object.  This mapping
@@ -71,6 +71,82 @@ Quoting the previously mentioned RFC:
 
 ```
 
+**Points Of Interest**:
 
+* if removing an existing host, which is not assigned to given domain, command will do nothing and return the response stating that it had finished successfully (as the end result will be exactly as requested: given host will not be assigned to a domain).
+
+* RFC states, that if blank domain registrant will be given, it can be used to remove registrant information from a domain - this is a difference from our implementation as  **we do not allow removing (through ``<domain:chg>``) of domain registrant**.
+
+### Response Structure
+As stated in the RFC:
+
+```
+   When an <update> command has been processed successfully, a server
+   MUST respond with an EPP response with no <resData> element.
+
+   Example <update> response:
+
+   <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+   <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+     <response>
+       <result code="1000">
+         <msg>Command completed successfully</msg>
+       </result>
+       <trID>
+         <clTRID>ABC-12345</clTRID>
+         <svTRID>54321-XYZ</svTRID>
+       </trID>
+     </response>
+   </epp>
+
+   An EPP error response MUST be returned if an <update> command cannot
+   be processed for any reason.
+```
+
+### Examples of valid requests
+
+**addition of domain details.**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_ns_status_contact.xml)
+
+    In this case we are sending ``<domain:update>`` command which will:
+
+    * add new technical contact
+    * update the status of the domain
+    * add an already existing nameserver to the list of nameservers for this domain
+
+    Each of those changes can be done separately, they are included in here mostly to show that they can be mixed.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_ns_status_contact_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+
+**removal of domain details.**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_rem_ns_status_contact.xml)
+
+    In this case we are sending ``<domain:update>`` command which will:
+
+    * remove technical contact
+    * remove one of the statuses of the domain
+    * remove one of the nameservers.
+
+    Each of those changes can be done separately, they are included in here mostly to show that they can be mixed.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_rem_ns_status_contact_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+
+
+**change of domain registrant**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_chg_changing_registrant.xml)
+
+    In this case we are sending ``<domain:update>`` command which will change the currently assigned registrant to a domain
+
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_chg_changing_registrant_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
 
 
