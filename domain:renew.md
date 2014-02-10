@@ -28,5 +28,62 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
 ### Valid examples
 
+**Renew domain with default period**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-default-period-request.xml)
+
+    Trying to renew a domain, as the request doesn't specify a particular renewal length, the server will pick  a default renewal length up from the registrar/zone pricing rules. In this particular case, 1 year.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-default-period-response.xml)
+
+    After successfully processing the request, and updating the domain expiration date, the server responds with a ``1000 (Command completed successfully)``, indicating the new expiration date:
+
+    ```
+    <resData>
+      <domain:renData xmlns:domain='urn:ietf:params:xml:ns:domain-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:domain-1.0 domain-1.0.xsd'>
+        <domain:name>epptest34.kiwi</domain:name>
+        <domain:exDate>2018-02-10T14:11:20.0243Z</domain:exDate>
+      </domain:renData>
+    </resData>
+    ```
+
+**Renew domain for 3 years**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-three-years-period-request.xml)
+
+    Trying to renew a domain, this time specifying the renewal length in the request. 3 years.
+
+    ```
+    <domain:renew xmlns:domain='urn:ietf:params:xml:ns:domain-1.0'>
+        <domain:name>epptest34.kiwi</domain:name>
+        <domain:curExpDate>2018-02-10T14:11:20.0243Z</domain:curExpDate>
+        <domain:period unit='y'>3</domain:period>
+    </domain:renew>
+    ```
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-three-years-period-response.xml)
+
+    After successfully processing the request and adding 3 years to the domain's expiration date, the server responds with a ``1000 (Command completed successfully)``, indicating the new expiration date:
+
+    ```
+    <resData>
+      <domain:renData xmlns:domain='urn:ietf:params:xml:ns:domain-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:domain-1.0 domain-1.0.xsd'>
+        <domain:name>epptest34.kiwi</domain:name>
+        <domain:exDate>2021-02-10T14:11:20.0243Z</domain:exDate>
+      </domain:renData>
+    </resData>
+    ```
+
+**Unauthorised domain renewal**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/unauthorised-domain-renewal-request.xml)
+
+    The logged in client has no admin rights or domain's zone admin rights, and it's not the domain's sponsor. Even though he tries to renew that domain.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/unauthorised-domain-renewal-response.xml)
+
+    As expected, server will reject the request, with an error code `2201 (Authorization error)`
+
+
 ### Invalid examples
 
