@@ -156,7 +156,7 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
     As no current expiration date is set on the request, the server can't process it, and will respond with an error: ``2003 (Requited parameter missing)``
 
-** Invalid: Incorrect period unit/length combination**
+**Invalid: Incorrect period unit/length combination**
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/invalid-period-unit-length-invalid-request.xml)
 
