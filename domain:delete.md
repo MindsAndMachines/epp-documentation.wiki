@@ -86,4 +86,24 @@ As stated in the RFC:
     Server rejects this request, returning result code **``2201``** (**``authorization error``**)
 
 
+**deletion of a non-existing domain**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonexisting_domain.xml)
+
+    In this case we are sending ``<domain:delete>`` command, but the domain doesn't exit in the registry.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonexisting_domain_response.xml)
+
+    Server fails this request, returning result code **``2303``** (**``object does not exist``**)
+
+**deletion of a domain in an invalid tld**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_domain_invalid_zone.xml)
+
+    In this case we are sending ``<domain:delete>`` command, but the ``tld`` is not supported by this registry.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_domain_invalid_zone_response.xml)
+
+    Server fails this request, returning result code **``2003``** (**``required parameter missing; invalid zone``**)
+
 
