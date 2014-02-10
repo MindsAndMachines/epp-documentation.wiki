@@ -32,7 +32,7 @@ The EPP <delete> command provides a transform operation that allows a
 
 **Points Of Interest**:
 
-* only registrars who are the sponsoring clients or administrators can issue ``<domain:delete>`` command - in all other cases result code **``2201``** (**``authorization error``**) will be returned.
+* only registrars who are the sponsoring clients or administrators can issue ``<domain:delete>`` command for that specific domain - in all other cases result code **``2201``** (**``authorization error``**) will be returned.
 
 
 ### Response Structure
@@ -67,11 +67,21 @@ As stated in the RFC:
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_domain.xml)
 
-    In this case we are sending ``<domain:delete>`` command which will try to delete specified domain
+    In this case we are sending ``<domain:delete>`` command which will try to delete given domain
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_domain_response.xml)
 
     After successfully processing the command, server had responded with result code of ``1000`` and domain has been deleted from the registry.
+
+**deletion of domain for which user does not have permissions to do so**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonsponsoring_client.xml)
+
+    In this case we are sending ``<domain:delete>`` command, when user who is sending this command is not the sponsoring client of given domain.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonsponsoring_client_response.xml)
+
+    Server rejects this request, returning result code **``2201``** (**``authorization error``**)
 
 
 
