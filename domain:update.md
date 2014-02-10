@@ -119,7 +119,7 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_ns_status_contact_response.xml)
 
-    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+    After successfully processing the command, server had responded with result code of ``1000`` (each of the changes was applied to the domain in question)
 
 **removal of domain details.**
 
@@ -131,11 +131,11 @@ As stated in the RFC:
     * remove one of the statuses of the domain
     * remove one of the nameservers.
 
-    Each of those changes can be done separately, they are included in here mostly to show that they can be mixed.
+    Each of those changes can be done separately, they are included in here mostly to show that those changes can be mixed.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_rem_ns_status_contact_response.xml)
 
-    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+    After successfully processing the command, server had responded with result code of ``1000`` (each of the changes was applied to the domain in question)
 
 
 **change of domain registrant**
@@ -147,7 +147,7 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_chg_changing_registrant_response.xml)
 
-    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+    After successfully processing the command, server had responded with result code of ``1000`` (each of the changes was applied to the domain in question)
 
 **addition of nameserver and removal of status**
 
@@ -161,6 +161,33 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_ns_remove_status_response.xml)
 
-    After successfully processing the command, server had responded with result code of ``1000``, meaning that each of the changes was applied to the domain in question.
+    After successfully processing the command, server had responded with result code of ``1000`` (each of the changes was applied to the domain in question)
+
+
+**addition of non-existing nameserver**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_ns_response.xml)
+
+    In this case we are sending ``<domain:update>`` command which will try to add new nameserver to given domain, but the nameserver is not known to the registry.
+
+    **Please note** that the same logic (result) will be applied when user is trying to remove a server which is not known to the registry.
+
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_ns_response.xml)
+
+    Server can nont proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2303``** (**``object does not exist``**).
+
+**addition of non-existing contact**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_contact.xml)
+
+    In this case we are sending ``<domain:update>`` command which will try to add new a contact to given domain, but this contact is not existing in the registry.
+
+    **Please note** that the same logic (result) will be applied when user is trying to remove a contact which is not known to the registry.
+
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_contact_response.xml)
+
+    Server can nont proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2303``** (**``object does not exist``**).
 
 
