@@ -250,10 +250,42 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
     Server will reject the request and respond with a ``2005 (Parameter value syntax error; AuthInfo PW is too long``
 
-
-
 **Invalid: Domain name invalid**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-domain-name-invalid-request.xml)
+
+    Trying to register an invalid domain name: ``invalid``.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-domain-name-invalid-response.xml)
+
+    Server will try to process the request, but it will fail with an error code ``2400``.
+
 **Invalid: No domain name**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-no-domain-name-request.xml)
+
+    Sending a ``<domain:create>`` request but we don't include a ``<domain:name>`` tag.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-no-domain-name-response.xml)
+
+    Server will try to process the request, but it will fail with an error code ``2400``.
+
 **Invalid: No registrant**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-no-registrant-request.xml)
+
+    Trying to register a domain with no registrant. But registrant field is mandatory.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-no-registrant-response.xml)
+
+    Server will detect that a required parameter is missing, and will respond with an error code ``2003 (Required parameter missing; registrant is missing)``.
+
 **Invalid: Contact type invalid**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-contact-type-request.xml)
+
+    Client tries to register a domain including a custom contact type ``unknown``.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/invalid-contact-type-response.xml)
+
+    As server doesn't know that contact type, it is not able to register it, so it will reject the request and respond to the client with an error code ``2004 (Parameter value range error)``
