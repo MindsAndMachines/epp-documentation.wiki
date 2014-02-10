@@ -51,7 +51,28 @@ The EPP ``<resData>`` will contain a child ``<domain:renData>`` that identifies 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-three-years-period-request.xml)
 
+    Trying to renew a domain, this time specifying the renewal length in the request. 3 years.
+
+    ```
+    <domain:renew xmlns:domain='urn:ietf:params:xml:ns:domain-1.0'>
+        <domain:name>epptest34.kiwi</domain:name>
+        <domain:curExpDate>2018-02-10T14:11:20.0243Z</domain:curExpDate>
+        <domain:period unit='y'>3</domain:period>
+    </domain:renew>
+    ```
+
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/renew/renew-three-years-period-response.xml)
 
+    After successfully processing the request and adding 3 years to the domain's expiration date, the server responds with a ``1000 (Command completed successfully)``, indicating the new expiration date:
+
+    ```
+    <resData>
+      <domain:renData xmlns:domain='urn:ietf:params:xml:ns:domain-1.0' xsi:schemaLocation='urn:ietf:params:xml:ns:domain-1.0 domain-1.0.xsd'>
+        <domain:name>epptest34.kiwi</domain:name>
+        <domain:exDate>2021-02-10T14:11:20.0243Z</domain:exDate>
+      </domain:renData>
+    </resData>
+
+    ```
 ### Invalid examples
 
