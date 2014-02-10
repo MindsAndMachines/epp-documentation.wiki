@@ -113,15 +113,13 @@ The following examples assume that client has the rights to create those hosts, 
     </host:creData>
     ```
 
-### Examples of invalid requests
+**Unauthorised host creation**
 
-**Invalid: Unauthorised**
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/unauthorised-host-creation-request.xml)
 
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-request.xml)
+    Transform command sent to create a host for which we are not authorised, as the client we are logged in is neither the Host zone administrator, or the owner of the superordinate domain.
 
-    Transform command sent to create a host, for which we are not authorized
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-unauthorised-host-creation-response.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/unauthorised-host-creation-response.xml)
 
     We will receive back from the server a response with result code ``2201 (Authorization error)``.
 
@@ -130,6 +128,24 @@ The following examples assume that client has the rights to create those hosts, 
       <msg>Authorization error</msg>
     </result>
     ```
+
+**Host already exists**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/host-already-exists-request.xml)
+
+    We try to create a host that already exists on the server.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/host-already-exists-response.xml)
+
+    The server responds with an error code ``2302 (Object exists)``.
+
+    ```
+    <result code='2302'>
+      <msg>Object exists</msg>
+    </result>
+    ```
+
+### Examples of invalid requests
 
 **Invalid: Host name empty**
 
@@ -144,22 +160,6 @@ The following examples assume that client has the rights to create those hosts, 
     ```
     <result code='2005'>
       <msg>Parameter value syntax error</msg>
-    </result>
-    ```
-
-**Invalid: Host already exists**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-request.xml)
-
-    We try to create a host that already exists on the server.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/invalid-host-already-exists-response.xml)
-
-    The server responds with an error code ``2302 (Object exists)``.
-
-    ```
-    <result code='2302'>
-      <msg>Object exists</msg>
     </result>
     ```
 

@@ -163,15 +163,29 @@ If any of the actions fails to be processed, none of them will be applied to the
 
     After successfully processing the request, server will apply all the changes in order and respond with a ``1000 (Command completed successfully)``
 
-### Examples of invalid requests
+**Unauthorised host update**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/unauthorised-host-update-request.xml)
+
+    Logged in as a non-admin user, and not being the sponsor of the object host.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/unauthorised-host-update-response.xml)
+
+    The server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
+
+    ```
+    <result code='2201'>
+      <msg>Authorization error</msg>
+    </result>
+    ```
 
 **Invalid: Host non-existing**
 
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-request.xml)
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/non-existing-host-request.xml)
 
     Try to add an IP address to a non-existing host ``ns.nonexisting.host``.
 
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-non-existing-host-response.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/non-existing-host-response.xml)
 
     The server will respond with a ``2303 (Object does not exist)``, as the host object will not be found.
 
@@ -180,6 +194,58 @@ If any of the actions fails to be processed, none of them will be applied to the
       <msg>Object does not exist</msg>
     </result>
     ```
+
+**Invalid: Add or remove forbidden status request**
+
+* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-forbidden-status-request.xml)]
+
+    The statuses that a client may be able to modify are only those prefixed with ``client``, such as ``clientUpdateProhibited`` and ``clientDeleteProhibited``, see [Host Status Values](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values) for more info.
+  
+    In this case the client is trying to add or remove an 'ok' status ``<host:status s='ok'></host:status>``.  
+
+* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-forbidden-status-response.xml)]
+
+    The server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
+
+    ```
+    <result code='2004'>
+      <msg>Parameter value range error</msg>
+    </result>
+    ```
+
+**Change host name involves changes in other objects sponsored by different user**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/change-host-name-involves-other-user-changes-request.xml)
+
+    We try to modify a host name, which involves modifications in other server objects which we are not sponsors of.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/change-host-name-involves-other-user-changes-response.xml)
+
+    The server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
+
+    ```
+    <result code='2305'>
+      <msg>Object association prohibits operation</msg>
+    </result>
+    ```
+
+**Removing all addresses of an in zone host**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-all-address-inzone-host-request.xml)
+
+    We try to remove all addresses associated to an in zone host.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/rem-all-address-inzone-host-response.xml)
+
+    The server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
+    
+    ```
+    <result code='2308'>
+      <msg>Data management policy violation; In Zone hosts must have an address</msg>
+    </result>
+    ```
+
+### Examples of invalid requests
 
 **Invalid: Request with no actions and no extension**
 
@@ -197,40 +263,6 @@ If any of the actions fails to be processed, none of them will be applied to the
     </result>
     ```
 
-**Invalid: Unauthorised host update**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-request.xml)
-
-    Logged in as a non-admin user, and not being the sponsor of the object host.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-no-actions-no-extension-response.xml)
-
-    The server finds out that the user has no rights to update any info related to this host. A error response will be returned with the code ``2201`` and message ``Authorisation error``
-
-    ```
-    <result code='2201'>
-      <msg>Authorization error</msg>
-    </result>
-    ```
-
-**Invalid: Add or remove forbidden status request**
-
-* Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-request.xml)]
-
-    The statuses that a client may be able to modify are only those prefixed with ``client``, such as ``clientUpdateProhibited`` and ``clientDeleteProhibited``, see [Host Status Values](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-status-values) for more info.
-  
-    In this case the client is trying to add or remove an 'ok' status ``<host:status s='ok'></host:status>``.  
-
-* Response: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-forbidden-status-response.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-forbidden-status-response.xml)]
-
-    The server will respond with a ``2004`` error code and a message explaining that ``Parameter value range error`` as that status is not removable or insertable by the client.
-
-    ```
-    <result code='2004'>
-      <msg>Parameter value range error</msg>
-    </result>
-    ```
-
 **Invalid: Add or remove unknown status request**
 
 * Request: [[Add Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-add-unknown-status-request.xml)] [[Remove Status](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-unknown-status-request.xml)]
@@ -244,37 +276,5 @@ If any of the actions fails to be processed, none of them will be applied to the
     ```
     <result code='2005'>
       <msg>Parameter value syntax error</msg>
-    </result>
-    ```
-
-**Invalid: Change host name involves changes in other objects sponsored by different user**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-request.xml)
-
-    We try to modify a host name, which involves modifications in other server objects which we are not their sponsors.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-change-host-name-involves-other-user-changes-response.xml)
-
-    The server detect that there are association with another objects which we don't have rights to modify. Therefore the server will respond with an error code ``2305`` and a message ``Object association prohibits operation``.
-
-    ```
-    <result code='2305'>
-      <msg>Object association prohibits operation</msg>
-    </result>
-    ```
-
-**Invalid: Removing all addresses of an in zone host**
-
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-request.xml)
-
-    We try to remove all addresses associated to an in zone host.
-
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/invalid-rem-all-address-inzone-host-response.xml)
-
-    The server will try to remove the IP address, detecting that as an in zone host, the needs to be associated with at least one IP address. Therefore the server will respond with an error code ``2308`` and message ``Data management policy violation; In Zone hosts must have an address``
-    
-    ```
-    <result code='2308'>
-      <msg>Data management policy violation; In Zone hosts must have an address</msg>
     </result>
     ```

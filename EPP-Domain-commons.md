@@ -84,7 +84,7 @@ Date and time attribute values MUST be represented in UTC using the Gregorian Ca
 
 A domain name object MAY have a specified validity period.
 
-Validity periods are measured in years or months with the appropriate units specified using the ``unit`` attribute. Valid values for the ``unit`` attribute are ``y`` for years and ``m`` for months. Though current server policy only accepts periods of years. The maximum years allowed is 10.
+Validity periods are measured in years or months with the appropriate units specified using the ``unit`` attribute. Valid values for the ``unit`` attribute are ``y`` for years and ``m`` for months. Though current server policy only accepts periods of years.
 
 ### Authorization Information
 

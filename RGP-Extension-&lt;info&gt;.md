@@ -85,5 +85,25 @@ If redemption period is configured for a zone and domain `delete` request has be
 An example response:
 * [`transferPeriod` info response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_redemptionPeriod_response.xml)
 
+### `pendingRestore` status
+
+From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
+
+```
+pendingRestore: This status value is used to describe a domain that
+   is in the process of being restored after being in the
+   redemptionPeriod state.
+```
+
+If domain was in `redemptionPeriod` and `<restore>` request was received, the domain status will be restored, provided that the following conditions are met:
+* zone is configured to allow automatic restoring and `report` element was included in the request
+* registrar is a zone administrator
+
+If the above conditions are not met, the domain's status will be changed to `pendingRestore`.
+
+An example responses:
+* [`pendingRestore` response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_response.xml)
+* [Restore successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
+
 ### See also
 * [[Domain info command|domain:info]]
