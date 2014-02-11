@@ -262,12 +262,12 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 
 **``<domain:create>`` of a domain with with ``DS`` and ``DNSKEY`` records which are not matching each other**
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_ds_dnskey_not_matching.xml)
 
-    We are trying to create a domain, 
+    We are trying to create a domain, passing a ``DS`` record along with ``DNSKEY`` record to introduce another layer of validation and make sure that supplied data is innded correct.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_ds_dnskey_not_matching_response.xml)
 
-    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+    Server is failing the command with result code **``2004``** (**``parameter value range error``**), as the supplied ``DNSKEY`` record doesn't match the ``DS`` record (in this case, there was an invalid ``digest`` specified for ``DS`` - the proper one is ``2DB60F82ADAAD8411CBF2F196FF7E88BBDBC132AAADF49F01AE5391B0177F6CE``).
 
 
