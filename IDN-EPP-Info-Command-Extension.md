@@ -49,3 +49,13 @@ When the info command has been processed successfully, and the domain name is an
     ```
 
 ### Invalid examples
+
+**Domain name Unicode form**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/info/invalid-no-ACE-encoded-domain-name-request.xml)
+
+    Regular ``<domain:info>`` request, in which the domain name is Unicode encoded.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/info/invalid-no-ACE-encoded-domain-name-response.xml)
+
+    The server process the request and as the top level domain name is known in the server side as its ACE-encoded form. It won't be able to find it, and therefore the response will be ``2005 (Parameter value syntax error; invalid zone)``
