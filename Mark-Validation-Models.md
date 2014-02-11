@@ -31,8 +31,15 @@ signed mark:  The mark information is digitally signed as described
    elements.
 ```
 
-### Mark Validation Model list
-* `code` - this element is supported and it should be used to provide `token` information
+### Models list
+* `code` - this model is supported and it should be used to provide `token` information.
 
-An example domain create request for Claims phase that requires token:
-* [Domain create request (with token)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
+An example domain create request for Claims phase that requires token:<br>
+[Domain create request (with token)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
+
+* `mark` - this model is not supported.
+* `code with mark` - this model is not supported.
+* `signed mark` - this model is supported and it should be used to provide Sunrise phase's SMD information.
+
+An example domain create request for Sunrise phase that requires SMD:<br>
+[Domain create request (with SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_request.xml)
