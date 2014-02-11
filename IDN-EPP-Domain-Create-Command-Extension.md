@@ -63,3 +63,32 @@ the provided <idn:uname>, the server MUST respond with an EPP error
 
 ### Invalid examples
 
+**Invalid: IDN domain name but no IDN extension included**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-domain-name-ace-encoded-no-idn-extension-request.xml)
+
+   Request is made for an IDN domain, but no IDN extension is included.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-domain-name-ace-encoded-no-idn-extension-response.xml)
+
+    After processing the request, and checking that the domain name is IDN, server will reject it with the error: ``2001 (Command syntax error; idn domain name without an idn extension data)``, as the IDN extension is nowhere to be found.
+
+**Invalid: U-Name and Domain name don't match**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-uname-domain-name-not-match-request.xml)
+
+    Domain create request for an IDN domain, but the uname is incorrect.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-uname-domain-name-not-match-response.xml)
+
+    After processing the request, the server will reject the request with the error: ``2005 (Parameter value syntax error; uname and domain:name don't match)``
+
+**Invalid: Trying to register an IDN domain belonging to a non IDN zone**
+
+* [Request]()
+
+   Request to create an IDN domain which belongs to a zone that doesn't allow IDN domains.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-domain-no-idn-zone-response.xml)
+
+    After processing the request, server will reject it with the error: ``2001 (Command syntax error; not an IDN zone)`` as the domain's zone doesn't allow IDNs.
