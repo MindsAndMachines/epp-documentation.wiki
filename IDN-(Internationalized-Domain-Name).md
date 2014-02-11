@@ -26,6 +26,8 @@ table identifier, and a the domain name in Unicode Normalization Form C
 (NFC [2]).
 ```
 
+Draft only cover domain query and transformation commands, but the document will also describe how the current server policy deals with IDN hosts.
+
 ### EPP Query Commands
 
 This extension does not add any elements to the EPP ``<check>``, ``<poll>`` or ``<transfer>`` commands or responses.
