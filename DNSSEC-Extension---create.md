@@ -193,13 +193,13 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 **``<domain:create>`` of a domain with with ``DS`` record with invalid ``keyTag``**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_keytag.xml)
 
-    We are trying to create a domain, 
+    We are trying to create a domain, but with an invalid ``keyTag`` value. ``keyTag`` is considered invalid if it's outside of range ``0`` to ``65535``.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_keytag_response.xml)
 
-    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+    Server is failing the command with result code **``2005``** (**``parameter value syntax error``**).
 
 
 **``<domain:create>`` of a domain with with ``DS`` record with invalid ``alg``**
