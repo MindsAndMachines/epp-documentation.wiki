@@ -14,18 +14,38 @@ been selected during a <login> command.
 
 ### Request Structure
 
-The request is no different from the normal ``<domain:info>`` request. Being the only difference that the domain name must be an IDN.
+The request is no different from the normal ``<domain:info>`` request. Being the only difference that the domain name must be an IDN in its ACE-encoded form (ASCII compatible encoding).
 
 ``<domain:name>xn--espaol-zwa.example.com</domain:name>``
 
 ### Response Structure
 
-When the info command has been processed successfully, and the domain name is an IDN, the server must include in the ``<extension>`` section of the EPP response an ``<idn:data>`` containing:
+When the info command has been processed successfully, and the domain name is an IDN in its ACE-encoded form (ASCII compatible encoding), the server must include in the ``<extension>`` section of the EPP response an ``<idn:data>`` containing:
 
 * ``<idn:table>`` containing the IDN table identifier.
 * ``<idn:uname>`` element containing the domain name in Unicode NFC form.
 
 ### Valid examples
 
-### Invalid examples
+**Domain name ACE-Encoded**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/info/idn-info-request.xml)
+
+    Regular ``<domain:info>`` request, in which the domain name is ACE-Encoded (ASCII compatible encoding).
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/info/idn-info-response.xml)
+ 
+    After successfully processing the request, the server detects that the domain name is an IDN because it checks the domain name starts with "xn--". And, as the server supports the IDN extension, it will include in the ``<response>`` the idn extension.
+
+    Inside the extension element, it will include an ``<idn:data>`` with IDN info.
+
+    ```
+    <extension>
+      <idn:data xmlns:idn='urn:ietf:params:xml:ns:idn-1.0'>
+        <idn:table>jp</idn:table>
+        <idn:uname>亨亨.魚</idn:uname>
+      </idn:data>
+    </extension>
+    ```
+
+### Invalid examples
