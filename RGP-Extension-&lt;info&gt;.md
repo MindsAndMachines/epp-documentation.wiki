@@ -116,9 +116,9 @@ pendingDelete: This status value is used to describe a domain that
    the pendingDelete status described in the EPP domain mapping [2].
 ```
 
-If domain was in `redemptionPeriod` but the period expired the domain will be marked as to-be-deleted and its status will be set to `pendingDelete`.
+If domain was in `redemptionPeriod`, but the period expired the domain will be marked as to-be-deleted and its status will be set to `pendingDelete`.
 
-An example responses:
+An example response:
 * [`pendingDelete` response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_pendingDelete_response.xml)
 
 ### See also
