@@ -19,11 +19,11 @@ A Launch Application MUST and a Launch Registration MAY be handled as
 ```
 
 Only the following cases of when Poll Messages are created are supported:
-* Domain Application is rejected (TODO: raised 
-* Domain Application is approved
+* Domain Application is rejected **(TODO: raised DE652 for this)**
+* Domain Application is approved **(TODO: raised DE652 for this)**
 
 ### Example
-
+**(TODO: raised DE652 for this)**
 
 ### See also
 * [[poll]]
