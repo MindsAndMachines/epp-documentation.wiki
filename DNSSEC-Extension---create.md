@@ -169,25 +169,27 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 **``<domain:create>`` of a domain with with ``DS`` record with invalid ``digest``**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_digest.xml)
 
-    We are trying to create a domain, 
+    We are trying to create a domain, but containing illegal ``digest`` value. By illegal, it means here:
 
-* [response]()
+    * not of the appropriate length for given hashing algorithm
+    * containing characters outside of hexadecimal digits.
 
-    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_digest_response.xml)
+
+    Server is failing the command with result code **``2105``** (**``parameter value syntax error``**), stating that given digest is invalid.
 
 
 **``<domain:create>`` of a domain with with ``DS`` record with invalid ``digestType``**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_digest_type.xml)
 
-    We are trying to create a domain, 
+    We are trying to create a domain, but passing an invalid value to ``digestType`` node.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_digest_type_response.xml)
 
-    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
-
+    Server is failing the command with result code **``2005``** (**``parameter value syntax error``**), stating that the value in ``digestType`` node is incorrect.
 
 **``<domain:create>`` of a domain with with ``DS`` record with invalid ``keyTag``**
 
@@ -256,7 +258,6 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 
 **``<domain:create>`` of a domain with with ``DS`` and ``DNSKEY`` records which are not matching each other**
-
 * [request]()
 
     We are trying to create a domain, 
