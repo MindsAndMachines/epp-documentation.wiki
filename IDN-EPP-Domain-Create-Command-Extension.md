@@ -92,3 +92,23 @@ the provided <idn:uname>, the server MUST respond with an EPP error
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-domain-no-idn-zone-response.xml)
 
     After processing the request, server will reject it with the error: ``2001 (Command syntax error; not an IDN zone)`` as the domain's zone doesn't allow IDNs.
+
+**Invalid: Domain name includes characters not allowed**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-codepoints-not-allowed-request.xml)
+
+    Request to register an IDN domain which includes Japanese characters, but the idn:table in the request and supported by the domain's zone is polish.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-codepoints-not-allowed-response.xml)
+
+    Server will respond with the error: ``2306 (Parameter value policy error; invalid domain name`` as the japanese characters are not allowed as IDN for that zone.
+
+**Invalid: IDN table not allowed**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-table-for-zone-not-exist-request.xml)
+
+    Trying to register a japanese IDN domain, but the zone only supports ``pl`` IDN table.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-table-for-zone-not-exist-response.xml)
+
+    Server will respond with the error: ``2306 (Parameter value policy error; selected idn:table doesn't exist)``
