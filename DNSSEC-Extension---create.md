@@ -248,13 +248,17 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 **``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``pubKey``**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_dnskey_pubkey.xml)
 
-    We are trying to create a domain, 
+    We are trying to create a domain, passing invalid ``pubKey`` for a ``DNSKEY`` record. Public Key is considered invalid if:
 
-* [response]()
+    * it doesn't hava a valid length 
+    * doesn't have a proper ``base64`` encoded value.
+    * is not being given at all.
 
-    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_dnskey_pubkey_response.xml)
+
+    Server is failing the command with result code **``2005``** (**``parameter value syntax error``**).
 
 
 **``<domain:create>`` of a domain with with ``DS`` and ``DNSKEY`` records which are not matching each other**
