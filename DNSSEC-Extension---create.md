@@ -215,13 +215,13 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 **``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``flags``**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_dnskey_flags.xml)
 
-    We are trying to create a domain, 
+    We are trying to create a domain with an assigned ``DNSKEY`` record, passing an invalid value in the ``flags`` field.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_dnskey_flags_response.xml)
 
-    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+    Server is failing the command with result code **``2005``** (**``parameter value syntax error``**).
 
 
 **``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``protocol``**
