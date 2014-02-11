@@ -32,17 +32,28 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.1.2)
 
 **Points of interest**:
 * we currently do not support ``<secDNS:maxSigLife>`` - in the case when this optional element will be used, server will respond with appriopriate error message.
+* there will never be a situation when domain will have only ``DNSKEY`` record assigned. Each time that one happens, server will implicitly generate ``DS`` record for this domain, from the supplied ``DNSKEY`` record.
 
 ### Examples of valid requests
 
-**deletion of domain which can be deleted**
+**``<domain:info>`` of a domain which has ``DS`` record assigned**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_info_ds_records.xml)
 
-    In this case we are sending ``<domain:info>`` request, without any extra extensions. We are assuming that the domain which we are checking, has ``DS`` records assigned.
+    In this case we are sending ``<domain:info>`` request, without any extra extensions. The domain which we are checking, has one ``DS`` record assigned.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_info_ds_records_response.xml)
 
     After successfully processing the command, server had responded with result code of ``1000``. In the case, the domain being asked for has a ``DS`` record assigned, so this record is being returned in the response.
+
+**``<domain:info>`` of a domain which has ``DS`` and ``DNSKEY`` record assigned**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/domain_info_ds_and_dnskey_records.xml)
+
+    In this case we are sending ``<domain:info>`` request, without any extra extensions. The domain which we are checking, has one ``DNSKEY`` record assigned, which generated ``DS`` record when it was being assigned.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/domain_info_ds_and_dnskey_records_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``. In the case, the domain being asked for has DNSSEC information assigned against it, so those details are being retuned in the response.
 
 
