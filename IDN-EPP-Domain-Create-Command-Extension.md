@@ -18,7 +18,11 @@ If the domain name is an IDN, the EPP command MUST contain an ``<extension>`` el
 * ``<idn:table>`` containing the IDN table identifier as provided by the server.
 * OPTIONAL ``<idn:uname>`` element that contains the domain name to be registered in Unicode NFC.
 
-Quoting the Draft:
+### Response Structure
+
+There are no elements added to the create response.
+
+However, quoting the Draft:
 
 ```
 The server MUST validate the name using the procedure described in
