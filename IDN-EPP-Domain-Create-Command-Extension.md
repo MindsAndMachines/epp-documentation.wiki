@@ -85,7 +85,7 @@ the provided <idn:uname>, the server MUST respond with an EPP error
 
 **Invalid: Trying to register an IDN domain belonging to a non IDN zone**
 
-* [Request]()
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/invalid-idn-domain-no-idn-zone-request.xml)
 
    Request to create an IDN domain which belongs to a zone that doesn't allow IDN domains.
 
