@@ -30,10 +30,10 @@ table identifier, and a the domain name in Unicode Normalization Form C
 
 This extension does not add any elements to the EPP ``<check>``, ``<poll>`` or ``<transfer>`` commands or responses.
 
-* [[EPP Info Command]]
+* [[IDN EPP Info Command Extension]]
 
 ### EPP Transform Commands
 
 This extension does not add any elements to the EPP ``<delete>``, ``<renew>``, ``<transfer>`` or ``<update>`` commands or responses.
 
-* [[EPP Create Command]]
+* [[IDN EPP Create Command Extension]]
