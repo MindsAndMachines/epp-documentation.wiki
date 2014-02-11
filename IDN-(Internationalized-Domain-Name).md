@@ -32,10 +32,10 @@ Draft only cover domain query and transformation commands, but the document will
 
 This extension does not add any elements to the EPP ``<check>``, ``<poll>`` or ``<transfer>`` commands or responses.
 
-* [[IDN EPP Info Command Extension]]
+* [[IDN EPP Domain Info Command Extension]]
 
 ### EPP Transform Commands
 
 This extension does not add any elements to the EPP ``<delete>``, ``<renew>``, ``<transfer>`` or ``<update>`` commands or responses.
 
-* [[IDN EPP Create Command Extension]]
+* [[IDN EPP Domain Create Command Extension]]
