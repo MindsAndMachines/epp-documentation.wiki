@@ -155,4 +155,114 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
     After successfully processing the command, server had responded with result code of ``1000``. No extra elements were included in the response, even though we had created a ``DS`` record and a ``DNSKEY`` record.
 
 
+### Examples of invalid requests
+
+**``<domain:create>`` of a domain with with ``maxSigLife`` attribute**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_using_max_sig_life.xml)
+
+    We are trying to create a domain, passing the ``DS`` record details along with the information about ``maxSigLife``.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_invalid_using_max_sig_life_response.xml)
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+**``<domain:create>`` of a domain with with ``DS`` record with invalid ``digest``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DS`` record with invalid ``digestType``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DS`` record with invalid ``keyTag``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DS`` record with invalid ``alg``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``flags``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``protocol``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``alg``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DNSKEY`` record with invalid ``pubKey``**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
+
+**``<domain:create>`` of a domain with with ``DS`` and ``DNSKEY`` records which are not matching each other**
+
+* [request]()
+
+    We are trying to create a domain, 
+
+* [response]()
+
+    Server is failing the command with result code **``2102``** (**``unimplemented option``**) as max sig life attribute is not supported.
+
 
