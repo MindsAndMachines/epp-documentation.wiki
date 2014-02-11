@@ -31,7 +31,7 @@ signed mark:  The mark information is digitally signed as described
    elements.
 ```
 
-### Mark Validation Model list
+### Models list
 * `code` - this model is supported and it should be used to provide `token` information.
 
 An example domain create request for Claims phase that requires token:<br>
