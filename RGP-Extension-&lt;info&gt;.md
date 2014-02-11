@@ -105,5 +105,21 @@ An example responses:
 * [`pendingRestore` response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/update/rgp_update_restore_response.xml)
 * [Restore successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
 
+### `pendingDelete` status
+
+From [RFC 3915, section 3.1](http://tools.ietf.org/search/rfc3915):
+
+```
+pendingDelete: This status value is used to describe a domain that
+   has entered the purge processing state after completing the
+   redemptionPeriod state.  A domain in this status MUST also be in
+   the pendingDelete status described in the EPP domain mapping [2].
+```
+
+If domain was in `redemptionPeriod` but the period expired the domain will be marked as to-be-deleted and its status will be set to `pendingDelete`.
+
+An example responses:
+* [`pendingDelete` response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/rgp/info/rgp_info_pendingDelete_response.xml)
+
 ### See also
 * [[Domain info command|domain:info]]
