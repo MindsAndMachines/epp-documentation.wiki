@@ -115,5 +115,20 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
     After successfully processing the command, server had responded with result code of ``1000``. No extra elements were included in the response.
 
+**``<domain:create>`` of a domain using ``DNSKEY`` record**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_dnskey_record.xml)
+
+    In this case we are sending ``<domain:create>`` request, in which we are registering a domain, along with creation of ``DNSKEY`` record and a ``DS`` record which will be derived from the ``DNSKEY`` one. ``DNSKEY`` record has the following details.
+
+    * ``flags``: ``257``
+    * ``protocol``: ``3``
+    * ``alg``: ``1``
+    * ``pubKey``: ``AQPJ////4Q==``
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_dnskey_record_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``. No extra elements were included in the response, even though we had implicitly created a ``DS`` record from passed ``DNSKEY``
+
 
 
