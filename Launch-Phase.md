@@ -1,2 +1,2 @@
 * [[Status Values]]
-* [[Poll Messaging]]
+* [Poll Messaging](Launch Extension Poll Messaging)
