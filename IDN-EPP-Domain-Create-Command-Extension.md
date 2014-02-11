@@ -36,3 +36,30 @@ In the specific case that the <domain:name> provided did not map to
 the provided <idn:uname>, the server MUST respond with an EPP error
 2005.
 ```
+
+### Valid examples
+
+**Domain create IDN request**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/create-idn-request.xml)
+
+    Request sent for an IDN domain, in which we include the ACE-encoded form in the ``<domain:name>`` element and the Unicode NFC form inside the ``<idn:data>``. The ``<idn:table>`` is jp (Japanese).
+
+    Domain name: ``<domain:name>xn--wgv71a.xn--wm6a</domain:name>``
+
+    IDN Data:
+    ```
+    <extension>
+      <idn:data xmlns:idn='urn:ietf:params:xml:ns:idn-1.0'>
+        <idn:table>jp</idn:table>
+        <idn:uname>日本.魚</idn:uname>
+      </idn:data>
+    </extension>
+    ```
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/idn/create/create-idn-response.xml)
+
+    After successfully processing the request, the server responds with a ``1000 (Command completed successfully)`` and it will include in the ``<resData>`` the ACE-encoded form of the domain.
+
+### Invalid examples
+
