@@ -7,7 +7,28 @@ All EPP command examples referenced from this wiki page are available to be brow
 Quoting the previously mentioned Draft:
 
 ```
-This extension does not add any elements to the EPP <info> command,
-but does include elements in the response, when the extension has
-been selected during a <login> command.
+This extension defines additional elements for the EPP <create>
+command.
+```
+
+### Request Structure
+
+If the domain name is an IDN, the EPP command MUST contain an ``<extension>`` element, which MUST contain a child ``<idn:data>`` containing:
+
+* ``<idn:table>`` containing the IDN table identifier as provided by the server.
+* OPTIONAL ``<idn:uname>`` element that contains the domain name to be registered in Unicode NFC.
+
+Quoting the Draft:
+
+```
+The server MUST validate the name using the procedure described in
+section 4.2 of [RFC5891].
+
+If the validation of the IDN name failed because it contained a code
+point not available in the specified IDN table, the server MUST
+return an EPP error 2306.
+
+In the specific case that the <domain:name> provided did not map to
+the provided <idn:uname>, the server MUST respond with an EPP error
+2005.
 ```
