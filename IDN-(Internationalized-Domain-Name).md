@@ -26,7 +26,9 @@ table identifier, and a the domain name in Unicode Normalization Form C
 (NFC [2]).
 ```
 
-Draft only cover domain query and transformation commands, but the document will also describe how the current server policy deals with IDN hosts.
+Draft only cover domain query and transformation commands
+
+Regarding Host Internationalized Names, It must always be use the ACE-encoded form. The Unicode NFC form won't be accepted.
 
 ### EPP Query Commands
 
