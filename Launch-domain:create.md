@@ -16,4 +16,4 @@ Invalid request example (no extension):
   * when a name is in standalone claims period
 
 ### Error responses
-* (No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/no_matching_period_phase_response.xml)
+* [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/no_matching_period_phase_response.xml)
