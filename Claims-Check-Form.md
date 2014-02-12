@@ -28,3 +28,18 @@ identifier of the Trademark Claims Notice MUST be passed in the
 <launch:noticeID> element of the extension to the Create Command
 (Section 3.3).
 ```
+
+### Request Structure
+
+The ``<domain:name>`` elements in the EPP ``<check>`` command of EPP domain name mapping define the domain names to check for matching trademarks. The ``<launch:check>`` element which identifies the launch namespace, include a type attribute which MUST be "claims" and contains the following child elements:
+
+* ``<launch:phase>`` The launch phase that SHOULD be "claims" 
+
+### Response Structure
+
+The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element that identifies the launch namespace and contains:
+
+* ``<launch:phase>`` The launch phase that SHOULD be "claims".
+* 1..n ``<launch:cd>`` elements containing:
+    * ``<launch:name>`` containing the fully qualified name of the queried domain name. It also includes an "exists" attribute whose value indicates if a matching trademark exists for the domain name. Being "1" if it exists or "0" if it doesn't.
+    * OPTIONAL ``<launch:claimKey>`` containing the claim key that MAY be passed to a third-party trademark validator such as the Trademark Clearinghouse (TMCH) for querying the information needed to generate a Trademark Claims Notice. It MAY include a ``validatorID`` attribute which will contain the Validator Identifier whose value indicates which Trademark Validator to query for the Claims Notice information, being the default if the attribute is not present the ICANN TMCH.
