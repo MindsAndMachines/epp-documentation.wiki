@@ -1,6 +1,6 @@
 ### Overview
 
-Extension must be used in the following cases:
+Launch Extension must be used in the following cases:
 
 * when a zone has more than one simultaneously running phase (to distinguish in which phase we want to register a domain)
 * token is required
