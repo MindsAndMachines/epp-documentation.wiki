@@ -8,7 +8,6 @@ Launch Extension must be used in the following cases:
   * when a phase is configured to require tokens for all names
 
 Invalid request example (no extension):
-[Response to invalid request (no extension)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_no_token_failed_response.xml)
 
 * SMD is required
 * claims ID is required
@@ -16,4 +15,5 @@ Invalid request example (no extension):
   * when a name is in standalone claims period
 
 ### Error responses
+* [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_no_token_failed_response.xml)
 * [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/no_matching_period_phase_response.xml)
