@@ -34,7 +34,7 @@ signed mark:  The mark information is digitally signed as described
 ### Models list
 * `code` - this model is supported and it should be used to provide `token` information.
 
-An example domain create request for Claims phase that requires token:<br>
+  * An example domain create request for Claims phase that requires token:<br>
 [Domain create request (with token)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
 
 * `mark` - this model is not supported.
@@ -43,7 +43,9 @@ An example domain create request for Claims phase that requires token:<br>
 SMD information can be submitted using both methods - by using plain `<smd:signedMark>` or Base64-encoded `<smd:encodedSignedMark>`.
 
   * `<smd:signedMark>` example of domain create request for Sunrise phase that requires SMD:<br>
-[Domain create request (with plain SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_request.xml)
+[Domain create request (with plain SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_request.xml)<br>
+[Domain create with SMD successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_successful_response.xml)
 
   * `<smd:encodedSignedMark>` example of domain create request for Sunrise phase that requires SMD:<br>
-[Domain create request (with Base64-encoded SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)
+[Domain create request (with Base64-encoded SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)<br>
+[Domain create with SMD successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_successful_response.xml)
