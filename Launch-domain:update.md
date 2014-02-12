@@ -31,3 +31,6 @@ The ``<launch:update>`` element contains the following child elements:
 ### Response Structure
 
 This extension doesn't define any new elements, so the response will follow the format and structure specified in [[domain:update]].
+
+### Valid Examples
+
