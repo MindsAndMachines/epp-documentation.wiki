@@ -3,6 +3,8 @@
 Launch Extension must be used in the following cases:
 
 * when current period's default phase for a zone is not an OPEN phase
+[Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_phase_request.xml)
+
 * token is required
   * when a name is on Special Name List and that list requires tokens
   * when a phase is configured to require tokens for all names
