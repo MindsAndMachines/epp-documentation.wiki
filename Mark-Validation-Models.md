@@ -39,7 +39,10 @@ An example domain create request for Claims phase that requires token:<br>
 
 * `mark` - this model is not supported.
 * `code with mark` - this model is not supported.
-* `signed mark` - this model is supported and it should be used to provide Sunrise phase's SMD information.
+* `signed mark` - this model is supported and it should be used to provide Sunrise phase's SMD information. SMD information can be submitted using both methods - by using plain `<smd:signedMark>` or Base64-encoded `<smd:encodedSignedMark>`.
 
-An example domain create request for Sunrise phase that requires SMD:<br>
+  * `<smd:signedMark>` example of domain create request for Sunrise phase that requires SMD:<br>
 [Domain create request (with SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_request.xml)
+
+  * `<smd:encodedSignedMark>` example of domain create request for Sunrise phase that requires SMD:<br>
+[Domain create request (with SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)
