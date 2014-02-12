@@ -17,3 +17,7 @@ result code of 2307 if it receives a check form that is not
 supported.
 ```
 
+### Check forms
+
+* [[Claims Check Form]]
+* [[Availability Check Form]]
