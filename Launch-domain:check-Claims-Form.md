@@ -58,9 +58,9 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
 
     So according to the Response structure we will have 2 ``<launch:cd>`` elements, one per each domain check request:
 
-        * For ``testvalidate.claims`` we will have two elements:
-            * ``<launch:name>`` with ``exists`` attribute equal to 1
-            * ``<launch:claimKey>`` which will contain the claimKey.
+    * For ``testvalidate.claims`` we will have two elements:
+        * ``<launch:name>`` with ``exists`` attribute equal to 1
+        * ``<launch:claimKey>`` which will contain the claimKey.
+    * For ``nonexist.claims we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
 
-        * For ``nonexist.claims we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
 ### Invalid examples
