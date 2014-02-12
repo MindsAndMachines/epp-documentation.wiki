@@ -61,6 +61,6 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
     * For ``testvalidate.claims`` we will have two elements:
         * ``<launch:name>`` with ``exists`` attribute equal to 1
         * ``<launch:claimKey>`` which will contain the claimKey.
-    * For ``nonexist.claims we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
+    * For ``nonexist.claims`` we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
 
 ### Invalid examples
