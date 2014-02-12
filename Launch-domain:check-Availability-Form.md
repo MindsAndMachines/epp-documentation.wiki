@@ -33,4 +33,24 @@ See [[domain:check]] for more info.
 
 ### Valid examples
 
+**Two domain name check requests**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/availability-one-exists-other-dont-request.xml)
+
+    Query trying to get the availability info of two different domains. It adds the launch check extension with only one element ``<launch:phase>`` claims.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/availability-one-exists-other-dont-response.xml)
+
+    After successfully processing the request, server will check for both domain names for the period phase specified. And following the ``<domain:check>`` response structure will have 2 ``<domain:cd>`` entries one for each domain name availability request.
+
+### Invalid examples
+
+**``<launch:phase>`` element missing**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/invalid-availability-phase-missing-request.xml)
+
+    Domain Check with Launch extension in availability form type with no ``<launch:phase>`` element.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/invalid-availability-phase-missing-response.xml)
+
+    Server will respond with an error: ``2001 (Command syntax error; phase node contains invalid value)``
