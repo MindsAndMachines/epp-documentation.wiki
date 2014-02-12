@@ -43,3 +43,7 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
 * 1..n ``<launch:cd>`` elements containing:
     * ``<launch:name>`` containing the fully qualified name of the queried domain name. It also includes an "exists" attribute whose value indicates if a matching trademark exists for the domain name. Being "1" if it exists or "0" if it doesn't.
     * OPTIONAL ``<launch:claimKey>`` containing the claim key that MAY be passed to a third-party trademark validator such as the Trademark Clearinghouse (TMCH) for querying the information needed to generate a Trademark Claims Notice. It MAY include a ``validatorID`` attribute which will contain the Validator Identifier whose value indicates which Trademark Validator to query for the Claims Notice information, being the default if the attribute is not present the ICANN TMCH.
+
+### Valid examples
+
+### Invalid examples
