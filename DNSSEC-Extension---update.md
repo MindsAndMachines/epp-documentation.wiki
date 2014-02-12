@@ -88,75 +88,71 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 
 **``<domain:update>`` with removal of ``all`` records**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_rem_all.xml)
 
-    In this case we are sending ``<domain:update>`` request,
+    In this case we are sending ``<domain:update>`` request, asking to remove all ``DS`` and ``DNSKEY records associated with given domain.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_rem_all_response.xml)
 
-    After successfully processing the command,
+    After successfully processing the command, server is responding with result code ``1000``.
 
 **``<domain:update>`` with removal of a ``DS`` record**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_rem_ds.xm)
 
-    In this case we are sending ``<domain:update>`` request,
+    In this case we are sending ``<domain:update>`` request, asking to remove a specific ``DS`` record.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_rem_ds_response.xm)
 
-    After successfully processing the command,
+    After successfully processing the command, server is responding with result code ``1000``.
+
+    **Pleae note**: even if this record is not assigned to that domain, server will still respond with result code of ``1000``, unless a ``DS`` record with invalid format was passed.
 
 **``<domain:update>`` with removal of ``DNSKEY`` record**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_rem_dnskey.xml)
 
-    In this case we are sending ``<domain:update>`` request,
+    In this case we are sending ``<domain:update>`` request, asking to remove ``DNSKEY`` record with specific details.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_rem_dnskey_response.xml)
 
-    After successfully processing the command,
+    After successfully processing the command, server will respond with result code ``1000``.
+
+    **Pleae note**:
+
+    * even if this record is not assigned to that domain, server will still respond with result code of ``1000`` (no action was taken though), unless a ``DNSKEY`` record with invalid format was passed.
+    * removal of ``DNSKEY`` record leads to removal of all ``DS`` records which were created from that ``DNSKEY`` record.
 
 **``<domain:update>`` with addition of ``DS`` record**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_add_ds.xml)
 
-    In this case we are sending ``<domain:update>`` request,
+    In this case we are sending ``<domain:update>`` request, which will add new DS record to specified domain
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_add_ds_response.xml)
 
-    After successfully processing the command,
+    After successfully processing the command, server will respond with result code ``1000``. Adding the same record twice has no effect and second addition is just ignored.
 
 **``<domain:update>`` with addition of ``DNSKEY`` record**
 
-* [request]()
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_add_dnskey.xml)
 
-    In this case we are sending ``<domain:update>`` request,
+    In this case we are sending ``<domain:update>`` request, and planning to add ``DNSKEY`` record to a domain.
 
-* [response]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_add_dnskey_response.xml)
 
-    After successfully processing the command,
+    After successfully processing the command, server will respond with result code ``1000``. Though this is not visible in the respone, two ``DS`` records were created: one hashes with ``SHA1`` and one hashed with ``SHA256``.
 
+**``<domain:update>`` with both addition and removal of ``DNSKEY`` records**
 
-### Examples of invalid requests:
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_add_rem_dnskey.xml)
 
-**``<domain:update>`` with addition of invalid ``DS`` record**
+    In this case we are sending ``<domain:update>`` request, trying to both remove one ``DNSKEY`` record and add one.
 
-* [request]()
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_update_add_rem_dnskey_response.xml)
 
-    In this case we are sending ``<domain:update>`` request,
+    After successfully processing the command, server will respond with result code ``1000``. Though this is not visible in the respone:
 
-* [response]()
-
-    After successfully processing the command,
-
-**``<domain:update>`` with removal of non-existing ``DS`` record**
-
-* [request]()
-
-    In this case we are sending ``<domain:update>`` request,
-
-* [response]()
-
-    After successfully processing the command,
-
+    * all ``DS`` records were also removed for the deleted ``DNSKEY`` records
+    * two ``DS`` records were created for new ``DNSKEY`` record: one hashes with ``SHA1`` and one hashed with ``SHA256``.
 
