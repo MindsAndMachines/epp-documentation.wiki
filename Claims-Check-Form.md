@@ -20,7 +20,7 @@ Instead of returning whether the domain name is available, the Claims
 Check Command will return whether or not at least one matching
 trademark exists for the domain name.  If there is at least one
 matching trademark that exists for the domain name, a <launch:claimKey>
- element is returned.  The client MAY then use the value of
+element is returned.  The client MAY then use the value of
 the <launch:claimKey> element to obtain information needed to
 generate the Trademark Claims Notice from Trademark Validator based
 on the Validator Identifier (Section 2.2).  The unique notice
