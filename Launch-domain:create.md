@@ -69,3 +69,4 @@ The General Create Form of the extension to the EPP domain name
 * [Name wasn't released response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/name_wasnt_released_response.xml)
 * ['Registration' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_domain_create_type_registration_expected_response.xml)
 * ['Application' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_domain_create_type_application_expected_response.xml)
+* [No valid SMD found response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_failed_response.xml)
