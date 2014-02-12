@@ -48,11 +48,11 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
 
 **Two domain name check requests**
 
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/one-exists-other-dont-request.xml)
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/claims-one-exists-other-dont-request.xml)
 
     Query trying to get the trademark info of two different domains. It adds the launch check extension with only one element ``<launch:phase>`` claims.
 
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/one-exists-other-dont-response.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/claims-one-exists-other-dont-response.xml)
 
     After successfully processing the request, server will check for both domain names if there is any trademark info for any of those names known to it. It turns out that we do have trademark info for ``testvalidate.claims`` but we don't have it for ``nonexist.claims``.
 
@@ -62,5 +62,3 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
         * ``<launch:name>`` with ``exists`` attribute equal to 1
         * ``<launch:claimKey>`` which will contain the claimKey.
     * For ``nonexist.claims`` we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
-
-### Invalid examples
