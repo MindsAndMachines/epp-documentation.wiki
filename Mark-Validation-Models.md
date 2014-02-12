@@ -32,7 +32,7 @@ signed mark:  The mark information is digitally signed as described
 ```
 
 ### Models list
-* `code` - this model is supported and it should be used to provide `token` information.
+* `code` - this model is supported and it should be used to provide token information.
 
   * An example domain create request for Claims phase that requires token:<br>
 [Domain create request (with token)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
@@ -44,8 +44,12 @@ SMD information can be submitted using both methods - by using plain `<smd:signe
 
   * `<smd:signedMark>` example of domain create request for Sunrise phase that requires SMD:<br>
 [Domain create request (with plain SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_request.xml)<br>
-[Domain create with SMD successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_successful_response.xml)
+[Domain create with SMD successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_successful_response.xml)<br>
+[Domain create with SMD failed response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_failedd_response.xml)
 
   * `<smd:encodedSignedMark>` example of domain create request for Sunrise phase that requires SMD:<br>
-[Domain create request (with Base64-encoded SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)<br>
-[Domain create with SMD successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_successful_response.xml)
+[Domain create request (with Base64-encoded SMD)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)
+
+ * `<smd:signedMark>` and `<smd:encodedSignedMark>` example responses:
+[Domain create with SMD successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_successful_response.xml)<br>
+[Domain create with SMD failed response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_failedd_response.xml)
