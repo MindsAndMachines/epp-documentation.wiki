@@ -46,4 +46,21 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
 
 ### Valid examples
 
+**Two domain name check requests**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/one-exists-other-dont-request.xml)
+
+    Query trying to get the trademark info of two different domains. It adds the launch check extension with only one element ``<launch:phase>`` claims.
+
+* [Response]()
+
+    After successfully processing the request, server will check for both domain names if there is any trademark info for any of those names known to it. It turns out that we do have trademark info for ``testvalidate.claims`` but we don't have it for ``nonexist.claims``.
+
+    So according to the Response structure we will have 2 ``<launch:cd>`` elements, one per each domain check request:
+
+        * For ``testvalidate.claims`` we will have two elements:
+            * ``<launch:name>`` with ``exists`` attribute equal to 1
+            * ``<launch:claimKey>`` which will contain the claimKey.
+
+        * For ``nonexist.claims we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
 ### Invalid examples
