@@ -19,5 +19,5 @@ supported.
 
 ### Check forms
 
-* [[Claims Check Form]]
-* [[Availability Check Form]]
+* [[Launch domain:check Claims Form]]
+* [[Launch domain:check Availability Form]]
