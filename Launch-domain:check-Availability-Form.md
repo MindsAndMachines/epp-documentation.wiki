@@ -31,4 +31,6 @@ The response structure won't differ from the normal ``<domain:check>`` response.
 
 See [[domain:check]] for more info.
 
+### Valid examples
+
 
