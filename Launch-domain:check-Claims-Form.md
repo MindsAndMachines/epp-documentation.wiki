@@ -1,6 +1,6 @@
 Claims Check Form for ``<check>`` command extension has been implemented based on [[draft-tan-epp-launchphase-12, Section 3.1.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12#section-3.1.1)]
 
-All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/extensions/launch/check/claims).
+All EPP command examples referenced from this wiki page are available to be browsed [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/extensions/launch/check/).
 
 === 
 
@@ -52,7 +52,7 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
 
     Query trying to get the trademark info of two different domains. It adds the launch check extension with only one element ``<launch:phase>`` claims.
 
-* [Response]()
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/one-exists-other-dont-response.xml)
 
     After successfully processing the request, server will check for both domain names if there is any trademark info for any of those names known to it. It turns out that we do have trademark info for ``testvalidate.claims`` but we don't have it for ``nonexist.claims``.
 
