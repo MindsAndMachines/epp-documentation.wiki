@@ -81,8 +81,82 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
 ```
 
 **Points of interest**:
-* we currently do not support ``<secDNS:maxSigLife>`` - in the case when this optional element will be used, server will respond with result code **``2102``** (error, unimplemented option``**
-* we currently do not support ``urgent`` attribute - in the case when this optional attribute will be used, server will respond with result code **``2102``** (error, unimplemented option``**
-* there will never be a situation when domain will have only ``DNSKEY`` record assigned. Each time that one happens, server will implicitly generate ``DS`` record for this domain, from the supplied ``DNSKEY`` record.
+* we currently do not support ``<secDNS:maxSigLife>`` - in the case when this optional element will be used, server will respond with result code **``2102``** (**``error, unimplemented option``**
+* we currently do not support ``urgent`` attribute - in the case when this optional attribute will be used, server will respond with result code **``2102``** (**``error, unimplemented option``**
+
+### Examples of valid requests
+
+**``<domain:update>`` with removal of ``all`` records**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
+
+**``<domain:update>`` with removal of a ``DS`` record**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
+
+**``<domain:update>`` with removal of ``DNSKEY`` record**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
+
+**``<domain:update>`` with addition of ``DS`` record**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
+
+**``<domain:update>`` with addition of ``DNSKEY`` record**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
+
+
+### Examples of invalid requests:
+
+**``<domain:update>`` with addition of invalid ``DS`` record**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
+
+**``<domain:update>`` with removal of non-existing ``DS`` record**
+
+* [request]()
+
+    In this case we are sending ``<domain:update>`` request,
+
+* [response]()
+
+    After successfully processing the command,
 
 
