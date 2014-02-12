@@ -1,4 +1,4 @@
-Launch ``<domain:check>`` extension has been implemented based on [[draft-tan-epp-launchphase-12](http://tools.ietf.org/html/draft-tan-epp-launchphase-12), Section 3.1]
+Launch ``<domain:check>`` extension has been implemented based on [[draft-tan-epp-launchphase-12, Section 3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12#section-3.1)]
 
 === 
 
