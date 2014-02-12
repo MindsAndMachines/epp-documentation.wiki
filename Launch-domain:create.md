@@ -7,7 +7,7 @@ Launch Extension must be used in the following cases:
   * when a name is on Special Name List and that list requires tokens
   * when a phase is configured to require tokens for all names
 
-Invalid request example (no extension):
+[Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
 
 * SMD is required
 * claims ID is required
