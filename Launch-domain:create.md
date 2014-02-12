@@ -10,7 +10,9 @@ Launch Extension must be used in the following cases:
   * when a phase is configured to require tokens for all names<br>
 [Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
 
-* SMD is required
+* SMD is required<br>
+[Example domain create (with SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)
+
 * claims ID is required
   * when a zone is in zone-wide claims period
   * when a name is in standalone claims period
