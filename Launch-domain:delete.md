@@ -34,4 +34,66 @@ The ``<launch:delete>`` element contains the following child elements:
 
 This extension doesn't define any new elements, so the response will follow the format and structure specified in [[domain:delete]].
 
-### Valid examples
+### Valid Examples
+
+**Delete application**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/launch-delete-application-request.xml)
+
+    Request to delete ``epptest.claims`` application. As it is an application, we have to include the launch extension, in which we put ``<launch:delete>`` command, with phase ``claims`` and ``applicationId`` 1.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/launch-delete-application-response.xml)
+
+    After successfully processing the request. Server will respond satisfactory, indicating result code ``1000``. Application will be marked as Cancelled.
+
+**Unknown application id**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/unknown-application-id-request.xml)
+
+    Request to delete an application which doesn't exist.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/unknown-application-id-response.xml)
+
+    As server won't be able to find the application by the id provided, it will reply with an error: ``2005 (Parameter value syntax error; invalid application id)``
+
+**Phase doesn't exist**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/launch-phase-doesnt-exist-in-zone-request.xml)
+
+    Delete request for an application and a phase that doesn't exists.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/launch-phase-doesnt-exist-in-zone-response.xml)
+
+    As the launch phase indicated doesn't exist, it will respond with an error: ``2306 (Parameter value policy error; launch phase does not exist in given zone)``
+
+**Domain name doesn't match application retrieved by id**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/incorrect-domain-name-doesnt-match-application-request.xml)
+
+    Delete request for an application, which it's name doesn't match the domain name stated on the request.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/incorrect-domain-name-doesnt-match-application-response.xml)
+
+    Server will check if the application's name retrieved by the id matches the domain name stated on the request. As they don't match, server will respond with an error: ``2303 (Object does not exist; application with this ID exists, but not with that name)``.
+
+### Invalid Examples
+
+**Invalid: Period phase missing**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/period-phase-missing-request.xml)
+
+    Update request with the ``<launch:phase>`` omitted.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/period-phase-missing-response.xml)
+
+    Server won't be able to retrieve the application, as multiple phase may coexist within the same period, therefore he will respond with an error: ``2001 (Command syntax error; phase node contains invalid value)``.
+
+**Invalid: Incorrect application id format**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/invalid-application-id-request.xml)
+
+    The application id must be a number between 0 to 9,223,372,036,854,775,807, any value stated that won't fit that range, will be considered invalid. The application id in this request is "invalid".
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/invalid-application-id-response.xml)
+
+    Server will reject the request with an error: ``2005 (Parameter value syntax error; invalid application id)``.
