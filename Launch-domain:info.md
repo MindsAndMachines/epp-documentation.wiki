@@ -96,7 +96,7 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
 
 ### Examples of valid requests
 
-**``<domain:info>`` with Launch extension asking for sunrise application with included ``<mark:mark>``**
+**``<domain:info>`` with Launch extension asking for ``sunrise`` application, including ``<mark:mark>``**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_application_with_mark.xml)
 
@@ -105,5 +105,17 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_application_with_mark_response.xml)
 
     After successfully processing the command, server had responded with result code of ``1000``. Both standard details about from the ``<domain:info>`` response and details from the extension are being returned. As this application had an associated ``SMD``, ``<mark:mark>`` element was also returned in the response.
+
+
+**``<domain:info>`` with Launch extension asking for claims application**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_claims_without_mark.xml)
+
+    In this case we are sending ``<domain:info>`` request, in which we are asking for details of a launch application with id ``2``, for ``claims`` phase, for a name ``testvalidate.claims``.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_claims_without_mark_response.xml)
+
+    After successfully processing the command, server had responded with result code of ``1000``. Both standard details about from the ``<domain:info>`` response and details from the extension are being returned. ``includeMark`` flag was set to false, so no information about associated ``<mark:mark>`` elements were returned.
+
 
 
