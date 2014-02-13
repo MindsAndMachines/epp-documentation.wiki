@@ -59,6 +59,8 @@ Sunrise Create Form
 
 ### Claims Create Form
 
+From [RFC 3915, section 3.3.2](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
+
 ```
 Claims Create Form
 
@@ -87,6 +89,21 @@ The General Create Form of the extension to the EPP domain name
 ```
 [Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_phase_request.xml)
 
+### Mixed Create Form
+
+From [RFC 3915, section 3.3.4](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
+
+```
+Mixed Create Form
+
+   The Mixed Create Form supports a mix of the create forms, where for
+   example the Sunrise Create Form (Section 3.3.1) and the Claims Create
+   Form (Section 3.3.2) MAY be supported in a single command by
+   including both the verified trademark information and the information
+   related to the registrant's acceptance of the Claims Notice.  The
+   server MAY support the Mixed Create Form.  The "custom" launch phase
+   SHOULD be used when using the Mixed Create Form.
+```
 ### Example error responses
 * [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/no_matching_period_phase_response.xml)
 * [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_no_token_failed_response.xml)
