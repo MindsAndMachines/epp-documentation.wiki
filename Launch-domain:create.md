@@ -104,6 +104,10 @@ Mixed Create Form
    server MAY support the Mixed Create Form.  The "custom" launch phase
    SHOULD be used when using the Mixed Create Form.
 ```
+
+[Example mixed form request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_mixed_form_request.xml)<br>
+[Example mixed form successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_mixed_form_response.xml)
+
 ### Example error responses
 * [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/no_matching_period_phase_response.xml)
 * [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_no_token_failed_response.xml)
