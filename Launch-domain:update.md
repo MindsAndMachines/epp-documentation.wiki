@@ -66,4 +66,12 @@ After successfully processing the request. Server will respond satisfactory, ind
 
 **Invalid: Period phase missing**
 
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/period-phase-missing-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/period-phase-missing-response.xml)
+
 **Invalid: Incorrect application id format**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/invalid-application-id-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/invalid-application-id-response.xml)
