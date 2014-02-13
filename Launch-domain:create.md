@@ -1,8 +1,53 @@
 ### Overview
 
+From [RFC 3915, section 3.3](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
+```
+EPP <create> Command
+
+   There are four forms of the extension to the EPP <create> command
+   that include the Sunrise Create Form (Section 3.3.1), the Claims
+   Create Form (Section 3.3.2), the General Create Form (Section 3.3.3),
+   and the Mixed Create Form (Section 3.3.4).  The form is dependent on
+   the supported launch phases (Section 2.3) as defined below.
+
+   sunrise  The EPP <create> command with the "sunrise" launch phase is
+      used to submit a registration with trademark information that can
+      be verified by the server with the <domain:name> value.  The
+      Sunrise Create Form (Section 3.3.1) is used for the "sunrise"
+      launch phase.
+   landrush  The EPP <create> command with the "landrush" launch phase
+      MAY use the General Create Form (Section 3.3.3) to explicitly
+      specify the phase and optionally define the expected type of
+      object to create.
+   claims  The EPP <create> command with the "claims" launch phase is
+      used to pass the information associated with the presentation and
+      acceptance of the Claims Notice.  The Claims Create Form
+      (Section 3.3.2) is used and the General Create Form
+      (Section 3.3.3) MAY be used for the "claims" launch phase.
+   open  The EPP <create> command with the "open" launch phase is
+      undefined but the form supported is up to server policy.
+   custom  The EPP <create> command with the "custom" launch phase is
+      undefined but the form supported is up to server policy.
+```
+
+### Launch Extension requirement use cases
+
 Launch Extension must be used in the following cases:
 
 * when current period's default phase for a zone is not an `open` phase<br>
+
+From [RFC 3915, section 3.3.3](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
+
+```
+General Create Form
+
+The General Create Form of the extension to the EPP domain name
+   mapping [RFC5731] includes the launch phase and optionally the object
+   type to create.  The OPTIONAL "type" attribute defines the expected
+   type of object ("application" or "registration") to create.  The
+   server SHOULD validate the "type" attribute, when passed, against the
+   type of object that will be created.
+```
 [Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_phase_request.xml)
 
 * token is required
@@ -10,7 +55,7 @@ Launch Extension must be used in the following cases:
   * when a phase is configured to require tokens for all names<br>
 [Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
 
-* SMD is required<br>
+* SMD is required (Sunrise phase)<br>
 [Example domain create (with SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)
 
 * claims ID is required
@@ -22,3 +67,6 @@ Launch Extension must be used in the following cases:
 * [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_no_token_failed_response.xml)
 * [Invalid token submitted response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_token_response.xml)
 * [Name wasn't released response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/name_wasnt_released_response.xml)
+* ['Registration' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_domain_create_type_registration_expected_response.xml)
+* ['Application' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_domain_create_type_application_expected_response.xml)
+* [No valid SMD found response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_failed_response.xml)

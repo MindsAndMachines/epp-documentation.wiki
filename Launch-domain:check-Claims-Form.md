@@ -62,3 +62,15 @@ The EPP ``<response>`` MUST contain an ``<extension><launch:chkData>`` element t
         * ``<launch:name>`` with ``exists`` attribute equal to 1
         * ``<launch:claimKey>`` which will contain the claimKey.
     * For ``nonexist.claims`` we will only have ``<launch:name>`` element with ``exists`` attribute equal to 0
+
+### Invalid examples
+
+**``<launch:phase>`` element missing**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/invalid-claims-phase-missing-request.xml)
+
+    Domain Check with Launch extension in claims form type with no ``<launch:phase>`` element.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/check/invalid-claims-phase-missing-response.xml)
+
+    Server will respond with an error: ``2001 (Command syntax error; phase node contains invalid value)``
