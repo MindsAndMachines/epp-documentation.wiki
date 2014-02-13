@@ -66,6 +66,8 @@ Claims Create Form
    phase.
 ```
 
+[Example domain create (with Claims notice details)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_claims_details_request.xml)
+
 ### General Create Form
 
 From [RFC 3915, section 3.3.3](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
