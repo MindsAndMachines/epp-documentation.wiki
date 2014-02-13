@@ -57,7 +57,7 @@ The General Create Form of the extension to the EPP domain name
 
 * SMD is required (Sunrise phase)<br>
 
-From [RFC 3915, section 3.3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
+From [RFC 3915, section 3.3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12), (also see [[Mark Validation Models]]):
 
 ```
 Sunrise Create Form
