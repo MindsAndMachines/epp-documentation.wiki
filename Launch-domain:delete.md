@@ -21,6 +21,8 @@ submitting an EPP <delete> command along with a <launch:delete>
 element to indicate the application object to be deleted.
 ```
 
+**NOTE**: Following current server policy, Application object won't be actually deleted when receiving a launch:delete request, however it will be marked as cancelled.
+
 ### Request Structure
 
 The ``<launch:delete>`` element contains the following child elements:
