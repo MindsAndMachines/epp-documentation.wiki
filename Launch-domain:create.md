@@ -48,25 +48,39 @@ The General Create Form of the extension to the EPP domain name
    server SHOULD validate the "type" attribute, when passed, against the
    type of object that will be created.
 ```
-[Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_phase_request.xml)
+[Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_phase_request.xml)
 
-* token is required
+* token is required (see [[Mark Validation Models]])
   * when a name is on Special Name List and that list requires tokens
   * when a phase is configured to require tokens for all names<br>
-[Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_codeMark_request.xml)
+[Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_request.xml)
 
 * SMD is required (Sunrise phase)<br>
-[Example domain create (with SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_encoded_smd_request.xml)
 
-* claims ID is required
-  * when a zone is in zone-wide claims period
-  * when a name is in standalone claims period
+From [RFC 3915, section 3.3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12), (also see [[Mark Validation Models]]):
+
+```
+Sunrise Create Form
+
+   The Sunrise Create Form of the extension to the EPP domain name
+   mapping [RFC5731] includes the verifiable trademark information that
+   the server uses to match against the domain name to authorize the
+   domain create.  A server MUST support one of four models in Claim
+   Validation Models (Section 2.6) to verify the trademark information
+   passed by the client.
+```
+[Example domain create (with plain SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)<br>
+[Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)
+
+* Claims Notice ID is required
+  * when a name is on `DNL` and when a zone is in zone-wide claims period
+  * when a name is on `DNL` and when a name is in standalone claims period
 
 ### Error responses
-* [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/no_matching_period_phase_response.xml)
-* [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_no_token_failed_response.xml)
-* [Invalid token submitted response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_token_response.xml)
-* [Name wasn't released response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/name_wasnt_released_response.xml)
-* ['Registration' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_domain_create_type_registration_expected_response.xml)
-* ['Application' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/invalid_domain_create_type_application_expected_response.xml)
-* [No valid SMD found response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/domain_create_with_smd_failed_response.xml)
+* [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/no_matching_period_phase_response.xml)
+* [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_no_token_failed_response.xml)
+* [Invalid token submitted response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/invalid_token_response.xml)
+* [Name wasn't released response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/name_wasnt_released_response.xml)
+* ['Registration' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/invalid_domain_create_type_registration_expected_response.xml)
+* ['Application' type expected response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/invalid_domain_create_type_application_expected_response.xml)
+* [No valid SMD found response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_failed_response.xml)
