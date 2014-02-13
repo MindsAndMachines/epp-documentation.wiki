@@ -35,8 +35,8 @@ EPP <create> Command
 * when domain requires a token to be registered<br>
 [Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_request.xml)<br>
 [Example domain create (with token) response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_response.xml)
-* when SMD is required (Sunrise launch phase)
-* when Claims Notice ID is required (Claims launch phase)
+* when SMD is required (Sunrise phase)
+* when Claims Notice ID is required (Claims phase)
 
 ### Sunrise Create Form
 
