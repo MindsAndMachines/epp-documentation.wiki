@@ -50,12 +50,25 @@ The General Create Form of the extension to the EPP domain name
 ```
 [Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_phase_request.xml)
 
-* token is required
+* token is required (see [[Mark Validation Models]])
   * when a name is on Special Name List and that list requires tokens
   * when a phase is configured to require tokens for all names<br>
 [Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_request.xml)
 
 * SMD is required (Sunrise phase)<br>
+
+From [RFC 3915, section 3.3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
+
+```
+Sunrise Create Form
+
+   The Sunrise Create Form of the extension to the EPP domain name
+   mapping [RFC5731] includes the verifiable trademark information that
+   the server uses to match against the domain name to authorize the
+   domain create.  A server MUST support one of four models in Claim
+   Validation Models (Section 2.6) to verify the trademark information
+   passed by the client.
+```
 [Example domain create (with plain SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)<br>
 [Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)
 
