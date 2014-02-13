@@ -56,8 +56,8 @@ The General Create Form of the extension to the EPP domain name
 [Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_request.xml)
 
 * SMD is required (Sunrise phase)<br>
-[Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)<br>
-[Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)
+[Example domain create (with plain SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)<br>
+[Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)
 
 * claims ID is required
   * when a zone is in zone-wide claims period
