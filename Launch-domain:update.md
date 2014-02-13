@@ -34,3 +34,36 @@ This extension doesn't define any new elements, so the response will follow the 
 
 ### Valid Examples
 
+**Update host**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/launch-update-hosts-request.xml)
+
+Requesting an update on the ``epptest.claims`` domain associated hosts. As it is an application, we have to include the launch extension, in which we put ``<launch:update>`` command, with phase ``claims`` and ``applicationId`` 1.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/launch-update-hosts-response.xml)
+
+After successfully processing the request. Server will respond satisfactory, indicating result code ``1000``. Hosts for application id 1 are updated.
+
+**Unknown application id**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/unknown-application-id-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/unknown-application-id-response.xml)
+
+**Phase doesn't exist**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/launch-phase-doesnt-exist-in-zone-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/launch-phase-doesnt-exist-in-zone-response.xml)
+
+**Domain name doesn't match application retrieved by id**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/incorrect-domain-name-doesnt-match-application-request.xml)
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/incorrect-domain-name-doesnt-match-application-response.xml)
+
+### Invalid Examples
+
+**Invalid: Period phase missing**
+
+**Invalid: Incorrect application id format**
