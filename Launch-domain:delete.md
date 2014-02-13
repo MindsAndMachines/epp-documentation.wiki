@@ -23,6 +23,13 @@ element to indicate the application object to be deleted.
 
 ### Request Structure
 
+The ``<launch:delete>`` element contains the following child elements:
+
+* ``<launch:phase>`` The phase during which the application was submitted or is associated with.
+* ``<launch:applicationID>`` The application identifier for which the client wishes to delete.
+
 ### Response Structure
+
+This extension doesn't define any new elements, so the response will follow the format and structure specified in [[domain:delete]].
 
 ### Valid examples
