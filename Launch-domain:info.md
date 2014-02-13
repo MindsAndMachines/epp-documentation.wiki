@@ -117,5 +117,26 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
 
     After successfully processing the command, server had responded with result code of ``1000``. Both standard details about from the ``<domain:info>`` response and details from the extension are being returned. ``includeMark`` flag was set to false, so no information about associated ``<mark:mark>`` elements were returned.
 
+### Examples of invalid requests.
+
+**``<domain:info>`` with Launch extension asking for application in invalid phase**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_invalid_phase.xml)
+
+    In this case we are sending ``<domain:info>`` request, in which we are asking for details of a launch application in a phase which doesn't exist.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_invalid_phase_response.xml)
+
+    Server is responding with result code **``2005``** (**``parameter value syntax error``**).
+
+**``<domain:info>`` with Launch extension asking for application with ID which doesn't exist**
+
+* [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_invalid_aplication_id.xml)
+
+    In this case we are sending ``<domain:info>`` request, in which we are asking for details of a launch application with ID which doesn't exist.
+
+* [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/info/launch_info_invalid_aplication_id_response.xml)
+
+    Server is responding with result code **``2303``** (**``object does not exist``**).
 
 
