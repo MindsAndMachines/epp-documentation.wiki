@@ -30,11 +30,43 @@ EPP <create> Command
       undefined but the form supported is up to server policy.
 ```
 
-### Launch Extension requirement use cases
+### Cases when Launch Extension is required for creating a domain
+* when current period's default phase for a zone is not an `open` phase
+* when domain requires a token to be registered<br>
+[Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_request.xml)
+* when SMD is required (Sunrise launch phase)
+* when Claims Notice ID is required (Claims launch phase)
 
-Launch Extension must be used in the following cases:
+### Sunrise Create Form
 
-* when current period's default phase for a zone is not an `open` phase<br>
+From [RFC 3915, section 3.3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12), (also see [[Mark Validation Models]]):
+
+```
+Sunrise Create Form
+
+   The Sunrise Create Form of the extension to the EPP domain name
+   mapping [RFC5731] includes the verifiable trademark information that
+   the server uses to match against the domain name to authorize the
+   domain create.  A server MUST support one of four models in Claim
+   Validation Models (Section 2.6) to verify the trademark information
+   passed by the client.
+```
+
+[Example domain create (with plain SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)<br>
+[Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)
+
+### Claims Create Form
+
+```
+Claims Create Form
+
+   The Claims Create Form of the extension to the EPP domain name
+   mapping [RFC5731] includes the information related to the
+   registrant's acceptance of the Claims Notice for the "claims" launch
+   phase.
+```
+
+### General Create Form
 
 From [RFC 3915, section 3.3.3](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
 
@@ -50,33 +82,7 @@ The General Create Form of the extension to the EPP domain name
 ```
 [Example domain create (phase explicitly specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_phase_request.xml)
 
-* token is required (see [[Mark Validation Models]])
-  * when a name is on Special Name List and that list requires tokens
-  * when a phase is configured to require tokens for all names<br>
-[Example domain create (with token) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_codeMark_request.xml)
-
-* SMD is required (Sunrise phase)<br>
-
-From [RFC 3915, section 3.3.1](http://tools.ietf.org/html/draft-tan-epp-launchphase-12), (also see [[Mark Validation Models]]):
-
-```
-Sunrise Create Form
-
-   The Sunrise Create Form of the extension to the EPP domain name
-   mapping [RFC5731] includes the verifiable trademark information that
-   the server uses to match against the domain name to authorize the
-   domain create.  A server MUST support one of four models in Claim
-   Validation Models (Section 2.6) to verify the trademark information
-   passed by the client.
-```
-[Example domain create (with plain SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)<br>
-[Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)
-
-* Claims Notice ID is required
-  * when a name is on `DNL` and when a zone is in zone-wide claims period
-  * when a name is on `DNL` and when a name is in standalone claims period
-
-### Error responses
+### Example error responses
 * [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/no_matching_period_phase_response.xml)
 * [No token provided response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_no_token_failed_response.xml)
 * [Invalid token submitted response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/invalid_token_response.xml)
