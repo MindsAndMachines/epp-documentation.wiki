@@ -66,7 +66,8 @@ Claims Create Form
    phase.
 ```
 
-[Example domain create (with Claims notice details)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_claims_details_request.xml)
+[Example domain create (with Claims notice details) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_claims_details_request.xml)
+[Example domain create (with Claims notice details) response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_claims_details_response.xml)
 
 ### General Create Form
 
