@@ -72,9 +72,9 @@ Sunrise Create Form
 [Example domain create (with plain SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_smd_request.xml)<br>
 [Example domain create (with Base64-encoded SMD) request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/domain_create_with_encoded_smd_request.xml)
 
-* claims ID is required
-  * when a zone is in zone-wide claims period
-  * when a name is in standalone claims period
+* Claims Notice ID is required
+  * when a name is on `DNL` _AND_ when a zone is in zone-wide claims period
+  * when a name is on `DNL` _AND_ when a name is in standalone claims period
 
 ### Error responses
 * [No matching period phase response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/create/no_matching_period_phase_response.xml)
