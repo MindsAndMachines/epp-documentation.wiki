@@ -109,7 +109,7 @@ Quoting the [RFC 5790](http://tools.ietf.org/html/rfc5910#section-5.2.1)
     * ``keyTag``: ``12345``
     * ``alg``: ``3``
     * ``digestType``: ``1``
-    * ``digest``: ``49FD46E6C4B45C55D4AC``
+    * ``digest``: ``4347d0f8ba661234a8eadc005e2e1d1b646c9682``
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/dnssec/dnssec_create_ds_record_response.xml)
 
