@@ -82,7 +82,7 @@ This extension doesn't define any new elements, so the response will follow the 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/period-phase-missing-request.xml)
 
-    Update request with the ``<launch:phase>`` omitted.
+    Delete request with the ``<launch:phase>`` omitted.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/period-phase-missing-response.xml)
 
