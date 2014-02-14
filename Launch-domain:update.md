@@ -84,6 +84,16 @@ This extension doesn't define any new elements, so the response will follow the 
 
     Server retrieves the application and check the period phase it belongs to, as they both don't match, it will respond with an error: ``2303 (Object does not exist; no application found for given id and launch status)``
 
+**Application is approved, cancelled or rejected**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/application-final-status-request.xml)
+
+    The application object is in a final status (cancelled, approved or rejected), therefore it can't be deleted.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/update/application-final-status-response.xml)
+
+    Server will reject the request with an error: ``2304 (Object status prohibits operation; Application has a final status and can't be deleted.)``
+
 ### Invalid Examples
 
 **Invalid: Period phase missing**
