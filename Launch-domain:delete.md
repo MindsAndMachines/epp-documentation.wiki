@@ -76,6 +76,16 @@ This extension doesn't define any new elements, so the response will follow the 
 
     Server will check if the application's name retrieved by the id matches the domain name stated on the request. As they don't match, server will respond with an error: ``2303 (Object does not exist; application with this ID exists, but not with that name)``.
 
+**Application exists, but doesn't belong to the phase stated**
+
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/application-exists-but-not-for-that-phase-request.xml)
+
+    The application request exists, but it belongs to the claims period phase, not to the requested sunrise. Even though, sunrise period exists and its valid.
+
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/delete/application-exists-but-not-for-that-phase-response.xml)
+
+    Server retrieves the application and check the period phase it belongs to, as they both don't match, it will respond with an error: ``2303 (Object does not exist; no application found for given id and launch status)``
+
 ### Invalid Examples
 
 **Invalid: Period phase missing**
