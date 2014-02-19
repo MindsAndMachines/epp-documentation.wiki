@@ -285,7 +285,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 IP cannot be added to external hosts, results can be seen below.
 
-* Response: [[Add An IP to an External host](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/%09add%20IP%20to%20external%20host%20response.xml] 
+* Response: [[Add An IP to an External host](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/%09add%20IP%20to%20external%20host%20response.xml)] 
 
     The server will respond with an error code ``2308`` and a message ``Data management policy violation; External hosts can't have addresses`` as the status is not valid.
     
