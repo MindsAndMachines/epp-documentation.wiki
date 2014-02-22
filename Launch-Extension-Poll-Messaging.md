@@ -19,11 +19,12 @@ A Launch Application MUST and a Launch Registration MAY be handled as
 ```
 
 Only the following cases of when Poll Messages are created are supported:
-* Domain Application is rejected **(TODO: raised DE652 for this)**
-* Domain Application is approved **(TODO: raised DE652 for this)**
+* Domain Application is rejected
+* Domain Application is approved
 
 ### Example
-**(TODO: raised DE652 for this)**
+* [Application approval Poll Message response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/application_approval_poll_message_response.xml)
+* [Application rejection Poll Message response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/application_rejection_poll_message_response.xml)
 
 ### See also
 * [[poll]]
