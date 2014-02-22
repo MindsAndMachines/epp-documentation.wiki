@@ -22,7 +22,7 @@ Only the following cases of when Poll Messages are created are supported:
 * Domain Application is rejected
 * Domain Application is approved
 
-### Example
+### Example responses
 * [Application approval Poll Message response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/application_approval_poll_message_response.xml)
 * [Application rejection Poll Message response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/launch/application_rejection_poll_message_response.xml)
 
