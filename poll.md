@@ -25,11 +25,13 @@ EPP <poll> Command
 * When TLD credit for a registrar drops below a set threshold (if notification is enabled)
 * Once a day balance and credit limit notification (if enabled)
 * Transfer request expires (domain owner, transfer requester)
-* Domain transfer request created (domain owner, transfer requester)
-* Domain transfer request automatically approved (domain owner)
-* Domain transfer rejected (domain owner, transfer requester, transfer rejecter - if rejecting on behalf)
-* Domain transfer approved (former domain owner, new domain owner)
-* Domain transfer cancelled (domain owner, transfer requester, transfer rejecter - if cancelling on behalf)
+* Domain transfer request created (domain owner)
+* Domain transfer request approved (new domain owner)
+* Domain transfer request approved on behalf of another registrar (former domain owner)
+* Domain transfer request cancelled (domain owner)
+* Domain transfer request cancelled on behalf of another registrar (transfer requester)
+* Domain transfer request rejected (transfer requester)
+* Domain transfer request rejected on behalf of another registrar (domain owner)
 
 ### Example poll 'request' request
 * [Poll 'request' request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_request_request.xml)
