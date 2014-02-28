@@ -44,7 +44,7 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 
 
 **Points of Interest**:
-* if providing ``<domain:authInfo>``. there is no support currently for specifying ``roid`` attribute of registrant or related contacts - it will be ignored if given. If ``authInfo`` is provided, it **needs to be the ``authInfo`` of the domain**.
+* if providing ``<domain:authInfo>`` and specifying ``roid`` attribute, please make sure that this will be the authInfo of domain registrant.
 * as stated above, when requesting a transfer of a domain, registrar can optionally request an extension of the registration term for given domain. What is important to have in mind, is that this information is subject to ``tld`` specific settings, thus:
    * it can be omitted and it this case the default length of extension for given zone will apply
    * if given value for extension period is less then the default value for given zone (i.e. registrar is requesting for an extension of 1 year, but all domains getting transferred in give zone are getting extended by 2 years), then the zone settings will apply.
