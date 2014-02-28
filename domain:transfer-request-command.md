@@ -45,6 +45,11 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 
 **Points of Interest**:
 * if providing ``<domain:authInfo>`` and specifying ``roid`` attribute, please make sure that this will be the authInfo of domain registrant.
+
+* if the requesting client has specified invalid ``<domain:authInfo>`` details, there are two possible outcomes:
+    * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
+    * if that registrar is allowing requests without invalid or with missing ``authInfo``, it will return basic information about the latest domain transfer.
+
 * as stated above, when requesting a transfer of a domain, registrar can optionally request an extension of the registration term for given domain. What is important to have in mind, is that this information is subject to ``tld`` specific settings, thus:
    * it can be omitted and it this case the default length of extension for given zone will apply
    * if given value for extension period is less then the default value for given zone (i.e. registrar is requesting for an extension of 1 year, but all domains getting transferred in give zone are getting extended by 2 years), then the zone settings will apply.
@@ -52,9 +57,6 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 
 * length of the extension of registration period when domains are getting transferred is being specified by the owner of given ``tld`` and can differ from one zone to the other.
 
-* if the requesting client has specified invalid ``<domain:authInfo>`` details (or didn't give those at all), there are two possible outcomes:
-    * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
-    * if that registrar is allowing requests without invalid / missing ``authInfo``, it will create a pending transfer, which will need to be explicitly approved or rejected by the owning client. 
 
 ### Response Structure
 As stated in the RFC:
