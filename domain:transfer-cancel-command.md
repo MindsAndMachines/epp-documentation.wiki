@@ -30,7 +30,7 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 
 * if the requesting client has specified invalid ``<domain:authInfo>`` details, there are two possible outcomes:
     * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
-    * if that registrar is allowing requests without invalid / missing ``authInfo``, it will return basic information about the latest domain transfer.
+    * if that registrar is allowing requests without invalid or with missing ``authInfo``, it will return basic information about the latest domain transfer.
 
 
 ### Response Structure
