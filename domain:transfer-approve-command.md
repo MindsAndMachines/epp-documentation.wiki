@@ -27,11 +27,11 @@ Quoting, the previously mentioned RFC:
 In addition to the standard EPP elements, ``<transfer>`` commands with an ``op`` of ``approve`` MUST have:
 
 * a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.
-* an OPTIONAL ``<domain:authInfo>`` element that contains authorization
+* a``<domain:authInfo>`` element that contains authorization
       information associated with the domain object.
 
 **Points of Interest**:
-* **difference from RFC 5730**: if providing ``<domain:authInfo>`` there is no support currently for specifying ``roid`` attribute of registrant or related contacts - it will be ignored if given. If ``authInfo`` is provided, it **needs to be the ``authInfo`` of the domain**.
+* if providing ``<domain:authInfo>`` and specifying ``roid`` attribute, please make sure that this will be the authInfo of domain registrant.
 
 ### Response Structure
 As stated in the RFC:
