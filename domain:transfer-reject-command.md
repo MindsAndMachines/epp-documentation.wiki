@@ -27,11 +27,15 @@ Quoting, the previously mentioned RFC:
 In addition to the standard EPP elements, ``<transfer>`` commands with an ``op`` of ``reject`` MUST have:
 
 * a ``<domain:name>`` element that contains the fully qualified name of the domain object to be queried.
-* an OPTIONAL ``<domain:authInfo>`` element that contains authorization
+* a ``<domain:authInfo>`` element that contains authorization
       information associated with the domain object.
 
 **Points of Interest**:
-* **difference from RFC 5730**: if providing ``<domain:authInfo>`` there is no support currently for specifying ``roid`` attribute of registrant or related contacts - it will be ignored if given. If ``authInfo`` is provided, it **needs to be the ``authInfo`` of the domain**.
+* if providing ``<domain:authInfo>`` and specifying ``roid`` attribute, please make sure that this will be the authInfo of domain registrant.
+
+* if the requesting client has specified invalid ``<domain:authInfo>`` details, there are two possible outcomes:
+    * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
+    * if that registrar is allowing requests without invalid or with missing ``authInfo``, it will return basic information about the latest domain transfer.
 
 ### Response Structure
 As stated in the RFC:
