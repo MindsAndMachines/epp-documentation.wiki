@@ -33,6 +33,10 @@ In addition to the standard EPP elements, ``<transfer>`` commands with an ``op``
 **Points of Interest**:
 * if providing ``<domain:authInfo>`` and specifying ``roid`` attribute, please make sure that this will be the authInfo of domain registrant.
 
+* if the requesting client has specified invalid ``<domain:authInfo>`` details, there are two possible outcomes:
+    * if the registrar who owns that domain has requested that transfers without an ``authInfo`` (or with invalid details) should be rejected, request will fail with **``2202``** (**``authorization error``**)
+    * if that registrar is allowing requests without invalid or with missing ``authInfo``, it will return basic information about the latest domain transfer.
+
 ### Response Structure
 As stated in the RFC:
 
