@@ -181,7 +181,7 @@ As stated in the RFC:
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_nonexisting_contact.xml)
 
-    In this case we are sending ``<domain:update>`` command which will try to add new a contact to given domain, but this contact is not existing in the registry.
+    In this case we are sending ``<domain:update>`` command which will try to add a new contact to a given domain, but this contact does not exist in the registry.
 
     **Please note** that the same logic (result) will be applied when user is trying to remove a contact which is not known to the registry.
 
@@ -195,12 +195,12 @@ As stated in the RFC:
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_invalid_contact_type.xml)
 
-    In this case we are sending ``<domain:update>`` command which will try to add new a contact to given domain, but this time, the contact type of that object is invalid.
+    In this case we are sending ``<domain:update>`` command which will try to add a new contact to a given  domain, but this time, the contact type of that object is invalid.
 
-    **Please note** that the same logic (result) will be applied when user is trying to remove a contact with invalid contact type.
+    **Please note** that the same logic (result) will be applied when a user is trying to remove a contact with invalid contact type.
 
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/update/update_add_invalid_contact_type_response.xml)
 
-    Server can not proceed with given command as given nameserver is not known to the registry. In this case, it's returning result code of **``2004``** (**``parameter value range error``**).
+    Server can not proceed with given command when the given nameserver is not known to the registry. In this case, it's returning result code of **``2004``** (**``parameter value range error``**).
 
