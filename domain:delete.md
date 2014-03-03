@@ -34,7 +34,7 @@ The EPP <delete> command provides a transform operation that allows a
 
 * only registrars who are the sponsoring clients or administrators can issue ``<domain:delete>`` command for that specific domain - in all other cases result code **``2201``** (**``authorization error``**) will be returned.
 
-* currently, if domain will be requested to be deleted and that domain has subordinate hosts assigned, they will also got deleted, without providing any notice to the user issuing the command.
+* currently, if domain will be requested to be deleted and that domain has subordinate hosts assigned, they will also get deleted, without providing any notice to the user issuing the command.
 
 
 ### Response Structure
@@ -73,13 +73,13 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_domain_response.xml)
 
-    After successfully processing the command, server had responded with result code of ``1000`` and domain has been deleted from the registry.
+    After successfully processing the command, the server will respond with result code of ``1000`` and domain will be deleted from the registry.
 
 **deletion of domain for which user does not have permissions to do so**
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonsponsoring_client.xml)
 
-    In this case we are sending ``<domain:delete>`` command, when user who is sending this command is not the sponsoring client of given domain.
+    In this case we are sending ``<domain:delete>`` command, when the user is sending this command it is not the sponsoring client of this given domain.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonsponsoring_client_response.xml)
 
@@ -90,7 +90,7 @@ As stated in the RFC:
 
 * [request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonexisting_domain.xml)
 
-    In this case we are sending ``<domain:delete>`` command, but the domain doesn't exit in the registry.
+    In this case we are sending ``<domain:delete>`` command, but the domain doesn't exist in the registry.
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/delete/delete_nonexisting_domain_response.xml)
 
