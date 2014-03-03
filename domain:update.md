@@ -73,7 +73,7 @@ All EPP command examples referenced from this wiki page are available to be brow
 
 **Points Of Interest**:
 
-* if removing an existing host, which is not assigned to given domain, command will do nothing and return the response stating that it had finished successfully (as the end result will be exactly as requested: given host will not be assigned to a domain).
+* If removing an existing host, which is not assigned to given domain, command will do nothing and return the response stating that it had finished successfully (as the end result will be exactly as requested: given host will not be assigned to a domain).
 
 * RFC states, that if blank domain registrant will be given, it can be used to remove registrant information from a domain - this is a difference from our implementation as  **we do not allow removal (through ``<domain:chg>``) of domain registrant**.
 
@@ -129,7 +129,7 @@ As stated in the RFC:
 
     * remove technical contact
     * remove one of the statuses of the domain
-    * remove one of the nameservers.
+    * remove one of the name servers.
 
     Each of those changes can be done separately, they are included in here mostly to show that those changes can be mixed.
 
