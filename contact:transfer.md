@@ -1,4 +1,4 @@
-The ``<contact:transfer>`` transform command has not been implemented on our system, and as such is **NOT SUPPORTED**. However, we have still provided it's description below, based on the [RFC 5733, section 3.2.4](http://tools.ietf.org/search/rfc5733#section-3.2.4).
+The ``<contact:transfer>`` transform command has not been implemented on our system, and as such is **not supported**. However, we have still provided it's description below, based on the [RFC 5733, section 3.2.4](http://tools.ietf.org/search/rfc5733#section-3.2.4).
 
 Contact transfer requests and the response you will receive from our system can be referenced [in the main repository with examples](https://github.com/MindsAndMachines/epp-documentation/tree/master/src/epp/contact/).
 
