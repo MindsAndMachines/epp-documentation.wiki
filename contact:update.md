@@ -21,7 +21,7 @@ In addition to the standard EPP elements, ``<contact:update>`` command must have
    -  A <contact:id> element that contains the server-unique identifier
       of the contact object to be updated.
 ```
-The user **must** also specify one of the following **OPTIONAL** elements if it **is not being extended**:
+The user **must** also specify one of the following **optional** elements if it **is not being extended**:
 ```
    -  An OPTIONAL <contact:add> element that contains attribute values
       to be added to the object.
@@ -32,16 +32,16 @@ The user **must** also specify one of the following **OPTIONAL** elements if it 
    -  An OPTIONAL <contact:chg> element that contains object attribute
       values to be changed.
 ```
-All of the above elements **MAY** be omitted if a ``<contact:update>`` extension is present.
+All of the above elements **may** be omitted if a ``<contact:update>`` extension is present.
 
-The ``<contact:add>`` and ``<contact:rem>`` elements contain the following common child element, which is currently **NOT SUPPORTED**:
+The ``<contact:add>`` and ``<contact:rem>`` elements contain the following common child element, which is currently **not supported**:
 ```
    -  One or more <contact:status> elements that contain status values
       to be associated with or removed from the object.  When specifying
       a value to be removed, only the attribute value is significant;
       element text is not required to match a value for removal.
 ```
-The ``<contact:update>`` element contains the following **OPTIONAL** child elements:
+The ``<contact:update>`` element contains the following **optional** child elements:
 ```
 -  One or two <contact:postalInfo> elements that contain postal-
       address information.  Two elements are provided so that address
@@ -96,7 +96,7 @@ The ``<contact:update>`` element contains the following **OPTIONAL** child eleme
       elements that require exceptional server-operator handling to
       allow or restrict disclosure to third parties.
 ```
-Note that **AT LEAST ONE** of the above child elements **MUST** be present in a ``<contact:update>`` request.
+Note that **at least one** of the above child elements **must** be present in a ``<contact:update>`` request.
 
 ### Response Structure
 As stated in the RFC:
