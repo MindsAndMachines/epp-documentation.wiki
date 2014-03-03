@@ -25,7 +25,7 @@ In addition to the standard EPP elements, a ``<contact:transfer>`` command must 
       information associated with the contact object.
 ```
 
-Every ``<contact:transfer>`` command **MUST** contain an ``op`` attribute that identifies the ``<contact:transfer>`` operation to be performed.
+Every ``<contact:transfer>`` command **must** contain an ``op`` attribute that identifies the ``<contact:transfer>`` operation to be performed.
 
 ### Response Structure
 As stated in the RFC:
@@ -50,7 +50,7 @@ As stated in the RFC:
 
 * [response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/contact/contact_transfer_response.xml)
 
-    Since our system does **NOT SUPPORT** this option, the response will contain a result code of ``2102`` within the ``<result>`` node and will display an appropriate message:
+    Since our system does **not support** this option, the response will contain a result code of ``2102`` within the ``<result>`` code and will display an appropriate message:
 ```
         <result code='2102'>
             <msg>Unimplemented option</msg>
