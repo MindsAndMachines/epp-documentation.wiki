@@ -106,7 +106,7 @@ An EPP error response MUST be returned if a ``<create>`` command cannot be proce
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/profane-name-request.xml)
 
-    Server has a forbidden domain name rule set to prevent certain domain names from being registered, the domain name we try to register now meets one the rules.
+    Server has a forbidden domain name rule set to prevent certain domain names from being registered, the domain name we try to register now meets one of the rules.
 
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/domain/create/profane-name-response.xml)
 
