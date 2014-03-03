@@ -47,7 +47,7 @@ The ``<create>`` MUST contain a ``<host:create>`` element that identifies the ho
 
          ``<host:addr ip="v6">1080:0:0:0:8:800:200C:417A</host:addr>``
 
-    An unlimited number of IP Addresses may be provided.
+    An unlimited number of IP addresses may be provided.
 
     You can find further information on IP Address format following the link [(IP allowed formats)](https://github.com/MindsAndMachines/epp-documentation/wiki/EPP-Host-commands-common-and-miscellaneous-info#wiki-ip-addresses)
 
@@ -60,7 +60,7 @@ When a ``<create>`` command has been processed successfully, the EPP ``<resData>
 
 ### Examples of valid requests
 
-The following examples assume that client has the rights to create those hosts, if, on the contrary, client hasn't got those rights, the response code will be ``2201 (Authorization error)``. See **Invalid: Unauthorised** below for further information.
+The following examples assume that client has the rights to create those hosts, if, on the contrary, the client hasn't got those rights, the response code will be ``2201 (Authorization error)``. See **Invalid: Unauthorised** below for further information.
 
 **Delegated host valid  request**
 
@@ -91,7 +91,7 @@ The following examples assume that client has the rights to create those hosts, 
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/create/inzone-host-valid-request.xml)
 
-    Requested an in zone host creation, it means that it belongs to a zone managed by the server. IP Addresses **MUST** be specified. 
+    Requested an in zone host creation, it means that it belongs to a zone managed by the server. IP addresses **MUST** be specified. 
     
     ```
     <host:create xmlns:host='urn:ietf:params:xml:ns:host-1.0'>
