@@ -137,7 +137,7 @@ If any of the actions fails to be processed, none of them will be applied to the
 
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/host/update/chg-host-name-request.xml)
 
-    This request will try to change ``test.dev`` host name to ``renamed.test.dev``, in order to do it, we need to include a ``<host:chg>`` after the ``<host:name>`` that identifies the host object target. And inside the ``<host:chg>``, we must include the new fully qualified host name.
+    This request will try to change ``test.dev`` host name to ``renamed.test.dev``, in order to do it, we need to include a ``<host:chg>`` after the ``<host:name>`` that identifies the host object target, and inside the ``<host:chg>``, we must include the new fully qualified host name.
 
     ```
     <host:chg>
