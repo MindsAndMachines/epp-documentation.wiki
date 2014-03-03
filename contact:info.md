@@ -20,7 +20,7 @@ In addition to the standard EPP elements, ``<contact:info>`` command must have:
    -  a <contact:id> element that contains the server-unique identifier
       of the contact object to be queried.
 ```
-``<contact:info>`` also supports the following **OPTIONAL** child element, which **IS SUPPORTED** by our system:
+``<contact:info>`` also supports the following **optional** child element, which **is supported** by our system:
 ```
    -  An OPTIONAL <contact:authInfo> element that contains authorization
       information associated with the contact object.  If this element
@@ -81,7 +81,7 @@ The ``<contact:infData>`` element contains the following required child elements
    -  A <contact:email> element that contains the contact's email
       address.
 ```
-In addition to these required child elements there are several **OPTIONAL** child elements that may display. To quote the previously mentioned RFC:
+In addition to these required child elements there are several **optional** child elements that may display. To quote the previously mentioned RFC:
 
 ```
       -  An OPTIONAL <contact:org> element that contains the name of the
