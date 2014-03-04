@@ -21,7 +21,7 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
    <launch:phase>  The phase during which the application or
        registration was submitted or is associated with.  Server policy
        defines the phases that are supported.
-   <launch:applicationID>  OPTIONAL application identifier of the Launch
+   <launch:applicationID>  **optional** application identifier of the Launch
        Application.
 ```
 
