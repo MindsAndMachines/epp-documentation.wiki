@@ -27,7 +27,7 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
 
 **Points of interest:**
 
-* if optional attribute ``includeMark`` is specified, epp response will contain signed mark associated with given application if one is present.
+* If optional attribute ``includeMark`` is specified, epp response will contain signed mark associated with given application if one is present.
 
 
 ### Response Structure
