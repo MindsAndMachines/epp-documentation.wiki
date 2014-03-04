@@ -13,7 +13,7 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
    response (Section 3.3) is used for retrieving information for a
    Launch Application.  A <launch:info> element is sent along with the
    regular <info> domain command.  The <launch:info> element includes an
-   OPTIONAL "includeMark" boolean attribute, with a default value of
+   **optional** "includeMark" boolean attribute, with a default value of
    "false", to indicate whether or not to include the mark in the
    response.  The <launch:info> element contains the following child
    elements:
