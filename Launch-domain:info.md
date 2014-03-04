@@ -13,7 +13,7 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
    response (Section 3.3) is used for retrieving information for a
    Launch Application.  A <launch:info> element is sent along with the
    regular <info> domain command.  The <launch:info> element includes an
-   **optional** "includeMark" boolean attribute, with a default value of
+   OPTIONAL "includeMark" boolean attribute, with a default value of
    "false", to indicate whether or not to include the mark in the
    response.  The <launch:info> element contains the following child
    elements:
@@ -21,7 +21,7 @@ Quoting the [Draft TAN Launch Extension Spec](http://tools.ietf.org/html/draft-t
    <launch:phase>  The phase during which the application or
        registration was submitted or is associated with.  Server policy
        defines the phases that are supported.
-   <launch:applicationID>  **optional** application identifier of the Launch
+   <launch:applicationID>  OPTIONAL application identifier of the Launch
        Application.
 ```
 
