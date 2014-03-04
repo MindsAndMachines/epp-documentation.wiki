@@ -36,7 +36,7 @@ validated:  The application or registration meets relevant registry
 Not supported. If application fails validation, an error message is returned to the client and application is not created.
 
 * `pendingAllocation`<br>
-Not Supported. If application passes validation, it immediately moves to `allocated` or `rejected` state.
+Not supported. If application passes validation, it immediately moves to `allocated` or `rejected` state.
 
 * `allocated`<br>
 From [RFC 3915, section 2.4](http://tools.ietf.org/html/draft-tan-epp-launchphase-12):
@@ -57,4 +57,4 @@ rejected:  The application or registration object was not
 ```
 
 * `custom`<br>
-Not Supported.
+Not supported.
