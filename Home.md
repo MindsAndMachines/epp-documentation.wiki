@@ -1,4 +1,4 @@
-Please find below links to description of specific command groups:
+Use the links below to explore the specific command groups:
 
 * [[General EPP Commands]]
 * [[Domain Commands]]
