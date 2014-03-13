@@ -11,7 +11,7 @@ Example:
 </domain:ns>
 ```
 
-Current server policy disallows ``<domain:hostAttr>``. If it's used, an error will be responded indicating it.
+Current server policy disallows ``<domain:hostAttr>``. Using it will result in a error response.
 
 ### Domain and Host names
 
