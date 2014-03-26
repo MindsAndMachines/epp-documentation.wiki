@@ -54,15 +54,6 @@ In addition to the standard EPP elements, the ``<contact:create>`` command must 
 There are also some **OPTIONAL** ``<contact:create>`` elements that can be included, which are stated in the RFC as:
 
 ```
-   -  An OPTIONAL <contact:org> element that contains the name of the
-         organization with which the contact is affiliated.
-
-   -  An OPTIONAL <contact:sp> element that contains the contact's
-            state or province.
-
-   -  An OPTIONAL <contact:pc> element that contains the contact's
-            postal code.
-
    -  An OPTIONAL <contact:voice> element that contains the contact's
       voice telephone number.
 
@@ -72,6 +63,17 @@ There are also some **OPTIONAL** ``<contact:create>`` elements that can be inclu
    -  An OPTIONAL <contact:disclose> element that allows a client to
       identify elements that require exceptional server-operator
       handling to allow or restrict disclosure to third parties.
+
+**Within the <contact:addr> elements**
+   -  An OPTIONAL <contact:org> element that contains the name of the
+         organization with which the contact is affiliated.
+
+   -  An OPTIONAL <contact:sp> element that contains the contact's
+            state or province.
+
+   -  An OPTIONAL <contact:pc> element that contains the contact's
+            postal code.
+
 
 ```
 
