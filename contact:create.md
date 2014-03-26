@@ -64,15 +64,19 @@ There are also some **OPTIONAL** ``<contact:create>`` elements that can be inclu
       identify elements that require exceptional server-operator
       handling to allow or restrict disclosure to third parties.
 
-**Within the <contact:addr> elements**
    -  An OPTIONAL <contact:org> element that contains the name of the
          organization with which the contact is affiliated.
+
+Within the <contact:addr> elements  
 
    -  An OPTIONAL <contact:sp> element that contains the contact's
             state or province.
 
    -  An OPTIONAL <contact:pc> element that contains the contact's
             postal code.
+
+   -  One, two, or three OPTIONAL <contact:street> elements that contain the contact's
+            street address.
 
 
 ```
