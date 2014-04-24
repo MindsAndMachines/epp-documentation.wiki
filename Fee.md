@@ -1,3 +1,3 @@
 ### EPP Query Commands
 
-* [[domain:check]]
+* [[Fee domain:check]]
