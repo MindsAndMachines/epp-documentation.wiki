@@ -4,3 +4,7 @@
 ### EPP Query Commands
 
 * [[Fee domain:check]]
+
+### EPP Transformation Commands
+
+* [[Fee domain:delete]]
