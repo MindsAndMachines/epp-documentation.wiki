@@ -49,6 +49,7 @@ The EPP <login> command is used to establish a session with an EPP
 ### Implementation notes
  * `<options>` element is not required (nor supported).
  * `<objURI>` child elements within `<svcs>` element are not required (nor supported).
+ * `<svcExtension>` element can be used in conjunction with [[Fee]] extension
 
 ### Example request
  * [Login request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/login_request.xml)
