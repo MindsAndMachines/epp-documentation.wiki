@@ -39,7 +39,9 @@ Additionally ``<fee:action>`` element may contain phase (defined in [[Launch-Pha
 ## Examples
 
 ### One domain check
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request.xml)
+* [Request (no phase specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request.xml)
+* [Request (phase specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request-phase-explicitly-specified.xml)
+* [Request (phase and sub-phase specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request-phase-and-subphase-explicitly-specified.xml)
 * [Response (successful)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response.xml)
 * [Response (phase does not exist)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response-non-existing-phase.xml)
 
