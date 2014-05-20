@@ -21,5 +21,7 @@
    credit has been assessed by the server for this transaction.
 ```
 
+If Fee Extension response is to be included, Fee Extension must be selected using [[Fee login]] command.
+
 ### Examples
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/delete/response.xml)
