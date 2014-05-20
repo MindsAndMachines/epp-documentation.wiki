@@ -18,6 +18,16 @@ This extension defines additional elements for the EPP <check>
    o  A <fee:period> element that contains the number of units to be
       added to the registration period of the domain object.
 ```
+## <fee:action> element
+The request must contain ``<fee:action>`` element which could be one of the following:
+* create (``<fee:action>create</fee:action>``)
+* renew (``<fee:action>renew</fee:action>``)
+* transfer (``<fee:action>transfer</fee:action>``)
+* restore (``<fee:action>restore</fee:action>``)
+
+Additionally ``<fee:action>`` element may contain phase and subphase (defined in Launch extension) attributes, for example:
+* ``<fee:action phase="open">transfer</fee:action>``
+* ``<fee:action phase="claims" subphase="landrush">create</fee:action>``
 
 ## Examples
 
