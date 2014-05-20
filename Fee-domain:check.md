@@ -1,4 +1,6 @@
-``<domain:check>`` for Fee Extension has been implemented based on [[draft-brown-epp-fees-01, Section 4.1.1](http://tools.ietf.org/html/draft-brown-epp-fees-01#section-4.1.1)]
+## Overview
+
+``<domain:check>`` for Fee Extension has been implemented based on [draft-brown-epp-fees-01, Section 4.1.1](http://tools.ietf.org/html/draft-brown-epp-fees-01#section-4.1.1)
 
 ```
 This extension defines additional elements for the EPP <check>
@@ -18,19 +20,32 @@ This extension defines additional elements for the EPP <check>
    o  A <fee:period> element that contains the number of units to be
       added to the registration period of the domain object.
 ```
+
 ## &lt;fee:action&gt; element
-The request must contain ``<fee:action>`` element which could be one of the following:
+``<fee:action>`` element could be one of the following:
 * create (``<fee:action>create</fee:action>``)
 * renew (``<fee:action>renew</fee:action>``)
 * transfer (``<fee:action>transfer</fee:action>``)
 * restore (``<fee:action>restore</fee:action>``)
 
-Additionally ``<fee:action>`` element may contain phase and subphase (defined in Launch extension) attributes, for example:
+Additionally ``<fee:action>`` element may contain phase (defined in [[Launch-Phases]]) and subphase attributes, for example:
 * ``<fee:action phase="open">transfer</fee:action>``
 * ``<fee:action phase="claims" subphase="landrush">create</fee:action>``
+
+## &lt;fee:period&gt; element
+``<fee:period>`` element requires ``unit`` attribute. The implementation supports only ``y`` (years) unit attribute. Example:
+* ``<fee:period unit="y">2</fee:period>``
 
 ## Examples
 
 ### One domain check
 * [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request.xml)
 * [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response.xml)
+
+### One domain check (phase does not exist)
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request-non-existing-phase.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response-non-existing-phase.xml)
+
+### Multiple domain check
+* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-request.xml)
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-response.xml)
