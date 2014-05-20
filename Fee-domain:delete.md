@@ -21,3 +21,5 @@
    credit has been assessed by the server for this transaction.
 ```
 
+### Examples
+* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/delete/response.xml)
