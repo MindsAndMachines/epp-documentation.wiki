@@ -48,7 +48,12 @@ If `<extension>` element was included in the request, the server will check `<fe
 ## Unsupported Response Elements
 `<fee:balance>` and `<fee:creditLimit>` optional response elements are not supported, and will never be returned in the responses.
 
-## Responses
+## Example Requests
+Both examples assume that Fee Extension was selected in `<login>` command. Details here.
+* [Request with extension](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/extension_request.xml)
+* [Request without extension](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/no_extension_request.xml)
+
+## Example Responses
 * [Successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/successful_response.xml)
 * [Example invalid currency response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_currency_response.xml)
 * [Example invalid fee response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_fee_response.xml)
