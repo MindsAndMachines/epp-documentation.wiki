@@ -43,7 +43,10 @@
 
 ## Server Policy
 
-If `<extension>` element is included in the request the server will check `<fee:currency>` and `<fee:fee>` elements and will refuse the command if given values don't match the actual values for the command.
+If `<extension>` element was included in the request, the server will check `<fee:currency>` and `<fee:fee>` elements and will refuse the command, if given values did't match the actual values.
 
+## Responses
+* [Successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/successful_response.xml)
 * [Example invalid currency response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_currency_response.xml)
 * [Example invalid fee response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_fee_response.xml)
+
