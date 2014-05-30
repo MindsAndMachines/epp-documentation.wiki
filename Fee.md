@@ -9,4 +9,5 @@
 
 ### EPP Transformation Commands
 
+* [[Fee domain:create]]
 * [[Fee domain:delete]]
