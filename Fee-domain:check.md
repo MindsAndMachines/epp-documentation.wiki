@@ -54,14 +54,6 @@ Additionally ``<fee:command>`` element may contain phase (defined in [[Launch-Ph
    <extension> element, which MUST contain a child <fee:chkData>
    element.  The <fee:chkData> element MUST contain a <fee:cd> element
    for each <fee:check> element contained in the command.  The <fee:cd>
-
-
-
-Brown                   Expires November 9, 2014                [Page 7]
-
-Internet-Draft       Registry Fee Extension for EPP             May 2014
-
-
    MUST contain the following child elements:
 
    o  A <fee:name> element that contains a domain name which matches the
