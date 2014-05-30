@@ -90,5 +90,5 @@ Additionally ``<fee:command>`` element may contain phase (defined in [[Launch-Ph
 * [Response (phase does not exist)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response-non-existing-phase.xml)
 
 ### Multiple domain check
-* [Request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-request.xml) TODO
-* [Response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-response.xml) TODO
+* [Request (multiple domains checked)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-requests.xml)
+* [Response (multiple domains checked)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-requests-response.xml)
