@@ -21,6 +21,15 @@ This extension defines additional elements for the EPP <check>
    o  An OPTIONAL <fee:period> element.
 ```
 
+
+## &lt;fee:name&gt; element
+``<fee:name>`` element contains the name which will be checked.
+
+## &lt;fee:currency&gt; element
+``<fee:currency>`` is an optional element containing the 3 letter code of the currency in which the values need to be outputted.
+* there is only one currency available for each TLD, so specifying one which is different from the TLD currency results in error.
+* if ``<fee:currency>`` is omitted, default currency assigned for given TLD will be assumed.
+
 ## &lt;fee:command&gt; element
 ``<fee:command>`` element could be one of the following:
 * create (``<fee:command>create</fee:command>``)
@@ -37,6 +46,47 @@ Additionally ``<fee:command>`` element may contain phase (defined in [[Launch-Ph
 * ``<fee:period unit="y">2</fee:period>``
 
 ``<fee:period>`` element is optional and if it won't be submitted, system will assume the default of **1 year**
+
+## Responses
+```
+   When the server receives a <check> command that includes the
+   extension elements described above, its response MUST contain an
+   <extension> element, which MUST contain a child <fee:chkData>
+   element.  The <fee:chkData> element MUST contain a <fee:cd> element
+   for each <fee:check> element contained in the command.  The <fee:cd>
+
+
+
+Brown                   Expires November 9, 2014                [Page 7]
+
+Internet-Draft       Registry Fee Extension for EPP             May 2014
+
+
+   MUST contain the following child elements:
+
+   o  A <fee:name> element that contains a domain name which matches the
+      name in the corresponding <fee:check> element.
+
+   o  A <fee:currency> element that contains same currency code that
+      appeared in the corresponding <fee:check> element.  If no <fee:
+      currency> element appeared in the corresponding <fee:check>
+      element, then the client's default billing currency should be
+      used.
+
+   o  A <fee:command> element that contains same command that appeared
+      in the corresponding <fee:check> element.  This element MAY have
+      the OPTIONAL "phase" and "subphase" elements, which MUST match the
+      same attributes in the corresponding <fee:check> element.
+
+   o  A <fee:period> element that contains same unit that appeared in
+      the corresponding <fee:check> element.  If no <fee:period>
+      appeared in the corresponding <fee:check> element, then this
+      element MUST have a value of 1 year.
+
+   o  One or more <fee:fee> elements.
+```
+
+* ``<fee:name>`` element will contain in the response a boolean ``premium`` attribute indicating that given domain name is premium or not.
 
 ## Examples
 
