@@ -1,3 +1,5 @@
+# **THIS COMMAND HAS NOT BEEN RELEASED YET**
+
 ### Session commands
 * [[Fee login]]
 
