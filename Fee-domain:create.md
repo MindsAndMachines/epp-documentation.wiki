@@ -49,7 +49,7 @@ If `<extension>` element was included in the request, the server will check `<fe
 `<fee:balance>` and `<fee:creditLimit>` optional response elements are not supported, and will never be returned in the responses.
 
 ## Example Requests
-Both examples assume that Fee Extension was selected in `<login>` command. Details here.
+Both examples assume that Fee Extension was selected in `<login>` command. Details here ([[Fee login]]).
 * [Request with extension](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/extension_request.xml)
 * [Request without extension](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/no_extension_request.xml)
 
