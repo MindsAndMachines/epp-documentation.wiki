@@ -2,3 +2,48 @@
 
 ``<domain:create>`` for Fee Extension has been implemented based on [draft-brown-epp-fees-02, Section 3.2.1](https://github.com/centralnic/epp-fee-extension/blob/master/draft-brown-epp-fees.txt)
 
+```
+3.2.1.  EPP <create> Command
+
+   This extension adds elements to both the EPP <create> command and
+   response, when the extension has been selected during a <login>
+   command.
+
+   When submitting a <create> command to the server, the client MAY
+   include in the <extension> element a <fee:create> element which
+   includes the following child elements:
+
+   o  An OPTIONAL <fee:currency> element;
+
+   o  One or more <fee:fee> elements.
+
+   Depending on server policy, the server MAY choose to accept or refuse
+   the command depending on whether the currency and fees provided by
+   the client agrees with the server's own calculation of the fees.  If
+   the server chooses to refuse the command due to incorrect fees, it
+   MUST respond with a 2004 "Parameter value range" error.
+
+   When the <create> command has been processed successfully, and the
+   client selected the extension when it logged in, and a fee was
+   assessed by the server for the transaction, the server MUST include
+   in the <extension> section of the EPP response a <fee:creData>
+   element that contains the following child elements:
+
+   o  A <fee:currency> element;
+
+   o  One or more <fee:fee> elements;
+
+   o  An OPTIONAL <fee:balance> element;
+
+   o  An OPTIONAL <fee:creditLimit> element.
+
+   If no <fee:creData> element is included in the response, then no fee
+   has been assessed by the server for this transaction.
+```
+
+## Server Policy
+
+If `<extension>` element is included in the request the server will check `<fee:currency>` and `<fee:fee>` elements and will refuse the command if given values don't match the actual values for the command.
+
+* [Example invalid currency response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_currency_response.xml)
+* [Example invalid fee response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_fee_response.xml)
