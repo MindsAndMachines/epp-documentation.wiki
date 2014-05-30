@@ -45,6 +45,9 @@
 
 If `<extension>` element was included in the request, the server will check `<fee:currency>` and `<fee:fee>` elements and will refuse the command, if given values did't match the actual values.
 
+## Unsupported Response Elements
+`<fee:balance>` and `<fee:creditLimit>` optional response elements are not supported, and will never be returned in the responses.
+
 ## Responses
 * [Successful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/successful_response.xml)
 * [Example invalid currency response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/create/invalid_currency_response.xml)
