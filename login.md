@@ -49,7 +49,7 @@ The EPP <login> command is used to establish a session with an EPP
 ### Implementation notes
  * `<options>` element is not required (nor supported).
  * `<objURI>` child elements within `<svcs>` element are not required (nor supported).
- * `<svcExtension>` element can be used in conjunction with [[Fee]] extension
+ * `<svcExtension>` element is optional and there is no need to use it explicitly if extension elements are included in EPP request. However, there are certain cases where EPP responses are expected to return additional extension-based information, even if there was no extension elements in EPP requests (e.g. [[Fee-domain:delete]]). In such cases, the extension in question must be explicitly selected using `<svcExtension>` element.
 
 ### Example request
  * [Login request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/login_request.xml)
