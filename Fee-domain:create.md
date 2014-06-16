@@ -1,6 +1,6 @@
 ## Overview
 
-``<domain:create>`` for Fee Extension has been implemented based on [draft-brown-epp-fees-02, Section 3.2.1](https://github.com/centralnic/epp-fee-extension/blob/master/draft-brown-epp-fees.txt)
+``<domain:create>`` for Fee Extension has been implemented based on [draft-brown-epp-fees-02, Section 3.2.1](https://github.com/centralnic/epp-fee-extension/blob/10711ad6d8289f7190505969469551178d02d0f2/draft-brown-epp-fees.txt)
 
 ```
 3.2.1.  EPP <create> Command
