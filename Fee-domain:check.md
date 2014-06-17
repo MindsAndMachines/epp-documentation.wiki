@@ -41,11 +41,15 @@ Additionally ``<fee:command>`` element may contain phase (defined in [[Launch-Ph
 * ``<fee:command phase="open">transfer</fee:command>``
 * ``<fee:command phase="claims" subphase="landrush">create</fee:command>``
 
+**NOTE:** If ``<fee:command>`` ``restore`` is used with ``<fee:period>`` set to more than ``1`` year, the response will return error ``2306``. See examples section.
+
 ## &lt;fee:period&gt; element
 ``<fee:period>`` element requires ``unit`` attribute. The implementation supports only ``y`` (years) unit attribute. Example:
 * ``<fee:period unit="y">2</fee:period>``
 
 ``<fee:period>`` element is optional and if it won't be submitted, system will assume the default of **1 year**
+
+**NOTE:** If ``<fee:command>`` ``restore`` is used with ``<fee:period>`` set to more than ``1`` year, the response will return error ``2306``. See examples section.
 
 ## Responses
 ```
@@ -88,6 +92,7 @@ Additionally ``<fee:command>`` element may contain phase (defined in [[Launch-Ph
 * [Request (phase and sub-phase specified)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-request-phase-and-subphase-explicitly-specified.xml)
 * [Response (successful)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response.xml)
 * [Response (phase does not exist)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/one-domain-check-response-non-existing-phase.xml)
+* [Response (restore command with period longer than one year)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/domain-check-restore-command-with-period-longer-than-one-year-response.xml)
 
 ### Multiple domain check
 * [Request (multiple domains checked)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/extensions/fee/check/multiple-domain-check-requests.xml)
