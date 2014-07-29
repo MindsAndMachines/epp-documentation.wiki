@@ -43,7 +43,9 @@
 
 ## Server Policy
 
-If `<extension>` element was included in the request, the server will check `<fee:currency>` and `<fee:fee>` elements and will refuse the command, if given values did't match the actual values.
+* if `<extension>` element was included in the request, the server will check `<fee:currency>` and `<fee:fee>` elements and will refuse the command, if given values did't match the actual values.
+
+* the sum of the fees in the request must equal the sum of the **TOTAL** fees for an action, even if the full fee will not be taken immediately. As an example, if an application has a phase specific fee of ``20`` and the registration fee for this domain is equal to ``50``, the sum of the fees submitted by the client must be equal to ``70``, even if we're only be charging the ``20`` application fee immediately and the rest when (if) the application will be successfully approved.
 
 ## Unsupported Response Elements
 `<fee:balance>` and `<fee:creditLimit>` optional response elements are not supported, and will never be returned in the responses.
