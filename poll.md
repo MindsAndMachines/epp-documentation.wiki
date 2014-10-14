@@ -19,7 +19,7 @@ EPP <poll> Command
 ```
 
 ### The list of cases when Poll Messages are generated
-* Domain Application is cancelled
+* Domain Application is cancelled ([example](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/application_cancelled.xml))
 * Domain Application is rejected
 * Domain Application is approved
 * When TLD credit for a registrar drops below a set threshold (if notification is enabled)
