@@ -46,7 +46,8 @@ EPP <poll> Command
 * [Poll 'acknowledgement' request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_acknowledgement_request.xml)
 
 ### Example poll 'acknowledgement' responses
-* [Poll 'acknowledgement' successsful response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
+* [Poll 'acknowledgement' successsful response (no more messages in the queue)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_successful_response.xml)
+* [Poll 'acknowledgement' successsful response (messages still in the queue)](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_acknogledgement_response_messages_still_in_the_queue.xml)
 * [Poll 'acknowledgement' error response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/generic_error_response.xml)
 
 ### See also
