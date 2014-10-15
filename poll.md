@@ -32,7 +32,7 @@ EPP <poll> Command
 * Domain transfer request approved on behalf of another registrar (former domain owner)
 * Domain transfer request cancelled (domain owner)
 * Domain transfer request cancelled on behalf of another registrar (transfer requester)
-* Domain transfer request rejected (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-rejected-requester.xml))
+* Domain transfer request rejected (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-rejected.xml))
 * Domain transfer request rejected on behalf of another registrar (domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-rejected-on-behalf.xml))
 
 ### Example poll 'request' request
