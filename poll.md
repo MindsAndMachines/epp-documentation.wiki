@@ -27,13 +27,13 @@ EPP <poll> Command
 * Transfer request expires (domain owner, transfer requester)
 * Domain transfer request created (domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/transfer-request-created.xml))
 * When TLD credit for a registrar drops below a set threshold (if notification is enabled)
-* Domain transfer request created, but renewal was automatically increased to match the minimum for the zone (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-created-with-increased-renewal.xml))
-* Domain transfer request approved (new domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-approved.xml))
+* Domain transfer request created, but renewal was automatically increased to match the minimum for the zone (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/transfer-request-created-with-increased-renewal.xml))
+* Domain transfer request approved (new domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/transfer-request-approved.xml))
 * Domain transfer request approved on behalf of another registrar (former domain owner)
 * Domain transfer request cancelled (domain owner)
 * Domain transfer request cancelled on behalf of another registrar (transfer requester)
-* Domain transfer request rejected (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-rejected.xml))
-* Domain transfer request rejected on behalf of another registrar (domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-rejected-on-behalf.xml))
+* Domain transfer request rejected (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/transfer-request-rejected.xml))
+* Domain transfer request rejected on behalf of another registrar (domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/transfer-request-rejected-on-behalf.xml))
 
 ### Example poll 'request' request
 * [Poll 'request' request](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll_request_request.xml)
