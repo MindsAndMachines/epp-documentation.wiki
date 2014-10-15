@@ -27,6 +27,7 @@ EPP <poll> Command
 * Transfer request expires (domain owner, transfer requester)
 * Domain transfer request created (domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/transfer-request-created.xml))
 * When TLD credit for a registrar drops below a set threshold (if notification is enabled)
+* Domain transfer request created, but renewal was automatically increased to match the minimum for the zone (transfer requester) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-created-with-increased-renewal.xml))
 * Domain transfer request approved (new domain owner) ([example response](https://github.com/MindsAndMachines/epp-documentation/blob/master/src/epp/general/poll/domain-transfer-approved-new-owner.xml))
 * Domain transfer request approved on behalf of another registrar (former domain owner)
 * Domain transfer request cancelled (domain owner)
