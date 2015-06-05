@@ -1,6 +1,6 @@
 ## Overview
 
-``<domain:check>`` for Fee Extension has been implemented based on [draft-brown-epp-fees-01, Section 3.1.1](https://github.com/centralnic/epp-fee-extension/blob/e29ac7b785af164315f3577329fe98b9c28e660a/draft-brown-epp-fees.txt)
+``<domain:check>`` for Fee Extension has been implemented based on [draft-brown-epp-fees, Section 3.1.1](https://github.com/MindsAndMachines/epp-fee-extension/blob/production/draft-brown-epp-fees.txt). 
 
 ```
 This extension defines additional elements for the EPP <check>
