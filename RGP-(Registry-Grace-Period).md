@@ -8,4 +8,4 @@
 * [[delete|RGP-Extension-&lt;delete&gt;]]
 * [[renew|RGP-Extension-&lt;renew&gt;]]
 * [[transfer|RGP-Extension-&lt;transfer&gt;-(transform)]]
-* [[update|RGP-Extension-&lt;update&gt;]]
+* [[update|RGP-Extension-domain:update]]
